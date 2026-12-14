@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build data.js for the ISAW Papers browser.
 
-Reads isaw-papers-*/isaw-papers-*.xhtml from a checkout of the isaw-papers
-source repo READ-ONLY and writes data.js (a JS assignment, so index.html works
+Reads isaw-papers-*/isaw-papers-*.xhtml READ-ONLY from a local directory of the
+journal's current source files (the editor's working copy; the isawnyu/isaw-papers
+repo on GitHub is not kept up to date) and writes data.js (a JS assignment, so index.html works
 when opened from disk). The source is looked for at ../isaw-papers, or at the
 path given with --source.
 
@@ -149,8 +150,8 @@ def article(path):
 
 def main():
     global html
-    ap = argparse.ArgumentParser(description="Build data.js from the isaw-papers source repo.")
-    ap.add_argument("--source", type=Path, default=SRC, help=f"isaw-papers checkout (default: {SRC})")
+    ap = argparse.ArgumentParser(description="Build data.js from a local directory of ISAW Papers source files.")
+    ap.add_argument("--source", type=Path, default=SRC, help=f"directory of isaw-papers source files (default: {SRC})")
     ap.add_argument("--include-unpublished", action="store_true", help="local use only; never commit the result")
     args = ap.parse_args()
     src, include_unpub = args.source.expanduser().resolve(), args.include_unpublished

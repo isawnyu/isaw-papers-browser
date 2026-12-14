@@ -55,7 +55,8 @@ window.ISAW_DATA = {
 ```
 python3 build.py [--source PATH] [--include-unpublished]
 ```
-- Reads `isaw-papers-*/isaw-papers-*.xhtml` from a checkout of the isaw-papers source repo (default `../isaw-papers`), **read-only**. Never write to the source repo.
+- Reads `isaw-papers-*/isaw-papers-*.xhtml` from a local directory holding the journal's current source files: the editor's own working copy on his machine (default `../isaw-papers`). Read-only: never write to that directory.
+- Don't build from a clone of `isawnyu/isaw-papers` on GitHub: it is not kept up to date, so `data.js` would go stale. The editor's local directory is the reference, and it is a working directory, not a repo whose git state means anything; ignore its git history and status.
 - Interface work does not need the source: if it is missing, `build.py` says so, leaves `data.js` unchanged and exits 0. It also leaves `data.js` alone when the indexed content is unchanged (only the timestamp would differ).
 - Needs `lxml`. Files are decoded as UTF-8 explicitly (some lack an XML declaration).
 - `UNPUBLISHED` in `build.py` lists articles excluded by default (currently 29-5, 29-6, 29-8, 30, 30-x). Remove an id when the article is published. `--include-unpublished` is for local use only: **never commit a data.js built with it** (unpublished text would become public on Pages).

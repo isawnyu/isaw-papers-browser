@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Build data.js for the ISAW Papers browser.
 
-Reads isaw-papers-*/isaw-papers-*.xhtml READ-ONLY from a local directory of the
-journal's current source files (the editor's working copy; the isawnyu/isaw-papers
-repo on GitHub is not kept up to date) and writes data.js (a JS assignment, so index.html works
+Reads isaw-papers-*/isaw-papers-*.xhtml READ-ONLY from the local directory
+../isaw-papers/, if it exists, and writes data.js (a JS assignment, so index.html works
 when opened from disk). The source is looked for at ../isaw-papers, or at the
 path given with --source.
 

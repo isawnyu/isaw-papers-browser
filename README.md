@@ -4,8 +4,7 @@ Client-side keyword browser for ISAW Papers. Open `index.html` directly (no serv
 
 - `data.js` (the search index) is committed, so working on the interface (`index.html`) needs nothing else:
   no source files, no build step.
-- `build.py` rebuilds `data.js`, read-only, from a local directory of the journal's current source files
-  (the editor's working copy; the `isawnyu/isaw-papers` repo on GitHub is not kept up to date):
+- `build.py` rebuilds `data.js`, read-only, from the local directory `../isaw-papers/` if it exists:
   `python3 build.py [--source PATH]` (default `../isaw-papers`; needs `lxml`). If the source isn't found it
   says so and leaves `data.js` alone; if the content hasn't changed it also leaves `data.js` alone.
 - Indexed units: abstract, body paragraphs, notes, bibliography entries, figure captions, table rows,

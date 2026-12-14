@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """Build data.js for the ISAW Papers browser.
 
-Reads ../isaw-papers/isaw-papers-*/isaw-papers-*.xhtml READ-ONLY and writes
-data.js (a JS assignment, so index.html works when opened from disk).
-Run from anywhere:  python3 build.py
+Reads isaw-papers-*/isaw-papers-*.xhtml from a checkout of the isaw-papers
+source repo READ-ONLY and writes data.js (a JS assignment, so index.html works
+when opened from disk). The source is looked for at ../isaw-papers, or at the
+path given with --source.
+
+  python3 build.py [--source PATH] [--include-unpublished]
+
+The source files are not needed to work on the interface: data.js is committed.
+If the source is not found, the script says so, leaves data.js unchanged and
+exits successfully.
 Unpublished articles (UNPUBLISHED) are excluded unless --include-unpublished
 is given. data.js is committed and served on GitHub Pages: never commit a
 build made with --include-unpublished.
 """
-import json, re, sys, datetime
+import argparse, json, re, sys, datetime
 from pathlib import Path
-from lxml import html
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parent / "isaw-papers"
@@ -142,9 +148,25 @@ def article(path):
     }
 
 def main():
-    include_unpub = "--include-unpublished" in sys.argv
-    files = sorted((p for p in SRC.glob("isaw-papers-*/isaw-papers-*.xhtml") if FNAME.match(p.name)),
-                   key=lambda p: sortkey(FNAME.match(p.name).group(1)))
+    global html
+    ap = argparse.ArgumentParser(description="Build data.js from the isaw-papers source repo.")
+    ap.add_argument("--source", type=Path, default=SRC, help=f"isaw-papers checkout (default: {SRC})")
+    ap.add_argument("--include-unpublished", action="store_true", help="local use only; never commit the result")
+    args = ap.parse_args()
+    src, include_unpub = args.source.expanduser().resolve(), args.include_unpublished
+    files = sorted((p for p in src.glob("isaw-papers-*/isaw-papers-*.xhtml") if FNAME.match(p.name)),
+                   key=lambda p: sortkey(FNAME.match(p.name).group(1))) if src.is_dir() else []
+    if not files:
+        existing = HERE / "data.js"
+        state = (f"the committed data.js is unchanged ({existing.stat().st_size:,} bytes)"
+                 if existing.exists() else "no data.js exists, so index.html will have nothing to search")
+        print(f"isaw-papers source not found at {src} (no isaw-papers-*/isaw-papers-*.xhtml).\n"
+              f"Nothing rebuilt; {state}. Interface work does not need the source.")
+        return 0
+    try:
+        from lxml import html
+    except ImportError:
+        sys.exit("lxml is required to rebuild data.js: pip install lxml")
     arts, n = [], 0
     for p in files:
         try:
@@ -162,9 +184,20 @@ def main():
             a["volume_handle"] = vols.get(a["id"].split("-")[0])
     for a in arts:
         a.pop("src", None)
+    target = HERE / "data.js"
+    prefix = "window.ISAW_DATA = "
+    if target.exists():
+        try:
+            old = json.loads(target.read_text(encoding="utf-8")[len(prefix):].rstrip().rstrip(";"))
+            if old.get("articles") == arts:
+                print(f"{len(arts)} articles, {n} units: content unchanged, data.js left as is")
+                return 0
+        except ValueError:
+            pass
     out = {"built": datetime.datetime.now().isoformat(timespec="minutes"), "articles": arts}
-    (HERE / "data.js").write_text("window.ISAW_DATA = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    target.write_text(prefix + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"{len(arts)} articles, {n} units -> data.js")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

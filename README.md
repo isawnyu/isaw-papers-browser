@@ -2,8 +2,11 @@
 
 Client-side keyword browser for ISAW Papers. Open `index.html` directly (no server needed).
 
-- `build.py` reads `../isaw-papers/isaw-papers-*/isaw-papers-*.xhtml` **read-only** and writes `data.js`.
-  Re-run (`python3 build.py`) after the source changes.
+- `data.js` (the search index) is committed, so working on the interface (`index.html`) needs nothing else:
+  no source files, no build step.
+- `build.py` rebuilds `data.js` from a checkout of the isaw-papers source repo, read-only:
+  `python3 build.py [--source PATH]` (default `../isaw-papers`; needs `lxml`). If the source isn't found it
+  says so and leaves `data.js` alone; if the content hasn't changed it also leaves `data.js` alone.
 - Indexed units: abstract, body paragraphs, notes, bibliography entries, figure captions, table rows,
   each with its nearest element id (so links go to `…/N/#pN`, `#note12`, etc.).
 - Published articles link to `https://awdl.dlib.nyu.edu/isaw/isaw-papers/N/#id`.

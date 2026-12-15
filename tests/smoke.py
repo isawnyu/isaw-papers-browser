@@ -107,9 +107,13 @@ def main():
         unit = page.query_selector(".u:has(button.more)")
         check(unit is not None, "long passages are cut with [full text]")
         if unit:
+            snippet = unit.inner_text()
             unit.query_selector("button.more").click()
-            check(unit.query_selector("button.more") is None and unit.query_selector("a.go") is not None,
-                  "[full text] expands and keeps the AWDL link")
+            btn = unit.query_selector("button.more")
+            check(btn is not None and btn.inner_text() == "[less]" and unit.query_selector("a.go") is not None
+                  and len(unit.inner_text()) > len(snippet), "[full text] expands and keeps the AWDL link")
+            btn.click()
+            check(unit.inner_text() == snippet, "[less] collapses back to the snippet")
 
         go()
         page.click("#q")
@@ -132,6 +136,9 @@ def main():
         check(1 <= len(cfs) <= 5 and src_art not in arts and all(arts.count(x) <= 2 for x in arts),
               "cf. lists 1-5 passages from other articles, at most 2 per article")
         check(card.query_selector("button.cfbtn").get_attribute("aria-expanded") == "true", "cf. button reports expanded")
+        check(card.query_selector(".cfkey") is not None and card.query_selector(".cflist mark:not(.shared)") is None
+              and card.query_selector(".cflist mark.shared") is not None,
+              "cf. lists mark shared terms distinctly from search terms, with a key")
         card.query_selector(".cflist a.follow").click()
         page.wait_for_timeout(300)
         check(status().startswith("Trail") and len(page.query_selector_all(".crumbs .crumb")) == 2 and "trail=" in page.url,

@@ -176,7 +176,8 @@ function writeState() {
 
 // ---------- rendering: passages (shared by search results and trails)
 // Highlight every match of regs in text; with maxLen, cut a window around the first match.
-function highlight(text, regs, maxLen) {
+// cls: class of the <mark>s: "" for search terms (yellow), "shared" for a cf.'s shared terms.
+function highlight(text, regs, maxLen, cls = "") {
   const [f, map] = foldMap(text);
   const ranges = [];
   for (const r of regs) {
@@ -201,7 +202,7 @@ function highlight(text, regs, maxLen) {
   for (const [s, e] of ranges) {
     if (e <= p || s >= end) continue;
     const s2 = Math.max(s, p), e2 = Math.min(e, end);
-    out += htmlEsc(text.slice(p, s2)) + "<mark>" + htmlEsc(text.slice(s2, e2)) + "</mark>";
+    out += htmlEsc(text.slice(p, s2)) + (cls ? `<mark class="${cls}">` : "<mark>") + htmlEsc(text.slice(s2, e2)) + "</mark>";
     p = e2;
   }
   out += htmlEsc(text.slice(p, end)) + (end < text.length ? " …" : "");
@@ -223,11 +224,12 @@ function artHead(a, n) {
 const awdlHref = u => ARTS[u.a].awdl + (u.anchor ? "#" + encodeURIComponent(u.anchor) : "");
 const where = u => u.anchor ? "¶ " + htmlEsc(u.anchor) : "article";
 
-// One passage card. opts: regs (highlight), max (snippet length, 0 = full), from (uid of
-// the passage this card is shown next to, so "follow" links can start a trail from it).
+// One passage card. opts: regs and mark (highlighting, see highlight()), max (snippet
+// length, 0 = full), from (uid of the passage this card is shown next to, so "follow"
+// links can start a trail from it).
 function passageCard(u, opts) {
   const a = ARTS[u.a];
-  const hl = highlight(u.text, opts.regs || [], opts.max);
+  const hl = highlight(u.text, opts.regs || [], opts.max, opts.mark);
   const href = htmlEsc(awdlHref(u));
   const loc = a.published ? `<a href="${href}" target="_blank" title="Open on AWDL">${where(u)}</a>` : `<span>${where(u)}</span>`;
   const go = a.published ? ` <a class="go" href="${href}" target="_blank" title="Read on AWDL">read on AWDL&nbsp;→</a>` : "";
@@ -236,7 +238,7 @@ function passageCard(u, opts) {
     ? `<button type="button" class="cfbtn" aria-expanded="false" title="Similar passages in other articles">cf. ${cf.length}</button>` : "";
   return `<div class="u" data-uid="${htmlEsc(u.uid || "")}" data-from="${htmlEsc(opts.from || "")}">` +
     `<div class="h"><span class="k ${u.kind}">${u.kind}</span>${loc}${u.section ? `<span>${htmlEsc(u.section)}</span>` : ""}</div>` +
-    `<div class="x">${hl.html}${hl.cut ? `<button type="button" class="more">[full text]</button>` : ""}${go}</div>` +
+    `<div class="x">${hl.html}${hl.cut ? `<button type="button" class="more" aria-expanded="false">[full text]</button>` : ""}${go}</div>` +
     (cfBtn ? `<div class="cfbar">${cfBtn}</div>` : "") + `</div>`;
 }
 
@@ -250,36 +252,41 @@ function cfList(u, base) {
     const onTrail = base.includes(uid);
     const why = terms.length ? `shared: ${terms.map(htmlEsc).join(", ")}` : "similar idea, different words";
     return `<li class="cf" data-uid="${htmlEsc(uid)}"><div class="cfhead"><b>${htmlEsc(a.id)}</b> ${htmlEsc(a.title)} · ${where(v)}</div>` +
-      `<div class="cftext">${highlight(v.text, termRegs(terms), CF_SNIPPET).html}</div>` +
+      `<div class="cftext">${highlight(v.text, termRegs(terms), CF_SNIPPET, "shared").html}</div>` +
       `<div class="cfmeta"><span>${why}</span>` +
       (onTrail ? `<span>on this trail</span>` : `<a class="follow" href="${htmlEsc(hrefFor([...base, uid]))}">follow trail →</a>`) +
       (a.published ? `<a href="${htmlEsc(awdlHref(v))}" target="_blank">read on AWDL</a>` : "") + `</div></li>`;
   });
-  return `<ul class="cflist">${items.join("")}</ul>`;
+  const marked = cfOf(u).some(c => c[2].length);
+  return `<div class="cfwrap"><p class="cfkey">Similar passages in other articles.` +
+    (marked ? ` <mark class="shared">Marked</mark>: specific terms shared with this passage, which helped link them.` : "") +
+    `</p><ul class="cflist">${items.join("")}</ul></div>`;
 }
 
-// Delegated clicks inside #results: "[full text]" and cf. toggles.
+// Delegated clicks inside #results: "[full text]"/"[less]" and cf. toggles.
 $("results").addEventListener("click", e => {
   const more = e.target.closest("button.more");
-  if (more) {
-    const card = more.closest(".u"), u = card._unit, x = card.querySelector(".x"), go = x.querySelector("a.go");
-    x.innerHTML = highlight(u.text, card._regs || [], 0).html + " ";
-    if (go) x.appendChild(go);
+  if (more) { // toggle between the snippet and the whole passage, keeping the AWDL link
+    const card = more.closest(".u"), x = card.querySelector(".x"), go = x.querySelector("a.go");
+    const full = more.getAttribute("aria-expanded") !== "true";
+    x.innerHTML = highlight(card._unit.text, card._regs || [], full ? 0 : SNIPPET, card._mark).html +
+      `<button type="button" class="more" aria-expanded="${full}">${full ? "[less]" : "[full text]"}</button>`;
+    if (go) x.append(" ", go);
     return;
   }
   const btn = e.target.closest("button.cfbtn");
   if (btn) {
     const card = btn.closest(".u"), open = btn.getAttribute("aria-expanded") === "true";
     btn.setAttribute("aria-expanded", String(!open));
-    const list = card.querySelector(".cflist");
+    const list = card.querySelector(".cfwrap");
     if (open) { list?.remove(); return; }
     card.insertAdjacentHTML("beforeend", cfList(card._unit, card.dataset.from ? [card.dataset.from] : [card._unit.uid]));
   }
 });
-// Cards keep a reference to their unit and highlight regexes (for "[full text]").
-function attach(box, units, regs) {
+// Cards keep a reference to their unit and highlighting (for "[full text]"/"[less]").
+function attach(box, units, regs, mark = "") {
   const cards = box.querySelectorAll(".u:not([data-bound])");
-  cards.forEach((c, k) => { c._unit = units[k]; c._regs = regs; c.dataset.bound = "1"; });
+  cards.forEach((c, k) => { c._unit = units[k]; c._regs = regs; c._mark = mark; c.dataset.bound = "1"; });
 }
 
 // ---------- rendering: search
@@ -392,10 +399,10 @@ function renderTrail() {
     : !ahead ? "Nowhere new from here: every cf. is already on this trail. Go back a step." : "";
   const box = $("results");
   box.innerHTML = `<nav class="crumbs" aria-label="Trail">${crumbs}</nav>` + artHead(a) + viaNote + near(-1) +
-    passageCard(focus, {regs: termRegs(via), max: 0}) + near(1) +
+    passageCard(focus, {regs: termRegs(via), max: 0, mark: "shared"}) + near(1) +
     `<h2 class="cfh">cf. in other articles</h2>` + (cf.length ? cfList(focus, trail) : "") +
     (note ? `<p class="empty">${note}</p>` : "");
-  attach(box, [focus], termRegs(via));
+  attach(box, [focus], termRegs(via), "shared");
   box.querySelector(".u .cfbar")?.remove(); // the focus's cf. list is shown in full below
   const onTrail = new Map();                // sidebar: the trail's articles
   for (const uid of trail) { const i = BY_UID.get(uid).a; onTrail.set(i, (onTrail.get(i) || 0) + 1); }

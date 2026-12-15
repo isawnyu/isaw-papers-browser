@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- ISAW Papers Browser. Markup only: styles in style.css, behaviour in app.js, search index in data.js, cf. index in related.js. See CLAUDE.md. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,61 +7,7 @@
 <meta name="description" content="Full-text search across ISAW Papers, the born-digital journal of the Institute for the Study of the Ancient World, NYU. Every passage links to the published article.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css">
-<style>
-:root{--ink:#1d1d1b;--muted:#6b6b66;--line:#ddd9cf;--bg:#fbfaf6;--accent:#57068c;--hl:#fde68a;--card:#fff}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px 10px}
-h1{font:600 18px/1.2 Georgia,serif;margin:0 0 8px}
-h1 small{font:12px sans-serif;color:var(--muted);margin-left:8px;white-space:nowrap;display:inline-block}
-@media (max-width:800px){header.top h1{padding-right:80px}header.top .sub{padding-right:64px}}
-.sub{font-size:13.5px;color:var(--muted);margin:-4px 0 9px}
-.sub a{color:var(--accent)}
-.searchwrap{position:relative;max-width:760px}
-#q{width:100%;font-size:18px;padding:9px 12px;border:1px solid #bbb;border-radius:6px;background:#fff}
-#q:focus{outline:2px solid var(--accent);outline-offset:-1px}
-#sugg{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #bbb;border-top:0;border-radius:0 0 6px 6px;list-style:none;margin:0;padding:0;display:none;max-height:340px;overflow:auto;box-shadow:0 6px 16px rgba(0,0,0,.08)}
-#sugg li{padding:5px 12px;cursor:pointer;display:flex;justify-content:space-between}
-#sugg li.on,#sugg li:hover{background:#efe8f6}
-#sugg li span{color:var(--muted);font-size:12px}
-.controls{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:var(--muted);align-items:center}
-.controls label{white-space:nowrap;cursor:pointer}
-.controls select{font-size:13px}
-.help{font-size:12px;color:var(--muted);margin-top:4px}
-code{background:#eee;padding:0 3px;border-radius:3px}
-.layout{display:grid;grid-template-columns:270px 1fr;gap:0;min-height:calc(100vh - 150px)}
-aside{border-right:1px solid var(--line);padding:10px 0;font-size:13px;overflow:auto;max-height:calc(100vh - var(--hh,150px));position:sticky;top:var(--hh,150px)}
-aside .a{display:flex;gap:6px;padding:3px 14px;cursor:pointer;align-items:baseline}
-aside .a:hover{background:#f0ede4}
-aside .a.sel{background:#efe8f6;font-weight:600}
-aside .a .n{flex:0 0 42px;color:var(--muted);text-align:right}
-aside .a .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-aside .a .c{color:var(--accent);font-variant-numeric:tabular-nums}
-aside .a.unpub .t{font-style:italic;color:#8a8780}
-main{padding:12px 24px 60px;max-width:1000px}
-#status{color:var(--muted);font-size:13px;margin-bottom:10px}
-.art{margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
-.art .num{font:600 13px sans-serif;color:var(--accent)}
-.art .ttl{font:600 17px/1.3 Georgia,serif}
-.art .meta{font-size:13px;color:var(--muted)}
-.art .meta a{color:var(--muted)}
-.u{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0}
-.u .h{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:3px}
-.u .k{text-transform:uppercase;letter-spacing:.04em;font-size:10.5px;padding:1px 5px;border-radius:3px;background:#eee;color:#555}
-.k.note{background:#e0f2fe;color:#075985}.k.bibliography{background:#ecfccb;color:#3f6212}.k.caption{background:#fce7f3;color:#9d174d}.k.table{background:#fef3c7;color:#92400e}.k.abstract{background:#ede9fe;color:#5b21b6}.k.title{background:#e7e5e4;color:#292524}.k.author{background:#ffedd5;color:#9a3412}
-.u .x{font:15.5px/1.55 Georgia,"Times New Roman",serif}
-.u a{color:var(--accent);text-decoration:none}.u a:hover{text-decoration:underline}
-mark{background:var(--hl);padding:0 1px;border-radius:2px}
-.u a.go{font:12.5px sans-serif;white-space:nowrap;margin-left:6px}
-.more{cursor:pointer;color:var(--accent);font-size:12px;margin-left:4px}
-button.load{margin:16px 0;padding:8px 16px;font-size:14px;cursor:pointer}
-.empty{color:var(--muted);padding:30px 0}
-.intro{max-width:680px;font:16px/1.55 Georgia,serif;color:#333}
-.intro a{color:var(--accent);text-decoration:none;white-space:nowrap}
-.intro a:hover{text-decoration:underline}
-footer{font-size:12px;color:var(--muted);padding:20px 24px}
-@media (max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;max-height:28vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:10px 14px 40px}header.top{position:relative}.help{display:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
@@ -68,8 +15,8 @@ footer{font-size:12px;color:var(--muted);padding:20px 24px}
   <h1>ISAW Papers Browser <small id="built"></small></h1>
   <div class="sub">Full-text search of <a href="https://isaw.nyu.edu/publications/isaw-papers">ISAW Papers</a>, the born-digital journal of NYU’s Institute for the Study of the Ancient World. Results link to the published articles.</div>
   <div class="searchwrap">
-    <input id="q" type="search" aria-label="Search ISAW Papers" placeholder="Search ISAW Papers — e.g. amphora, &quot;linked open data&quot;, Ptolemy -Almagest" autocomplete="off" spellcheck="false" autofocus>
-    <ul id="sugg"></ul>
+    <input id="q" type="search" aria-label="Search ISAW Papers" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false" placeholder="Search ISAW Papers — e.g. amphora, &quot;linked open data&quot;, Ptolemy -Almagest" autocomplete="off" spellcheck="false" autofocus>
+    <ul id="sugg" role="listbox" aria-label="Completions" hidden></ul>
   </div>
   <div class="controls">
     <label>Match <select id="mode">
@@ -84,9 +31,9 @@ footer{font-size:12px;color:var(--muted);padding:20px 24px}
   <div class="help">All terms must match. <code>"exact phrase"</code>, <code>-exclude</code>. Case and accents ignored (Greek polytonic too). <kbd>Tab</kbd>/<kbd>↓</kbd> for completions.</div>
 </header>
 <div class="layout">
-  <aside id="facets"></aside>
+  <aside id="facets" aria-label="Articles"></aside>
   <main>
-    <div id="status">Loading…</div>
+    <div id="status" aria-live="polite">Loading…</div>
     <div id="results"></div>
   </main>
 </div>
@@ -95,313 +42,7 @@ footer{font-size:12px;color:var(--muted);padding:20px 24px}
 <noscript><p style="padding:20px">This search page needs JavaScript. Browse the journal at <a href="https://isaw.nyu.edu/publications/isaw-papers">isaw.nyu.edu/publications/isaw-papers</a>.</p></noscript>
 <script src="data.js"></script>
 <script>if (!window.ISAW_DATA) document.getElementById("status").innerHTML = 'The search index (data.js) could not be loaded. Browse the journal at <a href="https://isaw.nyu.edu/publications/isaw-papers">isaw.nyu.edu/publications/isaw-papers</a>.';</script>
-<script>
-"use strict";
-const D = window.ISAW_DATA;
-const AWDL = "https://awdl.dlib.nyu.edu/isaw/isaw-papers/";
-const KINDS = ["title","author","abstract","body","note","bibliography","caption","table"];
-const PAGE = 250;
-
-// ---------- folding (case/diacritics), with char-level offset map for highlighting
-const foldCache = new Map();
-function foldChar(ch){
-  let f = foldCache.get(ch);
-  if (f === undefined){
-    f = ch.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/ς/g,"σ");
-    foldCache.set(ch,f);
-  }
-  return f;
-}
-const ASCII = /^[\x00-\x7f]*$/;
-function fold(s){
-  if (ASCII.test(s)) return s.toLowerCase();
-  let out = "";
-  for (const ch of s) out += foldChar(ch);
-  return out;
-}
-function foldMap(s){ // returns [folded, map folded-index -> [origStart, origEnd]]
-  let out = "", map = [], i = 0;
-  for (const ch of s){
-    const f = ASCII.test(ch) ? ch.toLowerCase() : foldChar(ch);
-    for (let k=0;k<f.length;k++) map.push([i, i+ch.length]);
-    out += f; i += ch.length;
-  }
-  return [out, map];
-}
-
-// ---------- flatten corpus
-const ARTS = D.articles;
-const U = []; // {a, kind, anchor, section, text, f}
-ARTS.forEach((a, ai) => {
-  a.idx = ai; a.awdl = AWDL + a.id + "/";
-  // Title and authors are searchable too; they come first, as at the head of the article.
-  if (a.title) U.push({a: ai, kind: "title", anchor: "", section: "", text: a.title, f: fold(a.title), meta: true});
-  for (const au of a.authors) U.push({a: ai, kind: "author", anchor: "", section: "", text: au, f: fold(au), meta: true});
-  for (const [kind, anchor, section, text] of a.units)
-    U.push({a: ai, kind, anchor, section, text, f: fold(text)});
-});
-
-document.getElementById("built").textContent = `${ARTS.length} articles · ${U.filter(u=>!u.meta).length.toLocaleString()} passages`;
-if (ARTS.every(a=>a.published)) document.getElementById("unpubl").style.display="none";
-document.getElementById("built2").textContent = "index built " + D.built;
-
-// ---------- vocabulary for type-ahead
-let VOCAB = null; // sorted array of [key, count, display]
-function buildVocab(){
-  const m = new Map();
-  const re = /[\p{L}\p{N}][\p{L}\p{N}'’-]*[\p{L}\p{N}]|[\p{L}\p{N}]/gu;
-  for (const u of U){
-    for (const w of u.text.match(re) || []){
-      if (w.length < 3 || /^\d+$/.test(w)) continue;
-      const k = fold(w);
-      const e = m.get(k);
-      if (e) e[1]++; else m.set(k, [k, 1, w]);
-    }
-  }
-  VOCAB = [...m.values()].sort((x,y)=> x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
-}
-function completions(prefix, n=10){
-  if (!VOCAB || prefix.length < 2) return [];
-  let lo=0, hi=VOCAB.length;
-  while (lo<hi){ const mid=(lo+hi)>>1; if (VOCAB[mid][0] < prefix) lo=mid+1; else hi=mid; }
-  const hits=[];
-  for (let i=lo;i<VOCAB.length && VOCAB[i][0].startsWith(prefix);i++) hits.push(VOCAB[i]);
-  return hits.sort((x,y)=>y[1]-x[1]).slice(0,n);
-}
-
-// ---------- query parsing
-function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
-const B = "(?<![\\p{L}\\p{N}])", A = "(?![\\p{L}\\p{N}])";
-function parse(q, mode){
-  const pos=[], neg=[];
-  const re = /(-?)"([^"]*)"?|(-?)(\S+)/g; let m;
-  while ((m = re.exec(q))){
-    const neg_ = (m[1]||m[3]) === "-";
-    const phrase = m[2] !== undefined;
-    let t = fold((phrase ? m[2] : m[4]).trim());
-    if (!t) continue;
-    const words = t.split(/\s+/).map(esc).join("\\s+");
-    let src;
-    if (phrase || mode==="word") src = B + words + A;
-    else if (mode==="start") src = B + words;
-    else src = words;
-    (neg_ ? neg : pos).push(new RegExp(src, "u"));
-  }
-  return {pos, neg};
-}
-
-// ---------- state & UI
-const $ = id => document.getElementById(id);
-const qEl=$("q"), sugEl=$("sugg"), modeEl=$("mode"), unpubEl=$("unpub"), sortEl=$("sort");
-$("kinds").innerHTML = KINDS.map(k=>`<label><input type="checkbox" data-kind="${k}" checked> ${k}</label>`).join(" ");
-const kindBoxes = [...document.querySelectorAll("[data-kind]")];
-let selArt = null, lastHits = [], shown = 0;
-
-function readHash(){
-  // State lives in the fragment (#q=…). A ?q=… query string is accepted on arrival and folded in.
-  const p = new URLSearchParams(location.hash.slice(1));
-  for (const [k,v] of new URLSearchParams(location.search)) if (!p.has(k)) p.set(k,v);
-  qEl.value = p.get("q") || "";
-  if (p.get("mode")) modeEl.value = p.get("mode");
-  selArt = p.get("art") || null;
-  const ks = p.get("kinds"); kindBoxes.forEach(b=>b.checked = !ks || ks.split(",").includes(b.dataset.kind));
-  if (p.get("unpub")) unpubEl.checked = p.get("unpub")==="1";
-}
-function writeHash(){
-  const p = new URLSearchParams();
-  if (qEl.value.trim()) p.set("q", qEl.value.trim());
-  if (modeEl.value!=="start") p.set("mode", modeEl.value);
-  if (selArt) p.set("art", selArt);
-  const ks = kindBoxes.filter(b=>b.checked).map(b=>b.dataset.kind);
-  if (ks.length !== KINDS.length) p.set("kinds", ks.join(","));
-  if (!unpubEl.checked) p.set("unpub","0");
-  const h = p.toString();
-  const url = location.pathname + (h ? "#"+h : "");
-  if (location.search || location.hash.slice(1) !== h) history.replaceState(null, "", url);
-}
-
-function htmlEsc(s){ return s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-
-function search(){
-  writeHash();
-  const q = qEl.value.trim();
-  const kinds = new Set(kindBoxes.filter(b=>b.checked).map(b=>b.dataset.kind));
-  const incUnpub = unpubEl.checked;
-  const {pos, neg} = parse(q, modeEl.value);
-  if (!pos.length){ lastHits=[]; renderFacets(null); renderIntro(); return; }
-  const t0 = performance.now();
-  const hits = [];
-  for (const u of U){
-    const a = ARTS[u.a];
-    if (!incUnpub && !a.published) continue;
-    if (!kinds.has(u.kind)) continue;
-    let ok = true;
-    for (const r of pos) if (!r.test(u.f)) { ok=false; break; }
-    if (!ok) continue;
-    for (const r of neg) if (r.test(u.f)) { ok=false; break; }
-    if (ok) hits.push(u);
-  }
-  const counts = new Map();
-  for (const h of hits) counts.set(h.a, (counts.get(h.a)||0)+1);
-  if (sortEl.value==="hits") hits.sort((x,y)=> (counts.get(y.a)-counts.get(x.a)) || (x.a-y.a));
-  lastHits = hits; shown = 0;
-  renderFacets(counts);
-  const filtered = selArt ? hits.filter(h=>ARTS[h.a].id===selArt) : hits;
-  const ms = Math.round(performance.now()-t0);
-  $("status").innerHTML = `<b>${filtered.length.toLocaleString()}</b> passage${filtered.length===1?"":"s"}` +
-    (selArt ? ` in ISAW Papers ${selArt} <a href="#" id="clr">(show all ${hits.length.toLocaleString()} in ${counts.size} articles)</a>` : ` in <b>${counts.size}</b> article${counts.size===1?"":"s"}`) +
-    ` · ${ms} ms`;
-  const clr = $("clr"); if (clr) clr.onclick = e => { e.preventDefault(); selArt=null; search(); };
-  $("results").innerHTML = "";
-  if (!filtered.length) { $("results").innerHTML = `<div class="empty">No matches.</div>`; return; }
-  renderMore(filtered, pos);
-}
-
-function highlight(text, regs, maxLen){
-  const [f, map] = foldMap(text);
-  const ranges = [];
-  for (const r of regs){
-    const g = new RegExp(r.source.endsWith(A) ? r.source : r.source + "[\\p{L}\\p{N}]*", "gu"); let m;
-    while ((m = g.exec(f))){
-      if (!m[0].length){ g.lastIndex++; continue; }
-      ranges.push([map[m.index][0], map[m.index + m[0].length - 1][1]]);
-    }
-  }
-  ranges.sort((a,b)=>a[0]-b[0]);
-  let start = 0, end = text.length, cut = false;
-  if (maxLen && text.length > maxLen){
-    const first = ranges.length ? ranges[0][0] : 0;
-    start = Math.max(0, first - Math.floor(maxLen/3));
-    if (start>0){ const sp = text.lastIndexOf(" ", start); start = sp>0 ? sp+1 : start; }
-    end = Math.min(text.length, start + maxLen);
-    if (end<text.length){ const sp = text.indexOf(" ", end); end = sp>0 ? sp : end; }
-    cut = true;
-  }
-  let out = start>0 ? "… " : "", p = start;
-  for (const [s,e] of ranges){
-    if (e <= p || s >= end) continue;
-    const s2 = Math.max(s,p), e2 = Math.min(e,end);
-    out += htmlEsc(text.slice(p,s2)) + "<mark>" + htmlEsc(text.slice(s2,e2)) + "</mark>"; p = e2;
-  }
-  out += htmlEsc(text.slice(p,end)) + (end<text.length ? " …" : "");
-  return {html: out, cut: cut && (start>0 || end<text.length)};
-}
-
-function artHead(a, n){
-  const who = a.authors.length ? htmlEsc(a.authors.join("; ")) : "";
-  const links = [];
-  if (a.published) links.push(`<a href="${a.awdl}" target="_blank">AWDL</a>`);
-  if (a.handle && !/\/(TK)?$/.test(a.handle)) links.push(`<a href="${a.handle}" target="_blank">handle</a>`);
-  else if (a.volume_handle) links.push(`no article handle yet (<a href="${a.volume_handle}" target="_blank">volume handle</a>)`);
-  return `<div class="art"><span class="num">ISAW Papers ${a.id}${a.year?` (${a.year})`:""}${a.published?"":" · unpublished"}${n?` · ${n} match${n===1?"":"es"}`:""}</span>
-    <div class="ttl">${htmlEsc(a.title)}</div><div class="meta">${who}${who?" · ":""}${links.join(" · ")}</div></div>`;
-}
-
-function renderMore(list, regs){
-  const box = $("results");
-  const old = box.querySelector("button.load"); if (old) old.remove();
-  const counts = new Map(); for (const h of list) counts.set(h.a,(counts.get(h.a)||0)+1);
-  let html = "", prevA = shown ? list[shown-1].a : -1;
-  const stop = Math.min(list.length, shown + PAGE);
-  for (let i = shown; i < stop; i++){
-    const u = list[i], a = ARTS[u.a];
-    if (u.a !== prevA){ html += artHead(a, counts.get(u.a)); prevA = u.a; }
-    const hl = highlight(u.text, regs, 420);
-    const frag = u.anchor ? "#" + encodeURIComponent(u.anchor) : "";
-    const lbl = u.anchor ? "¶ " + htmlEsc(u.anchor) : "article";
-    const pl = a.published ? `<a href="${a.awdl}${frag}" target="_blank" title="Open on AWDL">${lbl}</a>` : `<span>${lbl}</span>`;
-    html += `<div class="u" data-i="${i}"><div class="h"><span class="k ${u.kind}">${u.kind}</span>${pl}${u.section?`<span>${htmlEsc(u.section)}</span>`:""}</div>
-      <div class="x">${hl.html}${hl.cut?`<span class="more">[full text]</span>`:""}${a.published?` <a class="go" href="${a.awdl}${frag}" target="_blank" title="Read on AWDL">read on AWDL&nbsp;→</a>`:""}</div></div>`;
-  }
-  box.insertAdjacentHTML("beforeend", html);
-  shown = stop;
-  if (shown < list.length){
-    const b = document.createElement("button"); b.className="load";
-    b.textContent = `Show more (${(list.length-shown).toLocaleString()} remaining)`;
-    b.onclick = () => renderMore(list, regs);
-    box.appendChild(b);
-  }
-  box.onclick = e => {
-    if (!e.target.classList.contains("more")) return;
-    const d = e.target.closest(".u"), u = list[+d.dataset.i];
-    const x = d.querySelector(".x"), go = x.querySelector("a.go");
-    x.innerHTML = highlight(u.text, regs, 0).html + " ";
-    if (go) x.appendChild(go);
-  };
-}
-
-function renderFacets(counts){
-  const incUnpub = unpubEl.checked;
-  let html = `<div class="a ${selArt?"":"sel"}" data-art=""><span class="n"></span><span class="t">All articles</span></div>`;
-  for (const a of ARTS){
-    if (!incUnpub && !a.published) continue;
-    const c = counts ? counts.get(a.idx) : null;
-    if (counts && !c) continue;
-    html += `<div class="a ${a.published?"":"unpub"} ${selArt===a.id?"sel":""}" data-art="${a.id}" title="${htmlEsc(a.title)}"><span class="n">${a.id}</span><span class="t">${htmlEsc(a.title)}</span>${c?`<span class="c">${c}</span>`:""}</div>`;
-  }
-  $("facets").innerHTML = html;
-}
-$("facets").onclick = e => {
-  const d = e.target.closest(".a"); if (!d) return;
-  selArt = d.dataset.art || null; search(); window.scrollTo(0,0);
-};
-
-function renderIntro(){
-  $("status").textContent = "";
-  const ex = ['amphora', '"linked open data"', 'Antikythera', 'solidus', 'Ptolemy -Almagest', 'θεός'];
-  const a = selArt ? ARTS.find(x=>x.id===selArt) : null;
-  $("results").innerHTML = (a ? artHead(a) + `<p class="intro">Type a term to search within this article.</p>` :
-    `<div class="intro"><p>Type a word or phrase to find every passage in ISAW Papers that contains it: titles, authors, body text, notes, bibliography entries, figure captions and table rows. Each result links to that spot in the published article.</p>
-     <p>Examples: ${ex.map(q=>`<a href="#q=${encodeURIComponent(q)}">${htmlEsc(q)}</a>`).join(" · ")}</p></div>`);
-  $("results").onclick = null;
-}
-
-// ---------- suggestions
-let sugIdx = -1, sugList = [];
-function currentToken(){
-  const v = qEl.value, pos = qEl.selectionStart ?? v.length;
-  const before = v.slice(0,pos);
-  if ((before.match(/"/g)||[]).length % 2) return null; // inside a phrase
-  const m = before.match(/(-?)([^\s"]*)$/);
-  return {start: pos - m[2].length, end: pos, text: m[2]};
-}
-function showSugg(){
-  const t = currentToken();
-  sugList = t ? completions(fold(t.text)) : [];
-  if (sugList.length === 1 && sugList[0][0] === fold(t.text)) sugList = [];
-  sugIdx = -1;
-  if (!sugList.length){ sugEl.style.display="none"; return; }
-  sugEl.innerHTML = sugList.map((w,i)=>`<li data-i="${i}">${htmlEsc(w[2])}<span>${w[1].toLocaleString()}</span></li>`).join("");
-  sugEl.style.display = "block";
-}
-function accept(i){
-  const t = currentToken(); if (!t || !sugList[i]) return;
-  const v = qEl.value, w = sugList[i][2] + " ";
-  qEl.value = v.slice(0,t.start) + w + v.slice(t.end).replace(/^\s+/,"");
-  const p = t.start + w.length; qEl.setSelectionRange(p,p);
-  sugEl.style.display="none"; search();
-}
-sugEl.onmousedown = e => { const li = e.target.closest("li"); if (li){ e.preventDefault(); accept(+li.dataset.i); } };
-qEl.addEventListener("keydown", e => {
-  const open = sugEl.style.display === "block";
-  if (e.key==="ArrowDown" && open){ e.preventDefault(); sugIdx=(sugIdx+1)%sugList.length; mark(); }
-  else if (e.key==="ArrowUp" && open){ e.preventDefault(); sugIdx=(sugIdx-1+sugList.length)%sugList.length; mark(); }
-  else if (e.key==="Tab" && open){ e.preventDefault(); accept(sugIdx<0?0:sugIdx); }
-  else if (e.key==="Enter"){ if (open && sugIdx>=0){ e.preventDefault(); accept(sugIdx); } else { sugEl.style.display="none"; search(); } }
-  else if (e.key==="Escape"){ sugEl.style.display="none"; }
-});
-function mark(){ [...sugEl.children].forEach((li,i)=>li.classList.toggle("on", i===sugIdx)); }
-let timer;
-qEl.addEventListener("input", () => { showSugg(); clearTimeout(timer); timer = setTimeout(()=>{ selArt=null; search(); }, 180); });
-qEl.addEventListener("blur", () => setTimeout(()=>sugEl.style.display="none", 150));
-[modeEl, unpubEl, sortEl, ...kindBoxes].forEach(el => el.addEventListener("change", search));
-window.addEventListener("hashchange", () => { readHash(); search(); });
-
-function setHH(){ document.documentElement.style.setProperty("--hh", document.querySelector("header.top").offsetHeight + "px"); }
-setHH(); window.addEventListener("resize", setHH);
-readHash();
-search();
-setTimeout(() => { buildVocab(); }, 0);
-</script>
+<script src="related.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

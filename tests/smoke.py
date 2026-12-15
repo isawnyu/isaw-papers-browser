@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Browser smoke test of the interface (Playwright, headless Chromium).
+
+  pip install playwright && python3 -m playwright install chromium
+  python3 tests/smoke.py
+
+Serves the repo over http on a free port (as GitHub Pages does) and also opens it
+from file://. Covers search, URL state, type-ahead, cf. lists and trails. Assertions avoid exact counts where a rebuild of data.js could change
+them. Exits 1 on the first failure; runs in CI on every push.
+"""
+import functools
+import http.server
+import sys
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def serve():
+    handler = functools.partial(QuietHandler, directory=str(ROOT))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{srv.server_address[1]}/index.html"
+
+
+def main():
+    base = serve()
+    failures = []
+
+    def check(cond, msg):
+        print(("ok   " if cond else "FAIL ") + msg)
+        if not cond:
+            failures.append(msg)
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1300, "height": 900})
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+
+        def go(fragment="", url=None):
+            page.goto("about:blank")
+            page.goto(url or base + fragment)
+            page.wait_for_function("document.getElementById('status').textContent !== 'Loading…'")
+            page.wait_for_timeout(150)
+
+        def status():
+            return page.inner_text("#status")
+
+        def n_passages():
+            return int(status().split()[0].replace(",", "")) if status()[:1].isdigit() else 0
+
+        def kinds_shown():
+            return [k.inner_text().lower() for k in page.query_selector_all(".u .k")]
+
+        go()
+        check("articles" in page.inner_text("#built") and "passages" in page.inner_text("#built"), "header shows counts")
+        check(page.is_visible(".intro") and len(page.query_selector_all(".intro a")) >= 3, "empty query shows intro with examples")
+        check(len(page.query_selector_all("aside button.a")) > 50, "sidebar lists articles as buttons")
+
+        go("#q=amphora%20stamp")
+        check(n_passages() >= 1 and len(page.query_selector_all("mark")) >= 2, "AND search highlights both terms")
+        href = page.get_attribute(".u a.go", "href") or ""
+        check(href.startswith("https://awdl.dlib.nyu.edu/isaw/isaw-papers/") and "#" in href, "passages link to AWDL with a fragment")
+
+        go("#q=ratzan")
+        check("author" in kinds_shown(), "authors are searchable")
+        go("#q=agoranomika")
+        check(kinds_shown()[:1] == ["title"], "titles are searchable and come first")
+        go("#q=%22linked%20open%20data%22")
+        check(n_passages() >= 50, "phrase search")
+        go("#q=Ptolemy")
+        with_all = n_passages()
+        go("#q=Ptolemy%20-Almagest")
+        check(0 < n_passages() < with_all, "-exclude narrows results")
+        go("#q=θεος")
+        check(n_passages() >= 1, "accent-insensitive Greek")
+
+        go("#q=amphora&mode=bogus&art=999&sort=bogus")
+        check(page.input_value("#mode") == "start" and page.input_value("#sort") == "doc", "invalid URL state falls back to defaults")
+        check("in ISAW Papers 999" not in status() and n_passages() > 0, "unknown article id is ignored")
+
+        go("#q=amphora&sort=hits&kinds=note")
+        check(page.input_value("#sort") == "hits" and set(kinds_shown()) == {"note"}, "sort and kinds read from URL")
+        go("#q=amphora")
+        check(all(b.is_checked() for b in page.query_selector_all("[data-kind]")), "kinds reset when the URL has none")
+
+        go(url=base.replace("index.html", "index.html?q=honey"))
+        check(page.url.endswith("#q=honey") and "?" not in page.url, "?q= is folded into the fragment")
+
+        go("#q=coin")
+        page.click("aside button.a[data-art='14']")
+        page.wait_for_timeout(100)
+        page.fill("#q", "solidus")
+        page.wait_for_timeout(400)
+        check("in ISAW Papers 14" in status() and "art=14" in page.url, "article filter survives typing")
+
+        go("#q=Bransbourg")
+        unit = page.query_selector(".u:has(button.more)")
+        check(unit is not None, "long passages are cut with [full text]")
+        if unit:
+            unit.query_selector("button.more").click()
+            check(unit.query_selector("button.more") is None and unit.query_selector("a.go") is not None,
+                  "[full text] expands and keeps the AWDL link")
+
+        go()
+        page.click("#q")
+        page.keyboard.type("amphith")
+        page.wait_for_timeout(300)
+        check(page.is_visible("#sugg") and page.get_attribute("#q", "aria-expanded") == "true", "type-ahead suggestions open")
+        page.keyboard.press("Tab")
+        page.wait_for_timeout(300)
+        check(page.input_value("#q").lower().startswith("amphith") and page.input_value("#q").endswith(" ") and n_passages() > 0,
+              "Tab accepts a suggestion and searches")
+
+        # cf. and trails ("Demotic": its first cf. leads on to further cf.s)
+        go("#q=Demotic")
+        card = page.query_selector(".u:has(button.cfbtn)")
+        check(card is not None, "results with similar passages get a cf. button")
+        src_art = card.get_attribute("data-uid").rsplit(".", 1)[0]
+        card.query_selector("button.cfbtn").click()
+        cfs = [li.get_attribute("data-uid") for li in card.query_selector_all(".cflist li")]
+        arts = [u.rsplit(".", 1)[0] for u in cfs]
+        check(1 <= len(cfs) <= 5 and src_art not in arts and all(arts.count(x) <= 2 for x in arts),
+              "cf. lists 1-5 passages from other articles, at most 2 per article")
+        check(card.query_selector("button.cfbtn").get_attribute("aria-expanded") == "true", "cf. button reports expanded")
+        card.query_selector(".cflist a.follow").click()
+        page.wait_for_timeout(300)
+        check(status().startswith("Trail") and len(page.query_selector_all(".crumbs .crumb")) == 2 and "trail=" in page.url,
+              "follow starts a two-step trail in the URL")
+        check(len(page.query_selector_all("aside button.a")) <= 3, "sidebar lists only the trail's articles")
+        trail_url = page.url
+        nxt = page.query_selector("ul.cflist a.follow")
+        check(nxt is not None, "a trail offers onward cf.s")
+        if nxt:
+            nxt.click()
+            page.wait_for_timeout(300)
+            check(len(page.query_selector_all(".crumbs .crumb")) == 3, "following again extends the trail")
+            page.go_back()
+            page.wait_for_timeout(300)
+            check(page.url == trail_url, "browser Back steps back along the trail")
+        page.click(".crumbs a.crumb")
+        page.wait_for_timeout(300)
+        check(len(page.query_selector_all(".crumbs .crumb")) == 1, "a breadcrumb cuts the trail back to it")
+        page.click("#endtrail")
+        page.wait_for_timeout(300)
+        check("trail=" not in page.url and page.input_value("#q") == "Demotic" and n_passages() > 0,
+              "back to search keeps the query")
+        go("#q=amphora&trail=999.1")
+        check(not status().startswith("Trail") and n_passages() > 0, "an invalid trail is ignored")
+
+        stale = browser.new_page()
+        stale.on("pageerror", lambda e: errors.append("stale related.js: " + str(e)))
+        stale.route("**/related.js", lambda r: r.fulfill(content_type="text/javascript",
+                    body=(ROOT / "related.js").read_text(encoding="utf-8").replace('"data_version":"', '"data_version":"x', 1)))
+        stale.goto(base + "#q=triplicity")
+        stale.wait_for_timeout(500)
+        check(stale.query_selector("button.cfbtn") is None and stale.inner_text("#status")[:1].isdigit(),
+              "a related.js from another data version is ignored; search still works")
+        stale.close()
+
+        page.set_viewport_size({"width": 390, "height": 800})
+        go("#q=honey")
+        check(n_passages() > 0, "narrow (phone) layout works")
+
+        fpage = browser.new_page()
+        fpage.on("pageerror", lambda e: errors.append("file:// " + str(e)))
+        fpage.goto((ROOT / "index.html").as_uri() + "#q=amphora")
+        fpage.wait_for_timeout(500)
+        check(fpage.inner_text("#status")[:1].isdigit(), "works from file://")
+
+        check(not errors, "no page errors" + (": " + "; ".join(errors) if errors else ""))
+        browser.close()
+
+    print(f"\n{'FAILED: ' + str(len(failures)) if failures else 'all passed'}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

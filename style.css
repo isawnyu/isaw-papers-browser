@@ -7,7 +7,7 @@ header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1p
 h1{font:600 18px/1.2 Georgia,serif;margin:0}
 /* The same row of view links on every page; aria-current marks the page shown. */
 .titlebar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin:0 0 8px;padding-right:110px}
-.views{display:flex;gap:16px;font:13px sans-serif}
+.views{display:flex;flex-wrap:wrap;gap:2px 16px;font:13px sans-serif}
 .views a{color:var(--accent);text-decoration:none;padding-bottom:1px;border-bottom:2px solid transparent;white-space:nowrap}
 .views a:hover{border-bottom-color:#dccbeb}
 .views a[aria-current=page]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}

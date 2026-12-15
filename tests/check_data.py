@@ -171,6 +171,93 @@ def check_entities(ent, data):
     return problems
 
 
+PARSED_COLS = ["entry", "kind", "type", "authors", "editors", "year", "title", "container", "volume", "series",
+               "place", "publisher", "pages", "cite_key", "source"]
+
+
+def check_bibliography(bib, data):
+    """bibliography.js against data.js, and bibliography/parsed.tsv (the fields read by Claude Opus 5.5)."""
+    import csv
+    import hashlib
+    import re
+    import unicodedata
+    problems = []
+    p = problems.append
+    if bib.get("data_version") != data.get("version"):
+        return ["bibliography.js was built from another data.js (rebuild with build_bibliography.py)"]
+    rows = list(csv.reader((jsdata.ROOT / "bibliography" / "parsed.tsv").open(encoding="utf-8"), delimiter="\t"))
+    if rows[0] != PARSED_COLS:
+        return ["bibliography/parsed.tsv: unexpected columns"]
+    parsed = {}
+    for r in rows[1:]:
+        if len(r) != len(PARSED_COLS):
+            p(f"parsed.tsv: row with {len(r)} fields: {r[:2]}")
+            continue
+        d = dict(zip(PARSED_COLS, r))
+        if d["kind"] not in ("m", "e", "r", "d", "x") or d["type"] not in ("a", "b", "c", "t", "w", "o"):
+            p(f"parsed.tsv: {d['entry']}: bad kind or type")
+        if d["source"] != "Claude Opus 5.5":
+            p(f"parsed.tsv: {d['entry']}: source must name the model")
+        if d["kind"] != "x" and not d["title"]:
+            p(f"parsed.tsv: {d['entry']}: no title")
+        parsed[d["entry"]] = d
+    def norm(s):
+        s = unicodedata.normalize("NFKD", s)
+        s = "".join(c for c in s if not unicodedata.combining(c))
+        s = re.sub(r"[“”„«»\"‘’'`´]", "", s)
+        return re.sub(r"\s+", " ", re.sub(r"[–—‒‑-]", "-", s)).strip().lower()
+    units, copied, checked = {}, 0, 0
+    for a in data["articles"]:
+        for i, u in enumerate(a["units"]):
+            if u[0] != "bibliography":
+                continue
+            uid = jsdata.uid(a["id"], i)
+            k = hashlib.sha1(u[3].encode("utf-8")).hexdigest()[:12]
+            d = parsed.get(k)
+            if d is None:
+                p(f"parsed.tsv: no row for bibliography passage {uid}")
+                continue
+            units[uid] = d["kind"]
+            if d["kind"] != "x":
+                checked += 1
+                copied += norm(d["title"]) in norm(u[3])
+    # titles are copied as written: a few are built from the entry ("Review of …") or joined over two passages
+    if checked and copied / checked < 0.98:
+        p(f"parsed.tsv: only {copied} of {checked} titles occur in their entries")
+    seen = {}
+    wids = set()
+    for w in bib.get("works", []):
+        wids.add(w.get("id"))
+        if not w.get("entries") or not w.get("articles"):
+            p(f"bibliography.js: work {w.get('id')} has no entries or articles")
+            continue
+        arts = set()
+        for e in w["entries"]:
+            if not e.get("fields", {}).get("title"):
+                p(f"bibliography.js: {w['id']}: entry without title")
+            for uid in e.get("uids", []):
+                if uid not in units:
+                    p(f"bibliography.js: {w['id']}: {uid} is not a bibliography passage")
+                elif units[uid] == "x":
+                    p(f"bibliography.js: {w['id']}: {uid} is not an entry (kind x)")
+                if uid in seen:
+                    p(f"bibliography.js: {uid} in two works ({seen[uid]}, {w['id']})")
+                seen[uid] = w["id"]
+                arts.add(uid.rsplit(".", 1)[0])
+        if arts != set(w["articles"]):
+            p(f"bibliography.js: {w['id']}: articles do not match its entries")
+    missing = [u for u, k in units.items() if k != "x" and u not in seen]
+    if missing:
+        p(f"bibliography.js: {len(missing)} entries in no work, e.g. {missing[:5]}")
+    for person in bib.get("people", []):
+        if any(wid not in wids for wid, _ in person.get("works", [])):
+            p(f"bibliography.js: {person.get('name')}: unknown work")
+    m = bib.get("method", {})
+    if not all(k in m.get("split", {}) for k in ("checked", "right")) or not all(k in m.get("group", {}) for k in ("pairs", "pairs_right", "missed")):
+        p("bibliography.js: method (measured quality) incomplete")
+    return problems
+
+
 def main():
     data = jsdata.read(jsdata.DATA, jsdata.DATA_VAR)
     if data is None:
@@ -187,6 +274,11 @@ def main():
         problems.append("entities.js missing or not window.ISAW_ENTITIES = {...}; (build with build_entities.py)")
     elif not problems:
         problems += check_entities(ent, data)
+    bib = jsdata.read(jsdata.BIBLIOGRAPHY, jsdata.BIBLIOGRAPHY_VAR)
+    if bib is None:
+        problems.append("bibliography.js missing or not window.ISAW_BIBLIOGRAPHY = {...}; (build with build_bibliography.py)")
+    elif not problems:
+        problems += check_bibliography(bib, data)
     if problems:
         print(f"{len(problems)} problem(s):")
         print("\n".join("  " + x for x in problems[:100]))
@@ -195,7 +287,8 @@ def main():
     links = sum(len(v) for v in rel["related"].values())
     print(f"data.js OK: {len(data['articles'])} articles, {n} units, version {data['version']}\n"
           f"related.js OK: {len(rel['related'])} passages with cf., {links} links\n"
-          "entities.js OK: " + ", ".join(f"{len(ent[k])} {k}" for k in ENTITY_ID))
+          "entities.js OK: " + ", ".join(f"{len(ent[k])} {k}" for k in ENTITY_ID) + "\n"
+          f"bibliography.js OK: {len(bib['works'])} works, {len(bib['people'])} people")
     return 0
 
 

@@ -1,0 +1,1627 @@
+{
+"data_version": "a6fe77c22b55795b",
+"links": {
+"1.216": [
+"http://lccn.loc.gov/93193418",
+"http://www.worldcat.org/oclc/29220152"
+],
+"1.217": [
+"http://www.worldcat.org/oclc/41948568"
+],
+"1.218": [
+"http://www.worldcat.org/oclc/79205974"
+],
+"1.219": [
+"http://lccn.loc.gov/79641482",
+"http://www.worldcat.org/oclc/50012294"
+],
+"1.220": [
+"http://lccn.loc.gov/g01002869",
+"http://www.worldcat.org/oclc/21477521"
+],
+"1.221": [
+"http://lccn.loc.gov/90648234",
+"http://www.worldcat.org/oclc/6000500"
+],
+"1.222": [
+"http://www.worldcat.org/oclc/2755787"
+],
+"1.223": [
+"http://lccn.loc.gov/63024699",
+"http://www.worldcat.org/oclc/1482042"
+],
+"1.224": [
+"http://lccn.loc.gov/07010715",
+"http://www.worldcat.org/oclc/12049304"
+],
+"1.225": [
+"http://lccn.loc.gov/72623385",
+"http://www.worldcat.org/oclc/1852497"
+],
+"1.226": [
+"http://www.worldcat.org/oclc/30420694"
+],
+"1.227": [
+"http://www.worldcat.org/oclc/49598055"
+],
+"1.228": [
+"http://www.jstor.org/stable/20191756"
+],
+"1.229": [
+"http://lccn.loc.gov/2009940670",
+"http://www.worldcat.org/oclc/401154038"
+],
+"1.230": [
+"http://lccn.loc.gov/95210410",
+"http://www.worldcat.org/oclc/37465295"
+],
+"1.231": [
+"http://lccn.loc.gov/99180146",
+"http://www.worldcat.org/oclc/715933772"
+],
+"1.232": [
+"http://www.worldcat.org/oclc/487029650"
+],
+"1.233": [
+"http://lccn.loc.gov/90083199",
+"http://www.worldcat.org/oclc/27934580"
+],
+"1.234": [
+"http://lccn.loc.gov/99022168",
+"http://www.worldcat.org/oclc/642505488"
+],
+"1.235": [
+"http://lccn.loc.gov/2005356577",
+"http://www.worldcat.org/oclc/63518345"
+],
+"1.237": [
+"http://www.worldcat.org/oclc/6809060"
+],
+"1.238": [
+"http://www.worldcat.org/oclc/715903567"
+],
+"1.239": [
+"http://lccn.loc.gov/75008778",
+"http://www.worldcat.org/oclc/1273428"
+],
+"1.240": [
+"http://lccn.loc.gov/53016521",
+"http://www.worldcat.org/oclc/5758156"
+],
+"1.241": [
+"http://lccn.loc.gov/59011559",
+"http://www.worldcat.org/oclc/1875454"
+],
+"1.242": [
+"http://www.worldcat.org/oclc/637871523"
+],
+"1.243": [
+"http://lccn.loc.gov/77577760",
+"http://www.worldcat.org/oclc/3104952"
+],
+"1.244": [
+"http://lccn.loc.gov/76048152",
+"http://www.worldcat.org/oclc/2542748"
+],
+"1.245": [
+"http://lccn.loc.gov/87144182",
+"http://www.worldcat.org/oclc/15236112"
+],
+"1.246": [
+"http://www.worldcat.org/oclc/68344325"
+],
+"1.247": [
+"http://www.jstor.org/stable/603245"
+],
+"1.248": [
+"http://lccn.loc.gov/88030306",
+"http://www.worldcat.org/oclc/18682759"
+],
+"1.249": [
+"http://lccn.loc.gov/97044943",
+"http://www.worldcat.org/oclc/37928510"
+],
+"1.250": [
+"http://www.jstor.org/stable/1359035"
+],
+"1.251": [
+"http://lccn.loc.gov/2010332302",
+"http://www.worldcat.org/oclc/551681387"
+],
+"10.103": [
+"http://dx.doi.org/10.5284/1028192"
+],
+"10.68": [
+"http://chronique.efa.gr/index.php/fiches/voir/1417/"
+],
+"11.103": [
+"http://www.antikythera-mechanism.gr/node/616"
+],
+"11.106": [
+"https://hdl.handle.net/2333.1/xgxd26r7"
+],
+"11.107": [
+"http://www.nature.com/nature/journal/v454/n7204/extref/nature07130-s1.pdf"
+],
+"11.108": [
+"http://www.nature.com/nature/journal/v444/n7119/extref/nature05357-s1.pdf"
+],
+"11.111": [
+"http://pos.sissa.it/cgi-bin/reader/conf.cgi?confid=17"
+],
+"11.118": [
+"http://fsoso.free.fr/antikythera/DOCS/AG&MW%20Olympia2002text%20tables%20notes.pdf"
+],
+"11.123": [
+"http://www.antikythera-mechanism.gr/node/610"
+],
+"11.99": [
+"http://link.springer.com/journal/407/68/1/page/1"
+],
+"12.542": [
+"http://www.alcyone.de/alcyone_ephemeris.html"
+],
+"12.549": [
+"http://cil.bbaw.de/cil_en/dateien/cil_baende.html"
+],
+"12.572": [
+"http://ssd.jpl.nasa.gov/horizons.cgi"
+],
+"12.597": [
+"http://www.staff.science.uu.nl/~gent0113/astro/almagestephemeris_main.htm"
+],
+"13.430": [
+"https://doi.org/10.11588/dco.2017.0.35893"
+],
+"13.439": [
+"https://escholarship.org/uc/item/9qx38718"
+],
+"15.23": [
+"http://www.alcyone.de"
+],
+"16.106": [
+"https://doi.org/10.1007/s00004-018-0388-6"
+],
+"16.107": [
+"https://arxiv.org/abs/1706.06765"
+],
+"16.93": [
+"https://doi.org/10.5194/isprsarchives-XL-5-W4-85-2015"
+],
+"16.97": [
+"https://www.archeonil.fr/revue/AN19-2009-Ikram.pdf"
+],
+"17.445": [
+"https://doi.org/10.1371/journal.pone.0103275"
+],
+"17.447": [
+"http://www.nature.com/nature/journal/v444/n7119/suppinfo/nature05357.html"
+],
+"17.448": [
+"http://www.nature.com/nature/journal/v454/n7204/extref/nature07130-s1.pdf"
+],
+"17.478": [
+"https://doi.org/10.1371/journal.pone.0207430"
+],
+"18-10.21": [
+"http://hrcak.srce.hr/index.php?show=clanak&id_clanak_jezik=141909"
+],
+"18-11.27": [
+"http://aof.revues.org/1742"
+],
+"18-4.84": [
+"http://psd.museum.upenn.edu/epsd/"
+],
+"18-4.85": [
+"http://etcsl.orinst.ox.ac.uk/"
+],
+"18-4.92": [
+"https://doi.org/10.1017/S1743921311002158"
+],
+"18-5.58": [
+"https://oi.uchicago.edu/research/publications/demotic-dictionary-oriental-institute-university-chicago"
+],
+"18-5.62": [
+"https://www.dwl.aegyptologie.lmu.de/index.php"
+],
+"18-7.57": [
+"http://escholarship.org/uc/item/3kk97509"
+],
+"18-7.61": [
+"http://archive-ouverte.unige.ch/unige:24160"
+],
+"18-7.64": [
+"http://repositories.cdlib.org/nelc/uee/1006"
+],
+"2.112": [
+"http://www.worldcat.org/oclc/53854696"
+],
+"2.113": [
+"http://www.worldcat.org/oclc/648021649"
+],
+"2.114": [
+"http://lccn.loc.gov/2007270167"
+],
+"2.115": [
+"http://lccn.loc.gov/2002153416"
+],
+"2.116": [
+"http://www.tyndale.cam.ac.uk/Egypt/ptolemies/ptolemies.htm"
+],
+"2.117": [
+"http://lccn.loc.gov/2003435796"
+],
+"2.118": [
+"http://lccn.loc.gov/99049898"
+],
+"2.119": [
+"http://lccn.loc.gov/2005015751"
+],
+"2.120": [
+"http://www.worldcat.org/oclc/53177656"
+],
+"2.121": [
+"http://lccn.loc.gov/2005028730"
+],
+"2.122": [
+"http://lccn.loc.gov/00020437"
+],
+"2.123": [
+"http://lccn.loc.gov/2001406900"
+],
+"2.124": [
+"http://lccn.loc.gov/2005053834"
+],
+"2.125": [
+"http://lccn.loc.gov/2004300603"
+],
+"2.126": [
+"http://lccn.loc.gov/98227563"
+],
+"2.127": [
+"http://www.worldcat.org/oclc/47946594"
+],
+"2.128": [
+"http://lccn.loc.gov/2005058631"
+],
+"2.131": [
+"http://www.worldcat.org/oclc/470118607"
+],
+"2.132": [
+"http://lccn.loc.gov/2002015293"
+],
+"2.133": [
+"http://lccn.loc.gov/2005044343"
+],
+"2.134": [
+"http://www.worldcat.org/oclc/71945655"
+],
+"2.138": [
+"http://www.worldcat.org/oclc/45197750"
+],
+"2.139": [
+"http://lccn.loc.gov/2010213572"
+],
+"2.141": [
+"http://www.worldcat.org/oclc/77265780"
+],
+"2.142": [
+"http://www.worldcat.org/oclc/312919316"
+],
+"2.143": [
+"http://www.worldcat.org/oclc/312754371"
+],
+"2.144": [
+"http://www.worldcat.org/oclc/43605390"
+],
+"2.145": [
+"http://www.worldcat.org/oclc/43916721"
+],
+"2.146": [
+"http://www.worldcat.org/oclc/46602019"
+],
+"2.147": [
+"http://www.worldcat.org/oclc/41506472"
+],
+"2.148": [
+"http://lccn.loc.gov/2004304144"
+],
+"2.149": [
+"http://www.worldcat.org/oclc/313836414"
+],
+"2.151": [
+"http://www.worldcat.org/oclc/468193835"
+],
+"2.152": [
+"http://www.worldcat.org/oclc/49035640"
+],
+"2.153": [
+"http://lccn.loc.gov/2001029132"
+],
+"2.154": [
+"http://www.worldcat.org/oclc/49657138"
+],
+"2.155": [
+"http://lccn.loc.gov/98190453"
+],
+"2.156": [
+"http://www.worldcat.org/oclc/468012072"
+],
+"2.158": [
+"http://lccn.loc.gov/2009292326"
+],
+"2.160": [
+"http://lccn.loc.gov/2002490223"
+],
+"2.162": [
+"http://lccn.loc.gov/00111971"
+],
+"2.163": [
+"http://www.megagem.com/ancient/paper.html"
+],
+"2.165": [
+"http://lccn.loc.gov/2004418311"
+],
+"2.166": [
+"http://lccn.loc.gov/00693821"
+],
+"2.167": [
+"http://www.worldcat.org/oclc/35697408"
+],
+"2.168": [
+"http://lccn.loc.gov/99223467"
+],
+"2.173": [
+"http://www.worldcat.org/oclc/180016015"
+],
+"2.175": [
+"http://www.worldcat.org/oclc/50606082"
+],
+"2.182": [
+"http://lccn.loc.gov/98221283"
+],
+"2.183": [
+"http://www.worldcat.org/oclc/39522642"
+],
+"2.189": [
+"http://www.worldcat.org/oclc/41506472"
+],
+"2.192": [
+"http://www.worldcat.org/oclc/37468544"
+],
+"2.201": [
+"http://www.worldcat.org/oclc/44483193"
+],
+"2.208": [
+"http://www.princeton.edu/%7Epswpc/pdfs/manning/120603.pdf"
+],
+"2.213": [
+"http://www.worldcat.org/oclc/493346565"
+],
+"2.217": [
+"http://lccn.loc.gov/84220823"
+],
+"2.226": [
+"http://www.worldcat.org/oclc/37468544"
+],
+"2.233": [
+"http://www.worldcat.org/oclc/38212664"
+],
+"2.242": [
+"http://www.uni-giessen.de/altertum"
+],
+"2.268": [
+"http://www.ptolemaic.net/two-eagles/index.htm"
+],
+"2.299": [
+"http://www.ptolemaic.net/"
+],
+"2.321": [
+"http://www.hadashot-esi.org.il/report_detail_eng.asp?search=&id=284&mag_id=111"
+],
+"2.342": [
+"http://www.hadashot-esi.org.il/report_detail_eng.asp?id=395&mag_id.111"
+],
+"2.393": [
+"http://www.cealex.org/sitecealex/navigation/FENETR_NAVetudes_Fhtm"
+],
+"2.398": [
+"http://www.megagem.com/ancient/paper.html"
+],
+"2.418": [
+"http://ccat.sas.upenn.edu/bmcr/2008/2008-01-18.html"
+],
+"20-10.100": [
+"http://www.digitalhumanities.org/dhq/vol/3/1/000023/000023.html"
+],
+"20-10.101": [
+"https://syriaccorpus.org/index.html"
+],
+"20-10.102": [
+"https://people.well.com/user/doctorow/metacrap.htm"
+],
+"20-10.103": [
+"http://dl.acm.org/citation.cfm?id=2771204.2771206"
+],
+"20-10.104": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/7/"
+],
+"20-10.105": [
+"https://www.theatlantic.com/international/archive/2017/02/the-monk-who-saves-manuscripts-from-isis/517611/"
+],
+"20-10.108": [
+"http://syriaca.org/bible"
+],
+"20-10.110": [
+"https://hugoye.bethmardutho.org/article/hv15n1heal"
+],
+"20-10.111": [
+"https://doi.org/10.2200/S00334ED1V01Y201102WBE001"
+],
+"20-10.112": [
+"https://heinonline.org/HOL/P?h=hein.journals/injculpy19&i=367"
+],
+"20-10.114": [
+"https://doi.org/10.2200/S00452ED1V01Y201210WBE003"
+],
+"20-10.115": [
+"http://syriac.msscatalog.org/"
+],
+"20-10.116": [
+"https://doi.org/10.2307/1582303"
+],
+"20-10.119": [
+"https://gedsh.bethmardutho.org/index.html"
+],
+"20-10.120": [
+"https://www.loc.gov/catdir/cpso/romanization/syriac.pdf"
+],
+"20-10.121": [
+"https://lod-cloud.net/"
+],
+"20-10.122": [
+"https://www.chronicle.com/article/How-Google-Scrambled-the/246382"
+],
+"20-10.123": [
+"https://hugoye.bethmardutho.org/article/hv13n2michelson"
+],
+"20-10.124": [
+"https://doi.org/10.1163/21659214-90000073"
+],
+"20-10.125": [
+"http://hdl.handle.net/1803/8344"
+],
+"20-10.126": [
+"http://syriaca.org/bibl"
+],
+"20-10.127": [
+"http://syriaca.org/resources/pdfs/report-on-destruction-2014.pdf"
+],
+"20-10.128": [
+"http://syriaca.org/authors"
+],
+"20-10.129": [
+"http://syriaca.org/nhsl"
+],
+"20-10.131": [
+"http://syriaca.org/sbd"
+],
+"20-10.132": [
+"http://hdl.handle.net/1969.1/158440"
+],
+"20-10.133": [
+"https://serials.atla.com/tcb/article/view/668"
+],
+"20-10.135": [
+"https://github.com/lawdi/LAWD"
+],
+"20-10.136": [
+"http://archive.org/details/syriacusthesaur01paynuoft"
+],
+"20-10.137": [
+"http://commons.pelagios.org/"
+],
+"20-10.141": [
+"https://hugoye.bethmardutho.org/article/hv3n1vanrompay"
+],
+"20-10.144": [
+"http://syriaca.org/q"
+],
+"20-10.145": [
+"http://syriaca.org/bhse"
+],
+"20-10.146": [
+"https://www.w3.org/TR/cooluris/"
+],
+"20-10.147": [
+"http://hangingtogether.org/?p=2621"
+],
+"20-10.148": [
+"https://doi.org/10.1177/0162243909357755"
+],
+"20-10.149": [
+"https://doi.org/10.1007/s00799-004-0105-9"
+],
+"20-10.150": [
+"https://srophe.app/"
+],
+"20-10.153": [
+"https://tei-c.org/Vault/P5/3.4.0/doc/tei-p5-doc/en/html/",
+"https://doi.org/10.5281/zenodo.3413524"
+],
+"20-10.154": [
+"https://doi.org/10.5749/j.ctt1cn6thb.9"
+],
+"20-10.155": [
+"http://syriaca.org/documentation/faq.html"
+],
+"20-10.156": [
+"https://unesdoc.unesco.org/ark:/48223/pf0000132540"
+],
+"20-10.157": [
+"https://unesdoc.unesco.org/ark:/48223/pf0000133171.page=80"
+],
+"20-10.158": [
+"https://undocs.org/en/S/RES/2347(2017)"
+],
+"20-10.159": [
+"http://hdl.handle.net/2142/189"
+],
+"20-10.161": [
+"https://doi.org/10.1007/978-3-319-70232-2_7"
+],
+"20-10.162": [
+"https://www.libres-ejournal.info/2706/"
+],
+"20-10.163": [
+"http://hdl.handle.net/10453/59579"
+],
+"20-10.70": [
+"https://doi.org/10.1016/C2010-0-68657-3"
+],
+"20-10.71": [
+"https://doi.org/10.5334/dsj-2017-019"
+],
+"20-10.72": [
+"https://www.jstor.org/stable/j.ctv3s8tgt.14"
+],
+"20-10.73": [
+"https://openaccess.leidenuniv.nl/handle/1887/17919"
+],
+"20-10.74": [
+"http://syriaca.org/blog/2016/04/4192016-syriaca-org-developing-linked-open-dataset/"
+],
+"20-10.75": [
+"http://www.clir.org/pubs/reports/pub150"
+],
+"20-10.77": [
+"http://pleiades.stoa.org"
+],
+"20-10.78": [
+"http://archive.org/details/geschichtedersyr00baumuoft"
+],
+"20-10.80": [
+"http://www.w3.org/DesignIssues/LinkedData.html"
+],
+"20-10.81": [
+"http://betamasaheft.eu/"
+],
+"20-10.85": [
+"https://programminghistorian.org/en/lessons/intro-to-linked-data"
+],
+"20-10.86": [
+"http://hdl.handle.net/2142/97228"
+],
+"20-10.87": [
+"https://doi.org/10.1002/pra2.2016.14505301009"
+],
+"20-10.90": [
+"https://gedsh.bethmardutho.org/Bardaisan"
+],
+"20-10.91": [
+"https://doi.org/10.1353/earl.0.0014"
+],
+"20-10.93": [
+"http://books.openedition.org/oep/426"
+],
+"20-10.94": [
+"http://www.theatlantic.com/past/docs/unbound/flashbks/computer/bushf.htm"
+],
+"20-10.95": [
+"http://syriaca.org/geo"
+],
+"20-10.97": [
+"https://hugoye.bethmardutho.org/article/hv15n1coakley"
+],
+"20-10.98": [
+"https://doi.org/10.1045/march2006-crane"
+],
+"20-10.99": [
+"http://www.digitalhumanities.org/dhq/vol/3/1/000034/000034.html"
+],
+"20-11.11": [
+"http://hdl.handle.net/2451/29592"
+],
+"20-11.13": [
+"http://xtf-prod.stanford.edu/xtf/view?docId=tei/ab-193.xml"
+],
+"20-11.14": [
+"https://github.com/papyri/navigator"
+],
+"20-11.15": [
+"https://www.trismegistos.org"
+],
+"20-11.16": [
+"http://www.w3.org/TR/2014/REC-rdf11-concepts-20140225"
+],
+"20-11.17": [
+"http://www.stoa.org/archives/1263"
+],
+"20-12.100": [
+"http://www.getty.edu/research/tools/vocabularies/Linked_Data_Getty_Vocabularies.pdf"
+],
+"20-12.103": [
+"http://csanet.org/newsletter/fall10/nlf1001.html"
+],
+"20-12.104": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/7/kansa/"
+],
+"20-12.105": [
+"https://financialobserver.eu/cse-and-cis/between-wealth-and-poverty-former-yugoslavia-25-years-after-the-breakup/"
+],
+"20-12.108": [
+"https://programminghistorian.org/en/lessons/graph-databases-and-SPARQL"
+],
+"20-12.111": [
+"http://nbn-resolving.de/urn:nbn:de:bsz:16-ai-261628"
+],
+"20-12.117": [
+"http://grandtourdalmatia.org/chrono-geographical-database/database"
+],
+"20-12.120": [
+"http://www.ethnologue.com"
+],
+"20-12.122": [
+"https://doi.org/10.1017/S1380203814000038"
+],
+"20-12.128": [
+"https://www.w3.org/TR/skos-reference/"
+],
+"20-12.86": [
+"http://www.ariadne-infrastructure.eu/"
+],
+"20-12.87": [
+"https://doi.org/10.1017/S0075435818000874"
+],
+"20-12.88": [
+"https://programminghistorian.org/en/lessons/preserving-your-research-data"
+],
+"20-12.90": [
+"https://www.w3.org/DesignIssues/LinkedData.html"
+],
+"20-12.91": [
+"https://programminghistorian.org/en/lessons/intro-to-linked-data"
+],
+"20-12.94": [
+"http://83.212.168.219/CIDOC-CRM/Version/version-6.2.1"
+],
+"20-12.96": [
+"http://www.getty.edu/research/tools/vocabularies/lod"
+],
+"20-12.97": [
+"http://legacy.ariadne-infrastructure.eu/wp-content/uploads/2019/01/ARIADNE_archaeological_LOD_study_10-2016-1.pdf"
+],
+"20-12.98": [
+"https://o-date.github.io/draft/book"
+],
+"20-13.51": [
+"https://www.chronicle.com/article/Digital-Is-Not-the/241634"
+],
+"20-13.54": [
+"http://www.digitalhumanities.org/dhqdev/vol/6/2/000120/000120.html"
+],
+"20-2.34": [
+"https://programminghistorian.org/en/lessons/intro-to-linked-data"
+],
+"20-2.37": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/7/"
+],
+"20-2.38": [
+"https://doi.org/10.1080/00182370.2020.1725992"
+],
+"20-2.39": [
+"https://doi.org/10.1007/978-3-030-37569-0_13"
+],
+"20-3.73": [
+"https://doi.org/10.1016/0004-3702(84)90008-0"
+],
+"20-3.74": [
+"https://www.w3.org/DesignIssues/LinkedData.html"
+],
+"20-3.75": [
+"https://doi.org/10.1177/0165551518789874"
+],
+"20-3.76": [
+"https://doi.org/10.1002/asi.21378"
+],
+"20-3.77": [
+"http://www.digitalhumanities.org/dhq/vol/3/1/000030/000030.html"
+],
+"20-3.78": [
+"https://doi.org/10.1007/s12145-014-0170-6"
+],
+"20-3.79": [
+"http://dx.doi.org/10.5334/bat.b"
+],
+"20-3.80": [
+"https://doi.org/10.1073/pnas.1408439111"
+],
+"20-3.81": [
+"http://proceedings.caaconference.org/files/2004/10_Doerr_et_al_CAA_2004.pdf"
+],
+"20-3.82": [
+"https://doi.org/10.2307/2504611"
+],
+"20-3.84": [
+"http://www.morganclaypool.com/doi/abs/10.2200/S00334ED1V01Y201102WBE001"
+],
+"20-3.85": [
+"http://dl.acm.org/citation.cfm?id=2615569.2615693"
+],
+"20-3.86": [
+"https://tools.ietf.org/html/draft-kunze-ark-15"
+],
+"20-3.90": [
+"https://doi.org/10.1007/s00799-015-0159-x"
+],
+"20-3.91": [
+"https://doi.org/10.1111/j.2041-5370.2016.12037.x"
+],
+"20-3.93": [
+"https://doi.org/10.1029/2005JD006079"
+],
+"20-3.94": [
+"https://medium.com/pelagios/introducing-the-webmaps-t-working-group-7cff98021e42"
+],
+"20-3.96": [
+"http://eprints.soton.ac.uk/343484"
+],
+"20-4.63": [
+"http://snapdrgn.net/cookbook/"
+],
+"20-4.64": [
+"http://dx.doi.org/10.11588/dco.2017.0.37975"
+],
+"20-4.66": [
+"http://factoid-dighum.kcl.ac.uk/"
+],
+"20-4.68": [
+"http://www.trismegistos.org/ref/depauw_vanbeek.pdf"
+],
+"20-4.72": [
+"https://ilk.uvt.nl/amicus/amicus_ws2010_proceedings.html"
+],
+"20-4.73": [
+"https://eprints.soton.ac.uk/264704/"
+],
+"20-4.75": [
+"http://www.tei-c.org/release/doc/tei-p5-doc/en/html/ND.html#NDPERS"
+],
+"20-4.76": [
+"http://dx.doi.org/10.11588/dco.2017.0.35822"
+],
+"20-4.78": [
+"http://dx.doi.org/10.5334/bat.i"
+],
+"20-5.110": [
+"http://3dhop.net"
+],
+"20-5.111": [
+"https://lib.vt.edu/research-teaching/lib3dvr.html"
+],
+"20-5.112": [
+"http://vrpreservation.oucreate.com/Colloquium"
+],
+"20-5.113": [
+"https://3d.si.edu/about"
+],
+"20-5.114": [
+"https://hal.inria.fr/hal-01526713"
+],
+"20-5.115": [
+"https://doi.org/10.5281/zenodo.1311780"
+],
+"20-5.116": [
+"https://doi.org/10.25820/jf6v-7y71"
+],
+"20-5.117": [
+"https://projects.iq.harvard.edu/buildingtomorrow/home"
+],
+"20-5.118": [
+"https://cs3dp.org"
+],
+"20-5.119": [
+"https://doi.org/10.25820/pv5r-ma93"
+],
+"20-5.120": [
+"http://culturalheritageimaging.org"
+],
+"20-5.121": [
+"https://doi.org/10.1038/461145a"
+],
+"20-5.122": [
+"https://doi.org/10.29242/spec.354"
+],
+"20-5.123": [
+"https://www.neh.gov/divisions/odh/institutes/humanities-heritage-3d-visualization-theory-and-practice"
+],
+"20-5.124": [
+"http://iiif.io/community/groups/3d/charter"
+],
+"20-5.125": [
+"http://www.w3.org/standards/semanticweb/data"
+],
+"20-5.126": [
+"https://doi.org/10.29173/iq20"
+],
+"20-5.127": [
+"https://guides.archaeologydataservice.ac.uk/g2gp/CreateData_1-2"
+],
+"20-5.128": [
+"http://www.parthenos-project.eu/digital-3d-objects-in-art-and-humanities-workshop"
+],
+"20-5.129": [
+"https://www.loc.gov/standards/premis/v3/premis-3-0-final.pdf"
+],
+"20-5.130": [
+"http://dspace.mit.edu/handle/1721.1/46329"
+],
+"20-5.131": [
+"https://core.tdar.org/"
+],
+"20-5.132": [
+"https://guides.archaeologydataservice.ac.uk/g2gp/3d_Toc"
+],
+"20-5.133": [
+"https://doi.org/10.25820/pde5-6k85"
+],
+"20-6.100": [
+"https://doi.org/10.5281/zenodo.1035892"
+],
+"20-6.101": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/7/meadows-gruber"
+],
+"20-6.93": [
+"http://dx.doi.org/10.26608/gruber_roman_numismatics"
+],
+"20-6.94": [
+"https://doi.org/10.5281/zenodo.1304269"
+],
+"20-6.95": [
+"https://doi.org/10.5281/zenodo.1484529"
+],
+"20-6.96": [
+"https://pro.europeana.eu/files/Europeana_Professional/Share_your_data/Technical_requirements/EDM_profiles/IIIFtoEDM_profile_042016.pdf"
+],
+"20-6.98": [
+"http://hdl.handle.net/10443/1467"
+],
+"20-7.209": [
+"https://doi.org/10.5281/zenodo.46784"
+],
+"20-7.210": [
+"https://www.w3.org/TR/rdf-sparql-XMLres/"
+],
+"20-7.211": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/7/blackwell-smith/"
+],
+"20-7.212": [
+"https://doi.org/10.1016/j.engappai.2016.01.005"
+],
+"20-7.213": [
+"https://doi.org/10.1093/llc/fqn018"
+],
+"20-7.214": [
+"https://betamasaheft.eu/permanent/1b5d1fa46d442853562de2504b8dea3671ffb9a1/manuscripts/GAet7/main"
+],
+"20-7.215": [
+"https://doi.org/10.4000/jtei.1191"
+],
+"20-7.217": [
+"https://doi.org/10.1515/9783110496956"
+],
+"20-7.219": [
+"https://www.w3.org/TR/sparql11-query/"
+],
+"20-7.221": [
+"https://doi.org/10.4242/balisagevol19.liuzzo01"
+],
+"20-7.222": [
+"http://syriaca.org/blog/2016/04/4192016-syriaca-org-developing-linked-open-dataset/"
+],
+"20-7.225": [
+"https://betamasaheft.eu/permanent/fe9144a37168c850ac17c71a7ffcbbe726f3ff95/manuscripts/RNBefns1/main"
+],
+"20-7.228": [
+"https://www.w3.org/TR/sparql11-federated-query/"
+],
+"20-7.229": [
+"https://betamasaheft.eu/permanent/47a60cf9655a2339d7576c28a03405cf9ace7ba2/manuscripts/BNFet165/main"
+],
+"20-7.230": [
+"https://betamasaheft.eu/permanent/fe9144a37168c850ac17c71a7ffcbbe726f3ff95/manuscripts/BNFet80/main"
+],
+"20-7.231": [
+"https://betamasaheft.eu/permanent/fe9144a37168c850ac17c71a7ffcbbe726f3ff95/manuscripts/BDLaethf11/main"
+],
+"20-7.232": [
+"https://betamasaheft.eu/permanent/fe9144a37168c850ac17c71a7ffcbbe726f3ff95/manuscripts/BNFet45/main"
+],
+"20-7.233": [
+"https://betamasaheft.eu/permanent/fe9144a37168c850ac17c71a7ffcbbe726f3ff95/manuscripts/BDLaethf12/main"
+],
+"20-7.234": [
+"https://betamasaheft.eu/permanent/fe9144a37168c850ac17c71a7ffcbbe726f3ff95/manuscripts/BDLaethe8/main"
+],
+"20-7.235": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/7/roueche-lawrence-lawrence/"
+],
+"20-7.236": [
+"https://www.w3.org/TR/sparql11-results-json/"
+],
+"20-7.237": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/7/simon-barker-desoto-isaksen/"
+],
+"20-7.239": [
+"https://www.digipal.eu/blog/modelling-codicology-i-sequence-in-gatherings-folios-and-pages/"
+],
+"20-7.240": [
+"https://www.digipal.eu/blog/modelling-codicology-ii-a-partial-draft-implementation/"
+],
+"20-7.244": [
+"https://betamasaheft.eu/permanent/fe9144a37168c850ac17c71a7ffcbbe726f3ff95/manuscripts/BAVcerulli37/main"
+],
+"20-7.245": [
+"https://betamasaheft.eu/permanent/f4d66b70739cecb63fc4a1bdf08f161f94828054/works/LIT2713Luke/main"
+],
+"20-7.246": [
+"https://betamasaheft.eu/permanent/8353851e00ddc821cede7b9e68db815f2ec67736/manuscripts/BAVet1/main"
+],
+"21.67": [
+"https://doi.org/10.11141/ia.50.12"
+],
+"21.69": [
+"https://doi.org/10.15184/aqy.2018.146"
+],
+"21.70": [
+"https://doi.org/10.1109/DigitalHeritage.2015.7419471"
+],
+"21.71": [
+"http://culturalheritageimaging.org/What_We_Offer/Downloads/rtibuilder/RTI_hlt_Processing_Guide_v14_beta.pdf"
+],
+"21.73": [
+"http://culturalheritageimaging.org/What_We_Offer/Downloads/rtiviewer/RTIViewer_Guide_v1_1.pdf"
+],
+"21.76": [
+"https://www.britishmuseum.org/pdf/charisma-multispectral-imaging-manual-2013.pdf"
+],
+"21.81": [
+"https://doi.org/10.1007/s10816-016-9285-z"
+],
+"21.87": [
+"http://dl.acm.org/citation.cfm?id=383320"
+],
+"21.89": [
+"https://doi.org/10.1515/opar-2018-0003"
+],
+"21.91": [
+"http://eprints.ecs.soton.ac.uk/21658/"
+],
+"21.96": [
+"https://doi.org/10.1016/j.daach.2019.e00106"
+],
+"21.97": [
+"https://doi.org"
+],
+"21.99": [
+"https://doi.org/10.1007/s00216-009-2693-0"
+],
+"22-3.52": [
+"http://www.jstor.org/stable/25096668"
+],
+"22-3.56": [
+"https://doi.org/10.15184/aqy.2016.35"
+],
+"22-3.57": [
+"https://doi.org/10.16995/traj.367"
+],
+"22-3.59": [
+"https://doi.org/10.1371/journal.pone.0240414"
+],
+"22-3.60": [
+"https://www.manchestergamestudies.org/blog/2020/11/19/archaeology-and-gaming-the-bryn-celli-ddu-minecraft-experience"
+],
+"22-3.63": [
+"https://doi.org/10.1007/s10816-014-9230-y"
+],
+"22-3.65": [
+"https://doi.org/10.1177/1046878118763624"
+],
+"22-3.66": [
+"https://doi.org/10.1080/14655187.2015.1112692"
+],
+"22-3.67": [
+"https://doi.org/10.5220/0003947904010409"
+],
+"22-3.71": [
+"https://analoggamestudies.org/2015/11/the-first-nations-of-catan-practices-in-critical-modification/"
+],
+"22-3.72": [
+"http://gamestudies.org/2003/articles/mccall"
+],
+"22-3.77": [
+"https://doi.org/10.1017/aap.2019.6"
+],
+"22-3.78": [
+"https://doi.org/10.5334/bch.d"
+],
+"22-3.79": [
+"https://doi.org/10.1093/OBO/97801953896610075.2"
+],
+"22-3.82": [
+"https://doi.org/10.1007/978-3-319-27833-9_8"
+],
+"22-4.41": [
+"https://archaeologyoffun.wordpress.com/2017/04/12/pesach-sameach-and-happy-easter-theres-a-real-ancient-board-game-in-the-ten-commandments/"
+],
+"22-4.67": [
+"http://www.cyningstan.com/data-download/251/dogs-and-jackals-leaflet"
+],
+"22-5.70": [
+"https://christiancasey.github.io/ACO.pdf"
+],
+"22-5.83": [
+"https://rfkclassics.blogspot.com/2021/03/classics-what-is-it-who-studies-it-why.html"
+],
+"22-5.85": [
+"https://www.artforum.com/print/201709/alyssa-k-loh-on-virtual-reality-and-empathy-71781"
+],
+"22-5.86": [
+"https://web.archive.org/web/20100918214804/http://news.discovery.com/archaeology/how-the-alexander-mosaic-was-used.html"
+],
+"22-5.92": [
+"https://eidolon.pub/reclaiming-the-ancient-world-c481fc19c0e3"
+],
+"22-6.113": [
+"https://blog.britishmuseum.org/introducing-the-assyrians/"
+],
+"22-6.121": [
+"https://gil.hova.net/2014/10/27/women-in-gaming-vs-invisible-ropes/"
+],
+"22-6.123": [
+"https://analoggamestudies.org/2020/12/an-analysis-of-gender-inclusive-language-and-imagery-in-top-ranked-board-game-rulebooks/"
+],
+"22-6.128": [
+"https://site.pelgranepress.com/index.php/the-depiction-of-women-in-gaming/"
+],
+"22-6.129": [
+"https://www.nymgamer.com/?p=17807"
+],
+"22-6.133": [
+"https://oi.uchicago.edu/collections/highlights/highlights-collection-assyria"
+],
+"22-6.134": [
+"http://analoggamestudies.org/2018/12/assessing-gender-and-racial-representation-in-top- rated-boardgamegeek-games/"
+],
+"22-6.136": [
+"https://www.aaihs.org/seriously-boardgames-yes-seriously/"
+],
+"22-6.140": [
+"https://www.cardboardrepublic.com/articles/extra-pieces/gender-representation-in-board- game-cover-art"
+],
+"22-6.141": [
+"https://feministfrequency.com/series/tropes-vs-women-in-video-games/"
+],
+"22-6.142": [
+"https://www.wired.com/story/women-video-games-representation-e3/"
+],
+"22-6.149": [
+"http://www.ystari.com/assyrian-history/#pll_switcher"
+],
+"22-7.146": [
+"https://doi.org/10.1163/9789004377899_014"
+],
+"22-7.152": [
+"https://doi.org/10.4159/harvard.9780674735606"
+],
+"22-7.157": [
+"https://doi.org/10.1186/s41239-017-0042-5"
+],
+"22-7.159": [
+"https://doi.org/10.34780/2z4v-4c29"
+],
+"22-7.165": [
+"http://www.jstor.org/stable/10.7722/j.ctt2111fb9.11"
+],
+"22-7.174": [
+"https://dx.doi.org/10.1163/1574-9347_bnp_e233040"
+],
+"22-7.180": [
+"https://doi.org/10.1080/00461520.2015.1122533"
+],
+"22-7.197": [
+"https://www.jstor.org/stable/24809582"
+],
+"22-8.48": [
+"https://www.icomos.org/charters/nara-e.pdf"
+],
+"22-8.59": [
+"http://whc.unesco.org/archive/2001/whc-01conf208-6e.pdf"
+],
+"24.115": [
+"https://doi.org/10.1038/s41598-021-84310-w"
+],
+"24.117": [
+"https://doi.org/10.1002/9781444338386.wbeah21338.pub2",
+"https://onlinelibrary.wiley.com/doi/abs/10.1002/9781444338386.wbeah21338.pub2"
+],
+"24.125": [
+"https://www.jstor.org/stable/704990"
+],
+"24.126": [
+"https://www.astro.com/swisseph/swephinfo_e.htm"
+],
+"24.127": [
+"http://ebookcentral.proquest.com/lib/oxford/detail.action?docID=936577"
+],
+"24.130": [
+"https://www.jstor.org/stable/44080033"
+],
+"24.132": [
+"https://www.jstor.org/stable/261277"
+],
+"24.133": [
+"https://doi.org/10.2307/1005598",
+"http://www.jstor.org/stable/1005598"
+],
+"24.134": [
+"https://doi.org/10.1086/349279",
+"https://www.journals.uchicago.edu/doi/10.1086/349279"
+],
+"24.135": [
+"https://www.jstor.org/stable/1508487"
+],
+"24.139": [
+"http://www.jstor.org/stable/41480508"
+],
+"24.140": [
+"https://doi.org/doi:10.1515/9783110280777",
+"https://doi.org/10.1515/9783110280777"
+],
+"24.143": [
+"https://www.jstor.org/stable/41036114"
+],
+"24.145": [
+"http://www.jstor.org/stable/650978"
+],
+"24.147": [
+"https://www.jstor.org/stable/3143825"
+],
+"24.149": [
+"https://www.csus.edu/indiv/r/rileymt/PDF_folder/VettiusValens.PDF"
+],
+"24.150": [
+"https://www.csus.edu/indiv/r/rileymt/vettius%20valens%20entire.pdf"
+],
+"24.153": [
+"https://www.jstor.org/stable/227083"
+],
+"24.156": [
+"https://doi.org/10.1093/oso/9780198843825.001.0001"
+],
+"24.157": [
+"https://doi.org/10.1086/359824"
+],
+"24.158": [
+"https://www.jstor.org/stable/985113"
+],
+"24.159": [
+"https://aclanthology.org/2020.latechclfl-1.17"
+],
+"28.61": [
+"http://www.alcyone.de/"
+],
+"29-4.153": [
+"https://www.iranicaonline.org/articles/manichean-script"
+],
+"29-4.236": [
+"https://doi.org/10.1515/9783110639247-004"
+],
+"29-4.252": [
+"https://iranicaonline.org/articles/documents"
+],
+"29-4.258": [
+"http://www.iranicaonline.org/articles/turfan-expeditions-2"
+],
+"3.608": [
+"http://www.princeton.edu/~pswpc/pdfs/scheidel/020701.pdf"
+],
+"3.609": [
+"http://www.princeton.edu/~pswpc/pdfs/scheidel/090904.pdf"
+],
+"31.112": [
+"https://hdl.handle.net/2333.1/3n5tb9sc"
+],
+"31.114": [
+"https://doi.org/10.2307/j.ctv138wssp.16"
+],
+"7-1.19": [
+"http://www.w3.org/Provider/Style/URI"
+],
+"7-1.20": [
+"http://www.w3.org/DesignIssues/LinkedData.html"
+],
+"7-1.21": [
+"http://www.niso.org/publications/isq/2012/v24no2-3/elliott/"
+],
+"7-1.22": [
+"http://linkeddatabook.com/"
+],
+"7-1.23": [
+"http://www.w3.org/TR/cooluris/"
+],
+"7-10.42": [
+"http://digitalhumanities.org/dhq/vol/3/1/000031.html"
+],
+"7-10.43": [
+"http://doi.acm.org/10.1145/2467696.2467712",
+"http://www.oclc.org/content/dam/research/publications/library/2013/faniel-archae-data.pdf"
+],
+"7-10.44": [
+"http://alexandriaarchive.org/blog/wp-content/uploads/2012/Kansa-Open-Archaeology-Self-Archive-Draft.pdf"
+],
+"7-10.45": [
+"http://escholarship.org/uc/item/9m48q1ff"
+],
+"7-10.48": [
+"http://ixa2.si.ehu.es/suedl/index.php?option=com_content&view=article&id=53:program&catid=36:categoryhome&Itemid=63"
+],
+"7-12.18": [
+"http://www.digitalhumanities.org/dhq/vol/3/1/000030/000030.html"
+],
+"7-12.21": [
+"http://www.getty.edu/research/publications/electronic_publications/intro_controlled_vocab/what.html"
+],
+"7-12.22": [
+"http://www.britac.ac.uk/openaccess/debatingopenaccess.cfm"
+],
+"7-14.6": [
+"http://chronicle.com/article/The-Dissertation-Can-No-Longer/137215/"
+],
+"7-14.7": [
+"http://openglam.org/2013/05/02/big-data-vs-small-data-what-about-glams/"
+],
+"7-14.8": [
+"http://blog.okfn.org/2013/04/22/forget-big-data-small-data-is-the-real-revolution/"
+],
+"7-15.46": [
+"http://hdl.handle.net/10443/1467"
+],
+"7-16.11": [
+"http://www.piki.org/~kristina/Killgrove-2005-classics.pdf"
+],
+"7-16.14": [
+"http://en.wikiquote.org/wiki/Isaac_Newton"
+],
+"7-16.22": [
+"http://works.bepress.com/cgi/viewcontent.cgi?article=1019&context=howard_williams"
+],
+"7-16.7": [
+"http://www.w3.org/DesignIssues/LinkedData.html"
+],
+"7-16.8": [
+"http://linkeddatabook.com/editions/1.0/"
+],
+"7-2.10": [
+"http://horothesia.blogspot.com/2012/06/ancient-studies-needs-open.html"
+],
+"7-2.11": [
+"https://pleiades.stoa.org/places/638753"
+],
+"7-2.12": [
+"http://arachne.uni-koeln.de/item/objekt/144918"
+],
+"7-2.13": [
+"http://www.doi.org/"
+],
+"7-2.14": [
+"http://evagriusponticus.net/bibliography.htm"
+],
+"7-2.15": [
+"http://id.loc.gov/"
+],
+"7-2.16": [
+"http://projects.chass.utoronto.ca/amphoras/tocs.html"
+],
+"7-2.17": [
+"http://viaf.org/"
+],
+"7-2.18": [
+"https://github.com/okfn/bibserver"
+],
+"7-2.19": [
+"http://www.annee-philologique.com/"
+],
+"7-2.20": [
+"http://cwkb.org/"
+],
+"7-2.21": [
+"http://www.zotero.org/"
+],
+"7-2.22": [
+"http://hangingtogether.org/?m=201303"
+],
+"7-2.23": [
+"http://www.getty.edu/research/tools/vocabularies/lod/"
+],
+"7-2.24": [
+"http://dataliberate.com/2012/08/get-yourself-a-linked-data-piece-of-worldcat-to-play-with/"
+],
+"7-2.6": [
+"http://classicslibrarian.wordpress.com/2012/06/13/lawdi-3-good-linking-practices-for-bibliographic-stuff/"
+],
+"7-2.7": [
+"http://classicslibrarian.wordpress.com/2012/09/20/tocs-in-at-zotero-a-project-that-didnt-work/"
+],
+"7-2.8": [
+"http://ancientbiblio.wordpress.com/"
+],
+"7-2.9": [
+"http://zenon.dainst.org/"
+],
+"7-20.23": [
+"http://pelagios-project.blogspot.co.uk/2012/09/a-digital-map-of-roman-empire.html"
+],
+"7-20.24": [
+"https://github.com/pelagios/pelagios-cookbook/wiki"
+],
+"7-20.25": [
+"http://www.w3.org/DesignIssues/LinkedData.html"
+],
+"7-20.26": [
+"http://xmlns.com/foaf/spec/"
+],
+"7-20.27": [
+"http://isaw2.atlantides.org/lawdi/force-graph.html?s=http://nomisma.org/id/rome"
+],
+"7-20.28": [
+"http://www.paregorios.org/resources/roman-emperors/"
+],
+"7-20.29": [
+"http://dx.doi.org/10.3789/isqv24n2-3.2012.08"
+],
+"7-20.30": [
+"http://code.flickr.net/2011/12/16/pleiades-a-guest-post/"
+],
+"7-20.31": [
+"http://numishare.blogspot.co.uk/2013/07/new-and-improved-nomismaorg-released.html"
+],
+"7-20.32": [
+"https://www.ocs.soton.ac.uk/index.php/CAA/2012/paper/view/707"
+],
+"7-20.33": [
+"http://5stardata.info/"
+],
+"7-20.34": [
+"http://www.w3.org/TR/xhtml-rdfa-primer/"
+],
+"7-20.35": [
+"https://github.com/njh/easyrdf"
+],
+"7-20.36": [
+"http://www.slideshare.net/ekansa/lawdi-open-context-publishing-linked-data-in-archaeology"
+],
+"7-20.37": [
+"http://www.clarosnet.org/wiki/index.php?title=CIDOC_CRM_RDF/XML"
+],
+"7-20.38": [
+"http://finds.org.uk/database/artefacts/record/id/509553"
+],
+"7-20.39": [
+"http://light.demon.co.uk/wordpress/?p=26"
+],
+"7-20.40": [
+"https://github.com/semsol/arc2"
+],
+"7-20.41": [
+"http://eprints.cs.univie.ac.at/404/1/covered.pdf"
+],
+"7-20.43": [
+"http://iphylo.blogspot.co.uk/2013/04/reconciling-author-names-using-open.html"
+],
+"7-20.44": [
+"https://docs.google.com/file/d/0B1zHuVdu5LYnYWUyMmQ0NTctOGI5Mi00NjY3LTg2MTQtNjdmMDFjNTdhNmRj/edit?usp=docslist_api&authkey=CKOk8tUE"
+],
+"7-20.45": [
+"http://www.academia.edu/2259658/Distributing_the_wealth"
+],
+"7-20.46": [
+"http://www.slideshare.net/dejp3/presentation-for-linked-ancient-world-data-institute"
+],
+"7-20.47": [
+"http://pelagios-project.blogspot.co.uk/2012/10/the-portable-antiquities-scheme-joins.html"
+],
+"7-20.48": [
+"http://finds.org.uk/blogs/labs/2012/12/04/twittercard-zend-framework/"
+],
+"7-20.49": [
+"http://finds.org.uk/blogs/blog/2012/11/27/using-the-imperium-map-layer-from-the-scheme-server-for-google-maps/"
+],
+"7-20.50": [
+"http://bit.ly/lawdiPett2013"
+],
+"7-20.51": [
+"http://isaw.nyu.edu/members/sebastian.heath-40nyu.edu/awld-js"
+],
+"7-20.52": [
+"http://www.w3.org/TR/cooluris/"
+],
+"7-22.17": [
+"https://cga-download.hmdc.harvard.edu/publish_web/2011_AAG_Gazetteer/Berman.pdf"
+],
+"7-22.21": [
+"https://cga-download.hmdc.harvard.edu/publish_web/SpaceTime/DH2013_Grossner_SpaceTimeDatatype.pdf"
+],
+"7-22.22": [
+"http://www.youtube.com/watch?v=-apXSbU5O1A"
+],
+"7-22.23": [
+"http://www.getty.edu/research/tools/vocabularies/aat/"
+],
+"7-22.24": [
+"http://linkeddatabook.com/editions/1.0/"
+],
+"7-22.25": [
+"http://www.cidoc-crm.org/crm-concepts/"
+],
+"7-22.26": [
+"http://www.fish-forum.info/i_apl_e.htm"
+],
+"7-22.27": [
+"http://commoneras.ecs.soton.ac.uk/"
+],
+"7-22.30": [
+"http://pelagios-project.blogspot.com/"
+],
+"7-22.31": [
+"http://dx.doi.org/10.1145/1141753.1141782"
+],
+"7-22.33": [
+"http://eprints.soton.ac.uk/343484/"
+],
+"7-22.34": [
+"http://geodia.laits.utexas.edu"
+],
+"7-23.20": [
+"http://triple-c.at/index.php/tripleC/article/view/502/0"
+],
+"7-24.25": [
+"http://dx.doi.org/10.1007/978-3-540-74851-9_22"
+],
+"7-24.26": [
+"http://www.digitalhumanities.org/dhq/vol/3/1/000023/000023.html"
+],
+"7-24.28": [
+"http://dx.doi.org/10.1007/978-3-642-37247-6"
+],
+"7-24.30": [
+"http://dx.doi.org/10.1145/2517978.2517981"
+],
+"7-24.31": [
+"http://dare.uva.nl/document/358465"
+],
+"7-24.32": [
+"http://www.homermultitext.org/hmt-doc/cite/cts-urn-overview.html"
+],
+"7-26.10": [
+"http://archaeologydataservice.ac.uk/archives/view/svp_mellon_2009/"
+],
+"7-26.12": [
+"http://www.nml.cuny.edu/documentingcappadocia/view/"
+],
+"7-26.13": [
+"http://opencontext.org/about/technology"
+],
+"7-26.14": [
+"http://www.w3.org/RDF/"
+],
+"7-26.15": [
+"http://www.w3.org/TR/cooluris/"
+],
+"7-26.6": [
+"http://guides.archaeologydataservice.ac.uk/"
+],
+"7-26.7": [
+"http://www.w3.org/DesignIssues/LinkedData.html"
+],
+"7-26.8": [
+"http://www.tdar.org/"
+],
+"7-26.9": [
+"http://expeditions.fieldmuseum.org/neolithic-archaeology/"
+],
+"7-3.45": [
+"http://www.homermultitext.org/hmt-doc/cite/cts-urn-overview.html"
+],
+"7-30.47": [
+"http://dx.doi.org/10.1007/978-3-642-30284-8_56"
+],
+"7-30.48": [
+"http://journal.code4lib.org/articles/6812"
+],
+"7-30.49": [
+"http://dx.doi.org/10.1007/978-3-642-17746-0_20",
+"http://iswc2010.semanticweb.org/pdf/261.pdf"
+],
+"7-30.51": [
+"http://dx.doi.org/10.1371/journal.pcbi.1000204"
+],
+"7-30.53": [
+"http://igelu.org/special-interests/lod/meetings/igelu-2013"
+],
+"7-30.54": [
+"http://openbiblio.net/2013/06/23/discovery-silos-vs-the-open-web/"
+],
+"7-30.55": [
+"http://www.oclc.org/research/publications/library/2011/2011-17.pdf"
+],
+"7-30.56": [
+"http://www.image.ntua.gr/php/pub_details.php?code=767"
+],
+"7-8.31": [
+"http://www.w3.org/TR/rdfa-syntax"
+],
+"7-8.32": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/3/"
+],
+"7-8.33": [
+"http://handle.net"
+],
+"7-8.34": [
+"http://isaw.nyu.edu"
+],
+"7-8.35": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/1/"
+],
+"7-8.36": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/5/"
+],
+"7-8.37": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/7/meadows-gruber/"
+],
+"7-8.38": [
+"http://viaf.org"
+],
+"7-8.39": [
+"http://catalog.perseus.org"
+],
+"7-8.40": [
+"http://www.w3.org/TR/rdfa-in-html/"
+],
+"7-8.41": [
+"http://dlib.nyu.edu/awdl/isaw/isaw-papers/6/"
+],
+"7-9.15": [
+"http://www.w3.org/Provider/Style/URI"
+],
+"7-9.16": [
+"http://www.w3.org/DesignIssues/LinkedData.html"
+],
+"7-9.17": [
+"http://www.worldcat.org/oclc/181885336"
+],
+"7-9.18": [
+"http://www.worldcat.org/oclc/43970336"
+]
+}
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- ISAW Papers Browser: the works cited in the journal and their authors. Markup only: styles in style.css,
+     entities.css (shared layout) and bibliography.css, behaviour in bibliography-page.js, data in data.js and
+     bibliography.js via shared.js. See CLAUDE.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISAW Papers Browser: bibliography</title>
+<meta name="description" content="The works cited in the bibliographies of ISAW Papers, grouped across articles, with their authors and editors and every article that cites them.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="entities.css">
+<link rel="stylesheet" href="bibliography.css">
+</head>
+<body class="ent bib">
+<header class="top">
+  <a class="github-fork-ribbon" href="https://github.com/isawnyu/isaw-papers-browser" data-ribbon="Fork me on GitHub" title="Fork me on GitHub">Fork me on GitHub</a>
+  <div class="titlebar">
+    <h1>ISAW Papers Browser</h1>
+    <nav class="views" aria-label="Views"><a href="index.html">Search</a><a href="network.html#p=1.3">Network</a><a href="entities.html">Places, people, events</a><a href="bibliography.html" aria-current="page">Bibliography</a></nav>
+  </div>
+  <div class="sub">The works cited in the bibliographies of <a href="https://isaw.nyu.edu/publications/isaw-papers">ISAW Papers</a>, grouped across articles, and the articles that cite them.</div>
+  <p class="auto" id="auto"><b>Split and grouped automatically.</b> <span id="quality"></span> Every entry is also shown as its article wrote it. <a id="report" href="https://github.com/isawnyu/isaw-papers-browser/issues/new?title=Bibliography%3A%20" target="_blank">Report an error</a></p>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Lists"></nav>
+</header>
+<div class="entlayout">
+  <aside class="entlist" aria-label="List">
+    <div class="entctl">
+      <input id="entfilter" type="search" placeholder="Filter" aria-label="Filter the list" autocomplete="off">
+      <label>Sort <select id="entsort"></select></label>
+    </div>
+    <div class="entctl" id="kindctl"><label>Show <select id="kindsel" aria-label="Kind of work"></select></label></div>
+    <div id="ents"></div>
+  </aside>
+  <main class="entmain">
+    <div id="entstatus" aria-live="polite">Loading…</div>
+    <div id="entview"></div>
+  </main>
+</div>
+<footer>Entries: ISAW Papers, under each article’s licence. Fields and kinds: Claude Opus 5.5 (an AI model); grouping into works: rules in build_bibliography.py. Code: <a href="https://github.com/isawnyu/isaw-papers-browser">github.com/isawnyu/isaw-papers-browser</a> <span id="built"></span>.</footer>
+<noscript><p style="padding:20px">This page needs JavaScript. Browse the journal at <a href="https://isaw.nyu.edu/publications/isaw-papers">isaw.nyu.edu/publications/isaw-papers</a>.</p></noscript>
+<script src="data.js"></script>
+<script src="bibliography.js"></script>
+<script src="shared.js"></script>
+<script src="bibliography-page.js"></script>
+</body>
+</html>

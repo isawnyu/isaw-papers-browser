@@ -21,6 +21,7 @@ data.js carries a content "version"; related.js (build_related.py) must be rebui
 whenever data.js changes.
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -125,10 +126,14 @@ def article(path, html):
         authors = [norm(c) for k, c in meta.items() if k == "DC.creator" and c]
     authors = [a for a in authors if a]
 
-    units = []
+    units, links = [], {}
 
-    def add(kind, anchor, section, t):
+    def add(kind, anchor, section, t, el=None):
         if len(t) >= 2:
+            if kind == "bibliography" and el is not None:   # outside links of a bibliography entry (DOI, WorldCat, …)
+                hrefs = [h.strip() for h in el.xpath(".//a/@href") if h.strip().startswith(("http://", "https://"))]
+                if hrefs:
+                    links[len(units)] = list(dict.fromkeys(hrefs))
             units.append([kind, anchor or "", section, t])
 
     ab = doc.xpath("//*[@id='abstract' or @property='dcterms:abstract']")
@@ -156,8 +161,9 @@ def article(path, html):
             kind = {"figcaption": "caption", "tr": "table"}.get(el.tag, "body")
         anchor = el.get("id") or next((a.get("id") for a in anc if a.get("id")), None) or last_id
         t = " | ".join(text(c) for c in el if isinstance(c.tag, str)) if el.tag == "tr" else text(el)
-        add(kind, anchor, heading, t)
+        add(kind, anchor, heading, t, el)
 
+    article.links = links       # read by main(); kept out of the record so data.js's version is unaffected
     return {"id": aid, "title": title, "authors": authors, "year": find_year(meta, header),
             "handle": find_handle(doc, meta, header), "published": aid not in UNPUBLISHED, "units": units}
 
@@ -174,6 +180,22 @@ def link_volume_handles(arts):
             a["handle"] = None
         if not a["handle"]:
             a["volume_handle"] = vol
+
+
+def write_links(version, links, unpublished):
+    """bibliography/links.json: the outside links (DOI, WorldCat, JSTOR, handles, …) of each bibliography entry,
+    by passage uid, for build_bibliography.py. data.js keeps text only; this keeps the rest of what the source
+    says about each entry, so the bibliography can be rebuilt without the source. Not written for builds with
+    unpublished articles."""
+    if unpublished:
+        return
+    path = jsdata.ROOT / "bibliography" / "links.json"
+    new = {"data_version": version, "links": links}
+    if path.exists() and json.loads(path.read_text()) == new:
+        return
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(new, ensure_ascii=False, indent=0, sort_keys=True) + "\n")
+    print(f"bibliography/links.json: links for {len(links)} bibliography entries")
 
 
 def main():
@@ -197,7 +219,7 @@ def main():
     except ImportError:
         sys.exit("lxml is required to rebuild data.js: pip install lxml")
 
-    arts, errors = [], []
+    arts, errors, bib_links = [], [], {}
     for p in files:
         try:
             a = article(p, html)
@@ -206,6 +228,7 @@ def main():
             continue
         if a["published"] or args.include_unpublished:
             arts.append(a)
+            bib_links.update({jsdata.uid(a["id"], i): h for i, h in article.links.items()})
             print(f"{a['id']:>6} {len(a['units']):5d}  {a['title'][:70]}")
     if errors:
         print("\n".join(["Failed to parse; data.js not written:"] + errors), file=sys.stderr)
@@ -214,6 +237,7 @@ def main():
 
     n = sum(len(a["units"]) for a in arts)
     version = jsdata.version_of(arts)
+    write_links(version, bib_links, args.include_unpublished)
     old = jsdata.read(TARGET, jsdata.DATA_VAR)
     if old and old.get("version") == version and old.get("articles") == arts:
         print(f"{len(arts)} articles, {n} units: content unchanged, data.js left as is")

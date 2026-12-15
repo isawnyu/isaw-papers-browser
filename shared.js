@@ -1,6 +1,7 @@
 /* ISAW Papers Browser: data shared by the search page (app.js) and the network page
    (network.js) and the places page (entities-page.js). Reads window.ISAW_DATA (data.js), and
-   window.ISAW_RELATED (related.js) and window.ISAW_ENTITIES (entities.js) where loaded, and
+   window.ISAW_RELATED (related.js), window.ISAW_ENTITIES (entities.js) and window.ISAW_BIBLIOGRAPHY
+   (bibliography.js) where loaded, and
    exposes window.IPB, or null if data.js did not load. Plain script, loaded after the
    two data files and before the page's own script. See CLAUDE.md for the data formats. */
 "use strict";
@@ -48,8 +49,17 @@ window.IPB = (() => {
     return ms.map(m => ENT[kind][m[0]]).filter(x => x && !seen.has(x.id) && seen.add(x.id));
   };
 
+  // The work a bibliography passage belongs to (bibliography.js, optional), only if built from this data.js:
+  // workOf(uid) -> {id, title, n: number of articles citing it} or null.
+  const BI = window.ISAW_BIBLIOGRAPHY;
+  const BIB = BI && BI.data_version === D.version && Array.isArray(BI.works) ? BI : null;
+  const WORK_OF = new Map();
+  if (BIB) for (const w of BIB.works) for (const e of w.entries) for (const uid of e.uids)
+    WORK_OF.set(uid, {id: w.id, title: w.entries[0].fields.title, n: w.articles.length});
+  const workOf = uid => WORK_OF.get(uid) || null;
+
   const fullHref = u => ARTS[u.a].full + (u.anchor ? "#" + encodeURIComponent(u.anchor) : ""); // the article at this passage
   const where = u => u.anchor ? "¶ " + htmlEsc(u.anchor) : "article";                          // HTML
 
-  return {D, ARTS, BY_ID, BY_UID, REL, ENT, cfOf, entitiesOf, fullHref, where, htmlEsc};
+  return {D, ARTS, BY_ID, BY_UID, REL, ENT, BIB, cfOf, entitiesOf, workOf, fullHref, where, htmlEsc};
 })();

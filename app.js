@@ -10,7 +10,7 @@
 
 const IPB = window.IPB;
 if (!IPB) return; // data.js did not load; index.html shows a fallback message
-const {D, ARTS, BY_ID, BY_UID, REL, cfOf, entitiesOf, fullHref, where, htmlEsc} = IPB;
+const {D, ARTS, BY_ID, BY_UID, REL, cfOf, entitiesOf, workOf, fullHref, where, htmlEsc} = IPB;
 
 // ---------- config
 const KINDS = ["title", "author", "abstract", "body", "note", "bibliography", "caption", "table"];
@@ -220,7 +220,8 @@ function passageCard(u, opts) {
     (cfBtn ? `<div class="cfbar">${cfBtn}${netLink(u)}</div>` : "") + entitiesLine(u) + `</div>`;
 }
 
-// Places, people and events recognised automatically in passage u (entities.js), linked to the entities page.
+// Places, people and events recognised automatically in passage u (entities.js), linked to the entities page;
+// for a bibliography entry, also the work it cites (bibliography.js), linked to the bibliography page.
 const ENT_KINDS = [["places", "Places"], ["people", "People"], ["events", "Events and periods"]];
 function entitiesLine(u) {
   if (!u.uid) return "";
@@ -228,6 +229,9 @@ function entitiesLine(u) {
     const xs = entitiesOf(u.uid, k);
     return xs.length ? `${name}: ${xs.map(x => `<a href="entities.html#k=${k}&amp;p=${encodeURIComponent(x.id)}">${htmlEsc(x.label)}</a>`).join(" · ")}` : "";
   }).filter(Boolean);
+  const w = u.kind === "bibliography" ? workOf(u.uid) : null;    // a bibliography entry: the work it cites
+  if (w) parts.unshift(`<a href="bibliography.html#t=works&amp;w=${encodeURIComponent(w.id)}" title="${htmlEsc(w.title)}">` +
+    `This work in the bibliography</a>${w.n > 1 ? ` (cited in ${w.n} articles)` : ""}`);
   return parts.length ? `<div class="plc" title="Identified automatically">${parts.join(" <span class=\"sep\">|</span> ")}</div>` : "";
 }
 

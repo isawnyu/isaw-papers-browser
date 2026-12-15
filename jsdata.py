@@ -1,4 +1,4 @@
-"""Shared helpers for the generated files: data.js, related.js and entities.js.
+"""Shared helpers for the generated files: data.js, related.js, entities.js and bibliography.js.
 
 Both are JSON wrapped in a JS assignment (window.NAME = {...};) so that index.html
 can load them with <script src> and works when opened from disk (file://).
@@ -16,6 +16,8 @@ DATA_VAR = "ISAW_DATA"
 RELATED_VAR = "ISAW_RELATED"
 ENTITIES = ROOT / "entities.js"  # window.ISAW_ENTITIES: places recognised in the passages (build_entities.py)
 ENTITIES_VAR = "ISAW_ENTITIES"
+BIBLIOGRAPHY = ROOT / "bibliography.js"   # window.ISAW_BIBLIOGRAPHY: works cited and their authors (build_bibliography.py)
+BIBLIOGRAPHY_VAR = "ISAW_BIBLIOGRAPHY"
 
 
 def prefix(var):

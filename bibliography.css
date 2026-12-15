@@ -1,0 +1,17 @@
+/* ISAW Papers Browser: bibliography page (bibliography.html). Builds on style.css and entities.css. */
+#kindctl{margin-top:0}
+#kindctl[hidden]{display:none}
+#kindsel{font-size:12.5px;max-width:220px}
+#ents a.ent.bw .t{white-space:nowrap}
+#ents .who{color:var(--muted);font-size:12px}
+#ents .showall{margin:6px 12px}
+.cite{font:14.5px/1.5 Georgia,"Times New Roman",serif;max-width:860px}
+.cite.main{margin:2px 0 6px;color:#333}
+.bvar{font-size:13px;margin:6px 0;max-width:860px}
+.bvar summary{color:var(--accent);cursor:pointer}
+.bvar .cite{font-size:13.5px;color:#444;border-left:3px solid var(--line);padding-left:8px;margin:5px 0}
+.pm.bw .x a{color:var(--ink)}
+.pm .yr{color:var(--muted);font:13px sans-serif}
+.phead .hint{font:12.5px/1.5 sans-serif;color:var(--muted);max-width:800px}
+.pmeta a{color:var(--accent);text-decoration:none}
+.pmeta a:hover{text-decoration:underline}

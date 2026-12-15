@@ -43,6 +43,7 @@ window.ISAW_DATA = {
 
 ## Interface (index.html)
 
+- Titles and authors are searchable: at load, `index.html` adds a `title` unit and one `author` unit per author at the head of each article (kinds `title`, `author`; flagged `meta`, not counted as passages; they link to the article itself). They are not in `data.js`.
 - Search: every term must match (AND), `"phrase"`, `-exclude`; match modes word start (default) / whole word / anywhere. Text is folded for matching (lowercase, diacritics stripped via NFD, final sigma → σ), so Greek polytonic works; `foldMap` maps folded offsets back for highlighting.
 - Type-ahead: vocabulary built in the browser after load from the passage text; completions by prefix, ranked by frequency.
 - Filters: passage kinds, single article (sidebar), sort by article order or hit count. Results render 250 at a time.

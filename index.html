@@ -47,7 +47,7 @@ main{padding:12px 24px 60px;max-width:1000px}
 .u{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0}
 .u .h{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:3px}
 .u .k{text-transform:uppercase;letter-spacing:.04em;font-size:10.5px;padding:1px 5px;border-radius:3px;background:#eee;color:#555}
-.k.note{background:#e0f2fe;color:#075985}.k.bibliography{background:#ecfccb;color:#3f6212}.k.caption{background:#fce7f3;color:#9d174d}.k.table{background:#fef3c7;color:#92400e}.k.abstract{background:#ede9fe;color:#5b21b6}
+.k.note{background:#e0f2fe;color:#075985}.k.bibliography{background:#ecfccb;color:#3f6212}.k.caption{background:#fce7f3;color:#9d174d}.k.table{background:#fef3c7;color:#92400e}.k.abstract{background:#ede9fe;color:#5b21b6}.k.title{background:#e7e5e4;color:#292524}.k.author{background:#ffedd5;color:#9a3412}
 .u .x{font:15.5px/1.55 Georgia,"Times New Roman",serif}
 .u a{color:var(--accent);text-decoration:none}.u a:hover{text-decoration:underline}
 mark{background:var(--hl);padding:0 1px;border-radius:2px}
@@ -99,7 +99,7 @@ footer{font-size:12px;color:var(--muted);padding:20px 24px}
 "use strict";
 const D = window.ISAW_DATA;
 const AWDL = "https://awdl.dlib.nyu.edu/isaw/isaw-papers/";
-const KINDS = ["abstract","body","note","bibliography","caption","table"];
+const KINDS = ["title","author","abstract","body","note","bibliography","caption","table"];
 const PAGE = 250;
 
 // ---------- folding (case/diacritics), with char-level offset map for highlighting
@@ -134,11 +134,14 @@ const ARTS = D.articles;
 const U = []; // {a, kind, anchor, section, text, f}
 ARTS.forEach((a, ai) => {
   a.idx = ai; a.awdl = AWDL + a.id + "/";
+  // Title and authors are searchable too; they come first, as at the head of the article.
+  if (a.title) U.push({a: ai, kind: "title", anchor: "", section: "", text: a.title, f: fold(a.title), meta: true});
+  for (const au of a.authors) U.push({a: ai, kind: "author", anchor: "", section: "", text: au, f: fold(au), meta: true});
   for (const [kind, anchor, section, text] of a.units)
     U.push({a: ai, kind, anchor, section, text, f: fold(text)});
 });
 
-document.getElementById("built").textContent = `${ARTS.length} articles · ${U.length.toLocaleString()} passages`;
+document.getElementById("built").textContent = `${ARTS.length} articles · ${U.filter(u=>!u.meta).length.toLocaleString()} passages`;
 if (ARTS.every(a=>a.published)) document.getElementById("unpubl").style.display="none";
 document.getElementById("built2").textContent = "index built " + D.built;
 
@@ -201,7 +204,7 @@ function readHash(){
   qEl.value = p.get("q") || "";
   if (p.get("mode")) modeEl.value = p.get("mode");
   selArt = p.get("art") || null;
-  const ks = p.get("kinds"); if (ks) kindBoxes.forEach(b=>b.checked = ks.split(",").includes(b.dataset.kind));
+  const ks = p.get("kinds"); kindBoxes.forEach(b=>b.checked = !ks || ks.split(",").includes(b.dataset.kind));
   if (p.get("unpub")) unpubEl.checked = p.get("unpub")==="1";
 }
 function writeHash(){
@@ -305,7 +308,8 @@ function renderMore(list, regs){
     if (u.a !== prevA){ html += artHead(a, counts.get(u.a)); prevA = u.a; }
     const hl = highlight(u.text, regs, 420);
     const frag = u.anchor ? "#" + encodeURIComponent(u.anchor) : "";
-    const pl = a.published ? `<a href="${a.awdl}${frag}" target="_blank" title="Open on AWDL">¶ ${htmlEsc(u.anchor||"")}</a>` : `<span>${htmlEsc(u.anchor||"")}</span>`;
+    const lbl = u.anchor ? "¶ " + htmlEsc(u.anchor) : "article";
+    const pl = a.published ? `<a href="${a.awdl}${frag}" target="_blank" title="Open on AWDL">${lbl}</a>` : `<span>${lbl}</span>`;
     html += `<div class="u" data-i="${i}"><div class="h"><span class="k ${u.kind}">${u.kind}</span>${pl}${u.section?`<span>${htmlEsc(u.section)}</span>`:""}</div>
       <div class="x">${hl.html}${hl.cut?`<span class="more">[full text]</span>`:""}${a.published?` <a class="go" href="${a.awdl}${frag}" target="_blank" title="Read on AWDL">read on AWDL&nbsp;→</a>`:""}</div></div>`;
   }
@@ -347,7 +351,7 @@ function renderIntro(){
   const ex = ['amphora', '"linked open data"', 'Antikythera', 'solidus', 'Ptolemy -Almagest', 'θεός'];
   const a = selArt ? ARTS.find(x=>x.id===selArt) : null;
   $("results").innerHTML = (a ? artHead(a) + `<p class="intro">Type a term to search within this article.</p>` :
-    `<div class="intro"><p>Type a word or phrase to find every passage in ISAW Papers that contains it: body text, notes, bibliography entries, figure captions and table rows. Each result links to that spot in the published article.</p>
+    `<div class="intro"><p>Type a word or phrase to find every passage in ISAW Papers that contains it: titles, authors, body text, notes, bibliography entries, figure captions and table rows. Each result links to that spot in the published article.</p>
      <p>Examples: ${ex.map(q=>`<a href="#q=${encodeURIComponent(q)}">${htmlEsc(q)}</a>`).join(" · ")}</p></div>`);
   $("results").onclick = null;
 }

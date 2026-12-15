@@ -5,7 +5,7 @@
   python3 tests/smoke.py
 
 Serves the repo over http on a free port (as GitHub Pages does) and also opens it
-from file://. Covers search, URL state, type-ahead, cf. lists, trails, network.html and entities.html.
+from file://. Covers search, URL state, type-ahead, cf. lists, trails, network.html, entities.html and bibliography.html.
 Assertions avoid exact counts where a rebuild of data.js could change them. Runs every
 check, then exits 1 if any failed; runs in CI on every push.
 """
@@ -239,14 +239,14 @@ def main():
         page.wait_for_timeout(300)
         check(page.query_selector('header a[href="network.html#p=1.3"]') is not None, "search page links to the network, opening at passage 1.3")
         views = []
-        for name in ("index.html", "network.html", "entities.html"):
+        for name in ("index.html", "network.html", "entities.html", "bibliography.html"):
             page.goto("about:blank")
             page.goto(base.replace("index.html", name))
             page.wait_for_timeout(200)
             views.append(page.eval_on_selector_all("header nav.views a", "as => as.map(a => [a.getAttribute('href'), a.textContent, a.getAttribute('aria-current')])"))
         hrefs = [[h for h, _, _ in v] for v in views]
-        check(all(h == ["index.html", "network.html#p=1.3", "entities.html"] for h in hrefs)
-              and [[c for _, _, c in v].index("page") for v in views] == [0, 1, 2]
+        check(all(h == ["index.html", "network.html#p=1.3", "entities.html", "bibliography.html"] for h in hrefs)
+              and [[c for _, _, c in v].index("page") for v in views] == [0, 1, 2, 3]
               and all(sum(c == "page" for _, _, c in v) == 1 for v in views),
               "every page has the same view links, the current one marked")
         page.goto("about:blank")
@@ -323,8 +323,8 @@ def main():
         check(len(ent.query_selector_all("#ents a.ent")) > 100 and len(ent.query_selector_all("#map circle.dot")) > 100,
               "places: list and map of places")
         check("Identified automatically" in ent.inner_text("#auto") and "%" in ent.inner_text("#quality")
-              and len(ent.query_selector_all("#tabs a")) == 3,
-              "entities: tabs for places, people and events; the page says they were found automatically, and how well")
+              and len(ent.query_selector_all("#tabs a")) == 4,
+              "entities: tabs for places, people, events and the network; the page says they were found automatically, and how well")
         ent.fill("#entfilter", "kenchr")
         ent.wait_for_timeout(200)
         check([x.inner_text().split("\n")[0] for x in ent.query_selector_all("#ents a.ent")][:1] == ["Kenchreai"], "places: filter")
@@ -391,6 +391,106 @@ def main():
         fent.goto((ROOT / "entities.html").as_uri() + "#p=570182")
         fent.wait_for_timeout(800)
         check(fent.inner_text("#entview h2") == "Corinth", "places page works from file://")
+
+        # entities.html, Network tab
+        ebase = base.replace("index.html", "entities.html")
+        page.goto("about:blank")
+        page.goto(ebase + "#k=places")
+        page.wait_for_timeout(500)
+        page.click("#tabs a[href='#k=network']")
+        page.wait_for_timeout(60)                  # before the layout settles
+        box = page.query_selector("#net").bounding_box()
+        c = page.query_selector("#net .nn.center circle").bounding_box()
+        check(abs(c["x"] + c["width"] / 2 - (box["x"] + box["width"] / 2)) < box["width"] / 6
+              and abs(c["y"] + c["height"] / 2 - (box["y"] + box["height"] / 2)) < box["height"] / 6,
+              "network tab: the starting entity is in the middle of the canvas from the start")
+        page.wait_for_timeout(1500)
+        page.evaluate("window.scrollTo(0, 0)")
+        page.click("#ents a.ent:not(.sel) >> nth=3")
+        page.wait_for_timeout(60)
+        box = page.query_selector("#net").bounding_box()
+        c = page.query_selector("#net .nn.center circle").bounding_box()
+        check(abs(c["x"] + c["width"] / 2 - (box["x"] + box["width"] / 2)) < box["width"] / 6
+              and abs(c["y"] + c["height"] / 2 - (box["y"] + box["height"] / 2)) < box["height"] / 6,
+              "network tab: choosing another starting entity puts it in the middle at once")
+        page.goto("about:blank")
+        page.goto(ebase + "#k=network")
+        page.wait_for_timeout(1500)
+        n0 = len(page.query_selector_all("#net .nn"))
+        check(page.inner_text("#entview h2") == "Ptolemy" and n0 >= 6 and page.query_selector("#net .nn.center.k-people") is not None
+              and "Network" in page.inner_text("#tabs"), "network tab: opens on Ptolemy with what he is named with")
+        page.evaluate("""() => [...document.querySelectorAll('#net .nl')].find(g => /^(Ptolemy and Hipparchus|Hipparchus and Ptolemy):/
+                         .test(g.querySelector('title').textContent)).dispatchEvent(new MouseEvent('click', {bubbles: true}))""")
+        page.wait_for_timeout(500)
+        cards = page.query_selector_all("#entview .pm")
+        check("~" in page.evaluate("location.hash") and " and " in page.inner_text("#entview h2") and len(cards) >= 10
+              and all(len(c.query_selector_all("mark")) >= 2 for c in cards[:5]) and cards[0].query_selector("a.go") is not None,
+              "network tab: a line shows the passages naming both, both marked, linked to the full text")
+        page.evaluate("""() => [...document.querySelectorAll('#net .nn')].find(g => !g.classList.contains('center'))
+                         .dispatchEvent(new MouseEvent('click', {bubbles: true}))""")
+        page.wait_for_timeout(1200)
+        check("exp=" in page.evaluate("location.hash") and len(page.query_selector_all("#net .nn.expanded")) == 1
+              and len(page.query_selector_all("#net .nn")) >= n0,
+              "network tab: clicking an entity adds what it is named with, and the URL keeps it")
+        page.uncheck('#netctl input[data-k="places"]')
+        page.wait_for_timeout(800)
+        check("hide=places" in page.evaluate("location.hash") and not page.query_selector_all("#net .nn.k-places:not(.center)")
+              and not page.query_selector_all("#ents a.ent.k-places"), "network tab: a kind can be hidden")
+        page.goto("about:blank")
+        page.goto(ebase + "#k=network&n=places%3A981503")
+        page.wait_for_timeout(1200)
+        n1 = len(page.query_selector_all("#net .nn"))
+        page.select_option("#netmin", "3")
+        page.wait_for_timeout(1000)
+        check(page.inner_text("#entview h2") == "Egypt" and "min=3" in page.evaluate("location.hash")
+              and 1 < len(page.query_selector_all("#net .nn")) <= n1, "network tab: starts anywhere (#n=), and filters by passages shared")
+        fnet = browser.new_page()
+        fnet.on("pageerror", lambda e: errors.append("network file:// " + str(e)))
+        fnet.goto((ROOT / "entities.html").as_uri() + "#k=network")
+        fnet.wait_for_timeout(1500)
+        check(len(fnet.query_selector_all("#net .nn")) >= 6, "network tab works from file://")
+
+        # bibliography.html
+        bbase = base.replace("index.html", "bibliography.html")
+        page.goto("about:blank")
+        page.goto(bbase)
+        page.wait_for_timeout(600)
+        check(len(page.query_selector_all("#ents a.ent")) == 1500 and page.query_selector("#ents #more") is not None
+              and "works cited" in page.inner_text("#entview"), "bibliography: works listed, most cited first, the rest behind 'Show all'")
+        check("hand check" in page.inner_text("#quality"), "bibliography: the automatic split and grouping are labelled, with measured quality")
+        page.fill("#entfilter", "Almagest Toomer")
+        page.wait_for_timeout(200)
+        page.click("#ents a.ent >> nth=0")
+        page.wait_for_timeout(300)
+        check("Almagest" in page.inner_text("#entview h2") and len(page.query_selector_all("#entview .pa")) >= 3
+              and page.query_selector("#entview .pm a.go") is not None,
+              "bibliography: a work shows each citing article, with the entry as written, linked to the full text")
+        n_all = len(page.query_selector_all("#ents a.ent"))
+        page.fill("#entfilter", "")
+        page.select_option("#kindsel", "e")
+        page.wait_for_timeout(200)
+        n_e = len(page.query_selector_all("#ents a.ent"))
+        check(0 < n_e < 1500, "bibliography: the list can be limited to editions and translations of ancient texts")
+        page.goto("about:blank")
+        page.goto(bbase + "#t=people")
+        page.wait_for_timeout(400)
+        page.fill("#entfilter", "Bagnall")
+        page.wait_for_timeout(200)
+        page.click("#ents a.ent >> nth=0")
+        page.wait_for_timeout(300)
+        check(page.inner_text("#entview h2").startswith("Bagnall") and len(page.query_selector_all("#entview .pm.bw a")) >= 5
+              and all(a.get_attribute("href").startswith("#t=works&w=") for a in page.query_selector_all("#entview .pm.bw .x a")),
+              "bibliography: an author lists their cited works, linked to each work")
+        page.goto("about:blank")
+        page.goto(base + "#q=Hephaestionis")
+        page.wait_for_timeout(500)
+        bl = [a.get_attribute("href") for a in page.query_selector_all('.u .plc a[href^="bibliography.html#t=works&w="]')]
+        check(len(bl) >= 1, "search: a bibliography entry links to its work on the bibliography page")
+        fbib = browser.new_page()
+        fbib.on("pageerror", lambda e: errors.append("bibliography file:// " + str(e)))
+        fbib.goto((ROOT / "bibliography.html").as_uri() + "#t=people")
+        fbib.wait_for_timeout(800)
+        check(len(fbib.query_selector_all("#ents a.ent")) > 100, "bibliography page works from file://")
 
         check(not errors, "no page errors" + (": " + "; ".join(errors) if errors else ""))
         browser.close()

@@ -2,9 +2,9 @@
 
 Full-text search of [ISAW Papers](https://isaw.nyu.edu/publications/isaw-papers), the born-digital journal of NYU's Institute for the Study of the Ancient World, with links from each passage to similar passages in other articles. Every result links to its place in the published article in NYU's [Ancient World Digital Library (AWDL)](https://awdl.dlib.nyu.edu/), through the article's permanent handle (`https://hdl.handle.net/2333.1/…`) where it has one.
 
-**Live:** https://isawnyu.github.io/isaw-papers-browser/ · network view: https://isawnyu.github.io/isaw-papers-browser/network.html · places, people, events: https://isawnyu.github.io/isaw-papers-browser/entities.html
+**Live:** https://isawnyu.github.io/isaw-papers-browser/ · network view: https://isawnyu.github.io/isaw-papers-browser/network.html · places, people, events: https://isawnyu.github.io/isaw-papers-browser/entities.html · bibliography: https://isawnyu.github.io/isaw-papers-browser/bibliography.html
 
-Everything runs in the browser. To use it locally, open `index.html`, `network.html` or `entities.html` (no server needed). To work on it, see [Developing](#developing).
+Everything runs in the browser. To use it locally, open `index.html`, `network.html`, `entities.html` or `bibliography.html` (no server needed). To work on it, see [Developing](#developing).
 
 ## Searching
 
@@ -29,9 +29,17 @@ Similarity is computed in advance (`build_related.py`): multilingual sentence em
 
 **They are found automatically, not checked one by one, and some are wrong.** `build_entities.py` combines a multilingual language model ([GLiNER](https://github.com/urchade/GLiNER), `urchade/gliner_multi-v2.1`) with gazetteers (Pleiades and Wikidata), and classifiers trained on hand-annotated passages (`entities/reference/`) decide which candidates to keep. Only ancient-world entities count: Rome the ancient city, not Rome as where a book was published; Augustus, not a modern scholar; the Third Syrian War, not a conference. Checked by cross-validation: places about 92% right and 88% found (98% of links right); people about 82% right and 84% found; events and periods about 85% right and 87% found (from fewer examples). The page states the current figures. Errors can be reported from the page; fixes go into `entities/overrides.tsv`.
 
+The **Network** tab joins places, people and events named in the same passage. It starts from one entity (Ptolemy, or any chosen from the list) with what it is most often named with; clicking an entity adds what *it* is named with, and clicking a line shows every passage that names both, linked to the full text. A passage naming many things at once (a list of sites) counts for less than one naming two, and mentions the method is less sure of are left out. Kinds can be hidden, and weak links (one passage, one article) filtered out.
+
+## Bibliography
+
+`bibliography.html` lists the works cited in the articles' bibliographies, grouped across articles, and their authors and editors. Each work shows every article that cites it, with the entry as that article wrote it and a link to it in the full text; each author or editor, their works cited. Works can be limited to one kind: modern scholarship, editions and translations of ancient texts, reference works and corpora, or digital resources. In search results, a bibliography entry links to its work.
+
+**The fields and the grouping are automatic.** An AI model (Claude Opus 5.5) read every entry and split it into author, year, title, container and so on, copying as written (`bibliography/parsed.tsv`, each row credited to the model); in a hand check of 200 random entries, 199 were right. `build_bibliography.py` then groups entries for the same work by rules (same title and names, across years for reprints and new editions; see the script): all 184 groupings were checked by hand and are right, and roughly 93% of entries for the same work are grouped (the rest differ in spelling). Only the bibliographies are read: citations in the text ("Bagnall 1993") are not linked to works yet. Errors can be reported from the page; field corrections go into `bibliography/parsed.tsv`.
+
 ## Developing
 
-A clone is complete: the indexes (`data.js`, `related.js`, `entities.js`) are generated but committed, so you can work on the interface without the journal's source files, and without installing anything.
+A clone is complete: the indexes (`data.js`, `related.js`, `entities.js`, `bibliography.js`) are generated but committed, so you can work on the interface without the journal's source files, and without installing anything.
 
 ```
 git clone https://github.com/isawnyu/isaw-papers-browser.git
@@ -43,9 +51,9 @@ Edit the HTML, CSS or JavaScript and reload. There is no build step, framework o
 
 ### How it fits together
 
-- Each page is an HTML file, a stylesheet and one plain script: `index.html` + `style.css` + `app.js` (search), `network.html` + `network.css` + `network.js`, `entities.html` + `entities.css` + `entities-page.js`. `style.css` also holds what all pages share (colours, header, view links).
-- The indexes are JavaScript files that set globals (`window.ISAW_DATA`, `window.ISAW_RELATED`, `window.ISAW_ENTITIES`), loaded with `<script>` tags. That, and classic scripts rather than ES modules, is what lets the pages run from disk, where `fetch` and modules are blocked. `shared.js` turns them into `window.IPB` (articles, passages, cf. links, entities) for the page scripts.
-- `related.js` and `entities.js` record the version of the `data.js` they were built from; a page ignores one that is out of step.
+- Each page is an HTML file, a stylesheet and one plain script: `index.html` + `style.css` + `app.js` (search), `network.html` + `network.css` + `network.js`, `entities.html` + `entities.css` + `entities-page.js`, `bibliography.html` + `bibliography.css` + `bibliography-page.js` (which also uses `entities.css` for the shared list-and-view layout). `style.css` also holds what all pages share (colours, header, view links).
+- The indexes are JavaScript files that set globals (`window.ISAW_DATA`, `window.ISAW_RELATED`, `window.ISAW_ENTITIES`, `window.ISAW_BIBLIOGRAPHY`), loaded with `<script>` tags. That, and classic scripts rather than ES modules, is what lets the pages run from disk, where `fetch` and modules are blocked. `shared.js` turns them into `window.IPB` (articles, passages, cf. links, entities, works cited) for the page scripts.
+- `related.js`, `entities.js` and `bibliography.js` record the version of the `data.js` they were built from; a page ignores one that is out of step.
 - [D3](https://d3js.org) (network and map) and the map's land outlines are in `vendor/`, so everything works offline.
 
 ### Where to start
@@ -54,10 +62,13 @@ Edit the HTML, CSS or JavaScript and reload. There is no build step, framework o
 |---|---|
 | Search: matching, results, cf. lists, trails | `app.js` (one script in marked sections, listed in `CLAUDE.md`), `style.css` |
 | The network view | `network.js`, `network.css` |
-| The places, people and events page and its map | `entities-page.js`, `entities.css` |
+| The places, people and events page, its map and its network | `entities-page.js`, `entities.css` |
 | The header and view links (identical on every page) | the `<header>` of each HTML file, `style.css` |
 | Which places, people and events are found, and their links | `entities/` (method), `entities/overrides.tsv` (corrections by name), then rebuild `entities.js` |
-| Formats of the generated indexes | `CLAUDE.md` ("data.js format", "related.js format", "entities.js format") |
+| The bibliography page | `bibliography-page.js`, `bibliography.css` |
+| A wrongly split entry (author, title, …) | its row in `bibliography/parsed.tsv` (rules in `bibliography/FORMAT.md`), then `python3 build_bibliography.py` |
+| How entries are grouped into works | `build_bibliography.py` (rules in its docstring) |
+| Formats of the generated indexes | `CLAUDE.md` ("data.js format", "related.js format", "entities.js format", "bibliography.js format") |
 
 `CLAUDE.md` is the detailed guide to conventions, data formats and the methods behind cf. and the entities. It is written for an AI assistant working on the project, and serves as developer documentation.
 
@@ -68,12 +79,15 @@ Edit the HTML, CSS or JavaScript and reload. There is no build step, framework o
 | `index.html`, `style.css`, `app.js` | The search page |
 | `network.html`, `network.css`, `network.js` | The network page |
 | `entities.html`, `entities.css`, `entities-page.js` | The places, people and events page |
+| `bibliography.html`, `bibliography.css`, `bibliography-page.js` | The bibliography page |
 | `shared.js` | Data handling used by all pages |
 | `vendor/` | D3 7.9.0 and Natural Earth land outlines (`vendor/README.md` records versions and checksums) |
 | `data.js` | The search index (generated, committed) |
 | `related.js` | The cf. index (generated from `data.js`, committed) |
 | `entities.js` | The places, people and events index (generated from `data.js`, committed) |
-| `build.py` | Rebuilds `data.js` from a local directory of the journal's source files |
+| `bibliography.js` | The bibliography index (generated, committed) |
+| `build_bibliography.py`, `bibliography/` | Rebuild `bibliography.js` from `data.js` and `bibliography/parsed.tsv` (each entry's fields) and `links.json` (each entry's outside links) |
+| `build.py` | Rebuilds `data.js` (and `bibliography/links.json`) from a local directory of the journal's source files |
 | `build_related.py` | Rebuilds `related.js` from `data.js` |
 | `build_entities.py`, `entities/` | Rebuild `entities.js` from `data.js`: method, reference annotations, aliases and corrections |
 | `jsdata.py` | Helpers shared by the builders and tests |
@@ -86,6 +100,7 @@ Edit the HTML, CSS or JavaScript and reload. There is no build step, framework o
 |---|---|
 | Interface work | A browser |
 | Tests | Python 3 and Playwright (below) |
+| Rebuild `bibliography.js` | Python 3 only (standard library); reads committed files |
 | Rebuild `related.js` or `entities.js` | Python 3 and `requirements.txt`, but not the source files: both read only the committed `data.js` |
 | Rebuild `data.js` | The journal's source files in `../isaw-papers/` (or `--source PATH`); without them `build.py` says so and changes nothing |
 
@@ -103,6 +118,7 @@ The builders are heavy: `requirements.txt` pulls in PyTorch, and the first run d
 
 - `python3 build.py [--source PATH]` rebuilds `data.js` (needs `lxml`). Only published articles are included. It leaves `data.js` alone if the source isn't there or nothing has changed.
 - `python3 build_related.py` rebuilds `related.js`; do it whenever `data.js` changes.
+- `python3 build_bibliography.py` rebuilds `bibliography.js`; do it whenever `data.js` or `bibliography/parsed.tsv` changes (new entries need rows in `parsed.tsv`; the check says which).
 - `python3 build_entities.py` rebuilds `entities.js`; do it whenever `data.js`, `entities/` or the corrections change. It prints its cross-validated scores; compare them with the previous ones before committing.
 
 ### Checks
@@ -124,6 +140,6 @@ The code (HTML, CSS, JavaScript, Python, tests and workflow) is dedicated to the
 
 Not covered by CC0:
 
-- The article text in `data.js` and `related.js`, taken from ISAW Papers, which is published under a Creative Commons Attribution (CC BY) licence; the version is given in each article. The interface credits each passage's article, title and authors and links to the published article.
+- The article text in `data.js`, `related.js`, `bibliography.js` and `bibliography/` (the bibliography entries, and the fields split from them), taken from ISAW Papers, which is published under a Creative Commons Attribution (CC BY) licence; the version is given in each article. The interface credits each passage's article, title and authors and links to the published article.
 - `vendor/d3.v7.9.0.min.js`: D3, under the ISC licence (see `vendor/README.md`). `vendor/land-50m.js`: Natural Earth land outlines, public domain.
 - The names, descriptions, dates and coordinates in `entities.js` come from [Pleiades](https://pleiades.stoa.org) (CC BY; credited on the places page and linked from each place) and [Wikidata](https://www.wikidata.org) (CC0); dates of periods that Wikidata does not date come from [PeriodO](https://perio.do) (CC0), and for a few that neither dates from an AI model (Claude Opus 5.5), named as the source on the page (`entities/claude_dates.tsv`).

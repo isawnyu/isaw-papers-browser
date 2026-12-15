@@ -52,10 +52,11 @@ mark{background:var(--hl);padding:0 1px;border-radius:2px}
 .more{cursor:pointer;color:var(--accent);font:12px sans-serif;margin-left:4px;border:0;background:none;padding:0}
 button.load{margin:16px 0;padding:8px 16px;font-size:14px;cursor:pointer}
 .empty{color:var(--muted);padding:30px 0}
-.intro{max-width:680px;font:16px/1.55 Georgia,serif;color:#333}
+.intro{max-width:920px;font:16px/1.55 Georgia,serif;color:#333}
 .intro a{color:var(--accent);text-decoration:none;white-space:nowrap}
 .intro a:hover{text-decoration:underline}
 .intro .exnote{font:13px sans-serif;color:var(--muted)}
+.intro .ex{white-space:nowrap}
 footer{font-size:12px;color:var(--muted);padding:20px 24px}
 @media (max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;max-height:28vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:10px 14px 40px}header.top{position:relative}.art{top:0}.help{display:none}}
 

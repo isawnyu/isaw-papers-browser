@@ -385,8 +385,8 @@ function renderIntro() {
   $("results").innerHTML = a
     ? artHead(a) + `<p class="intro">Type a term to search within this article.</p>`
     : `<div class="intro"><p>Type a word or phrase to find every passage in ISAW Papers that contains it: titles, authors, body text, notes, bibliography entries, figure captions and table rows. Each result links to that spot in the published article.${cfNote}</p>
-       <p>Examples: ${EXAMPLES.map(([q, note]) => `<a href="#q=${encodeURIComponent(q)}">${htmlEsc(q)}</a>` +
-         (note ? ` <span class="exnote">(${htmlEsc(note)})</span>` : "")).join(" · ")}</p></div>`;
+       <p>Examples: ${EXAMPLES.map(([q, note]) => `<span class="ex"><a href="#q=${encodeURIComponent(q)}">${htmlEsc(q)}</a>` +
+         (note ? ` <span class="exnote">(${htmlEsc(note)})</span>` : "") + `</span>`).join(" · ")}</p></div>`;
 }
 
 // ---------- rendering: trail (a path through cf. links; the last passage is the focus)

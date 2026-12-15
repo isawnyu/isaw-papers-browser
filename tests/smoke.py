@@ -256,6 +256,17 @@ def main():
             show_all.click()
             net.wait_for_timeout(500)
             check("all=" in net.url and nodes() > n0, "network: 'Show all' adds the remaining links")
+        target = net.query_selector("g.node:not(.sel)")
+        tid = target.get_attribute("aria-label").split(",")[0].split(" ", 1)   # [article id, "¶ anchor"]
+        hist = net.evaluate("history.length")
+        target.query_selector("circle").hover(force=True)
+        net.wait_for_timeout(600)
+        has = lambda: all(x in net.inner_text("#detail .dnum") for x in tid)
+        shown = net.is_visible("#tip") and has()
+        net.mouse.move(5, 5)
+        net.wait_for_timeout(200)
+        check(shown and not net.is_visible("#tip") and has() and net.evaluate("history.length") == hist,
+              "network: hovering shows a tooltip and selects the passage; the panel keeps it after the pointer leaves")
         net.click("g.link line.hit >> nth=0", force=True)
         net.wait_for_timeout(400)
         fulls = [a.get_attribute("href") for a in net.query_selector_all('#detail a:text-matches("^Read full text")')]

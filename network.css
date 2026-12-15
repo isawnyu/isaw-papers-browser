@@ -28,6 +28,10 @@ body.net{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 #netstatus .start a{color:var(--accent)}
 #graph{flex:1;width:100%;min-height:0;cursor:grab;touch-action:none}
 #graph:active{cursor:grabbing}
+#tip{position:absolute;z-index:5;max-width:320px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 10px;font-size:12.5px;pointer-events:none}
+#tip[hidden]{display:none}
+#tip .tiptext{font:13px/1.45 Georgia,serif;margin:4px 0}
+#tip .tiphint{color:var(--muted);font-size:12px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:12px;color:var(--muted);padding:6px 14px 8px;border-top:1px solid var(--line)}
 .legend:empty{display:none}
 .legend span:first-child{flex-basis:100%;color:var(--ink)}

@@ -21,6 +21,7 @@ const $ = id => document.getElementById(id);
 
 // ---------- config
 const LIMIT = 6;           // links shown per passage (until "Show all"); most passages have fewer
+const DWELL_MS = 350;      // hovering this long shows the tooltip and selects the node or line
 const ABOUT_TERMS = 2;     // terms in a node's "about" line
 const OPENING_WORDS = 5;   // words of the text used instead, when a passage has no shared terms
 const SNIP = 160;          // characters of a passage in lists
@@ -147,20 +148,18 @@ function render() {
     const g = enter.append("g").attr("class", "link");
     g.append("line").attr("class", "hit");   // wide and invisible: easy to hover and click
     g.append("line").attr("class", "vis");
-    g.append("title");
     return g;
   });
   linkSel.classed("sel", l => l.id === state.sel);
   linkSel.select("line.vis").attr("stroke-width", l => 1.5 + 30 * Math.max(0, l.score - 0.86));
-  linkSel.select("title").text(l => (l.terms.length ? `Shared: ${l.terms.join(", ")}` : "Similar idea, different words") + ". Click to compare the two passages.");
-  linkSel.on("click", (e, l) => { const s = copy(state); s.sel = l.id; go(s); });
+  linkSel.on("click", (e, l) => { const s = copy(state); s.sel = l.id; go(s); })
+    .on("mouseenter", (e, l) => dwell(e, l.id, tipForLink(l))).on("mousemove", moveTip).on("mouseleave", undwell);
 
   nodeSel = nodeLayer.selectAll("g.node").data(nodes, d => d.id).join(enter => {
     const g = enter.append("g").attr("class", "node");
     g.append("circle");
     g.append("text").attr("class", "place");
     g.append("text").attr("class", "about");
-    g.append("title");
     return g.call(drag());
   });
   nodeSel.classed("center", d => d.center).classed("expanded", d => d.expanded).classed("sel", d => d.id === state.sel)
@@ -169,11 +168,10 @@ function render() {
   nodeSel.select("circle").attr("r", radius).attr("fill", d => d.colour);
   nodeSel.select("text.place").attr("x", d => radius(d) + 5).attr("dy", "-0.15em").text(d => placeOf(d.id));
   nodeSel.select("text.about").attr("x", d => radius(d) + 5).attr("dy", "1.05em").text(d => about(d.id));
-  nodeSel.select("title").text(d => `${placeOf(d.id)} · ${artOf(d.id).title}\n\n${snip(BY_UID.get(d.id).text, 400)}\n\n` +
-    (d.center ? "The passage you started from." : d.expanded ? "Click to hide the passages it adds." : `Click to add the passages it links to (${linksOf(d.id).length}).`));
   nodeSel.on("click", onNodeClick)
     .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onNodeClick(e, d); } })
-    .on("mouseenter", (e, d) => hover(d, true)).on("mouseleave", (e, d) => hover(d, false));
+    .on("mouseenter", (e, d) => { hover(d, true); dwell(e, d.id, tipForNode(d)); }).on("mousemove", moveTip)
+    .on("mouseleave", (e, d) => { hover(d, false); undwell(); });
 
   sim.nodes(nodes);
   sim.force("link").links(links);
@@ -200,6 +198,44 @@ function hover(d, on) {
   linkSel.classed("near", l => { const hit = l.source.id === d.id || l.target.id === d.id; if (hit) { near.add(l.source.id); near.add(l.target.id); } return hit; });
   nodeSel.classed("near", n => near.has(n.id));
   g.classList.add("focus");
+}
+// Tooltip (the page's own: browsers' built-in ones come late and can't be timed). Hovering a
+// node or line for DWELL_MS shows it and selects that node or line: the side panel shows it,
+// and keeps showing it after the pointer leaves. This selection replaces the URL's sel
+// without adding a Back step; clicks still do.
+let dwellTimer = null;
+const tip = $("tip");
+function tipForNode(d) {
+  const u = BY_UID.get(d.id);
+  return `<b>${htmlEsc(placeOf(d.id))}</b> · ${htmlEsc(artOf(d.id).title)}<div class="tiptext">${htmlEsc(snip(u.text, 300))}</div>` +
+    `<div class="tiphint">${d.center ? "The passage you started from." : d.expanded ? "Click to hide the passages it adds." : `Click to add the passages it links to (${linksOf(d.id).length}).`}</div>`;
+}
+function tipForLink(l) {
+  const [a, b] = l.id.split("~");
+  return `<b>${htmlEsc(placeOf(a))}</b> and <b>${htmlEsc(placeOf(b))}</b>` +
+    `<div class="tiptext">${l.terms.length ? "Shared: " + l.terms.map(htmlEsc).join(", ") : "Similar idea, different words"}</div><div class="tiphint">Click to compare the two passages.</div>`;
+}
+function dwell(e, id, html) {
+  clearTimeout(dwellTimer);
+  moveTip(e);
+  dwellTimer = setTimeout(() => {
+    tip.innerHTML = html;
+    tip.hidden = false;
+    if (state.sel !== id) {
+      state.sel = id;
+      history.replaceState(null, "", location.pathname + hrefFor(state));
+      nodeSel.classed("sel", d => d.id === id);
+      linkSel.classed("sel", l => l.id === id);
+      renderPanel();
+    }
+  }, DWELL_MS);
+}
+function undwell() { clearTimeout(dwellTimer); tip.hidden = true; }
+function moveTip(e) {
+  const box = $("graph").getBoundingClientRect(), main = tip.parentElement.getBoundingClientRect();
+  const x = e.clientX - main.left + 14, y = e.clientY - main.top + 14;
+  tip.style.left = Math.min(x, box.right - main.left - 330) + "px";
+  tip.style.top = y + "px";
 }
 function centreView() {
   svg.call(zoom.transform, d3.zoomIdentity.translate($("graph").clientWidth / 2, $("graph").clientHeight / 2));

@@ -62,8 +62,8 @@ window.ISAW_RELATED = {
 
 ## Links
 
-- Article: `https://awdl.dlib.nyu.edu/isaw/isaw-papers/<id>/`; passage: same plus `#<anchor>`. Every passage links there (¶ id in its header, "read on AWDL →" at its end). Contributions use their own folder (`…/7-8/`, `…/18-3/`).
-- Handles (`https://hdl.handle.net/2333.1/…`) are ISAW's persistent identifiers; never DOIs. Issue 7 contributions have no handles yet: the UI shows "no article handle yet" plus the volume handle.
+- Links go to the article's handle (`https://hdl.handle.net/2333.1/…`, ISAW's persistent identifier; never DOIs), which redirects to the published page on AWDL and keeps a `#fragment`, so a passage is `<handle>#<anchor>`. Articles without a handle of their own (issue 7 contributions, so far) link to their AWDL page instead: `https://awdl.dlib.nyu.edu/isaw/isaw-papers/<id>/` (contributions use their own folder, `…/7-8/`). `app.js` keeps this target in `a.full`; `volume_handle` is kept in data.js but not shown.
+- Wording: the user-facing label for all of these is "Read full text" (article heading; "Read full text →" after each passage; in cf. lists), plus the ¶ id in a passage's header. Don't show "AWDL" in the interface: readers don't know the name. The README does name it (Ancient World Digital Library), as documentation should.
 
 ## Interface (app.js)
 
@@ -72,11 +72,11 @@ window.ISAW_RELATED = {
 - Type-ahead: vocabulary built in the browser after load from the passage text; completions by prefix, ranked by frequency.
 - Article headings are sticky (below the sticky page header, whose height `app.js` keeps in `--hh`), so the article stays named while its passages scroll. In search results each article's heading and cards are one `.group`, so the heading leaves with the article's last card; "Show more" adds cards to the previous page's last group when the article continues.
 - Filters: passage kinds, single article (sidebar), sort by hit count (default: articles with most hits first) or article order. Results render 250 at a time.
-- cf.: a passage card with neighbours in `related.js` gets a "cf. N" button that unfolds the list (article, place, snippet with the shared terms marked, the reason, "follow trail →", "read on AWDL"). Rendering is shared by search and trail (`passageCard`, `cfList`). Two highlight colours, never mixed: yellow `<mark>` for search terms, light purple `<mark class="shared">` for a cf.'s shared terms (in cf. lists and in a trail's focus passage). A cf. list opens with a one-line key, which explains the purple marks only when some are shown.
+- cf.: a passage card with neighbours in `related.js` gets a "cf. N" button that unfolds the list (article, place, snippet with the shared terms marked, the reason, "follow trail →", "Read full text"). Rendering is shared by search and trail (`passageCard`, `cfList`). Two highlight colours, never mixed: yellow `<mark>` for search terms, light purple `<mark class="shared">` for a cf.'s shared terms (in cf. lists and in a trail's focus passage). A cf. list opens with a one-line key, which explains the purple marks only when some are shown.
 - Trail: "follow trail →" goes to `#…&trail=<uid>_<uid>…` (the search state is kept). The trail view shows breadcrumbs (each cuts the trail back to it), the focus passage in full with its neighbours in the article faintly around it, how it was reached, and its cf.s (those already on the trail are marked, not offered again). The sidebar lists the trail's articles. "back to search" drops the trail. Links are real anchors, so the browser's Back button walks back along the trail and trails can be shared.
 - State is in the URL fragment only (`#q=…&mode=…&sort=…&art=…&kinds=…&unpub=0&trail=…`; defaults omitted). A `?q=` query string is accepted on arrival and folded into the fragment. Invalid values fall back to defaults; an unknown `art` or trail uid is ignored. The article filter (`art`) persists while typing; it is cleared by "All articles" or the "show all" link. Typing or changing a search control leaves a trail.
 - Empty query: short introduction with example searches (and a note on cf. when `related.js` is loaded), not a list of articles.
-- Accessibility: the search box is an ARIA combobox over the suggestion listbox; sidebar entries, "[full text]" and "cf." are buttons (cf. with `aria-expanded`); breadcrumbs are a `nav` with `aria-current`; the status line is a polite live region.
+- Accessibility: the search box is an ARIA combobox over the suggestion listbox; sidebar entries, "[more]"/"[less]" and "cf." are buttons (cf. with `aria-expanded`); breadcrumbs are a `nav` with `aria-current`; the status line is a polite live region.
 - Corpus is small (~95 articles, ~12k passages, ~4.4 MB + 0.3 MB); a linear scan per keystroke takes well under 100 ms. Revisit (inverted index, MiniSearch/BM25) only when needed.
 
 ## Building data.js

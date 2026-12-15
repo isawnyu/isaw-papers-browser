@@ -16,7 +16,7 @@ const KINDS = ["title", "author", "abstract", "body", "note", "bibliography", "c
 const MODES = ["start", "word", "any"];       // match modes; the first is the default
 const SORTS = ["hits", "doc"];                // "hits" (most hits first) is the default; "doc": article order
 const PAGE = 250;                             // results rendered per "Show more"
-const SNIPPET = 420;                          // characters of a result shown before "[full text]"
+const SNIPPET = 420;                          // characters of a result shown before "[more]"
 const CF_SNIPPET = 300;                       // characters of a cf. passage shown
 const CONTEXT = 220;                          // characters of the passages around a trail's focus
 const DEBOUNCE_MS = 180;
@@ -69,6 +69,9 @@ const U = [];                // {a: article index, kind, anchor, section, text, 
 ARTS.forEach((a, ai) => {
   a.idx = ai;
   a.awdl = AWDL + a.id + "/";
+  // Where "Read full text" goes: the handle (persistent; it redirects to AWDL and keeps a
+  // #fragment), else the AWDL page (issue 7 contributions have no handles yet).
+  a.full = a.handle || (a.published ? a.awdl : null);
   a.passages = [];
   BY_ID.set(a.id, a);
   if (a.title) U.push({a: ai, kind: "title", anchor: "", section: "", text: a.title, f: fold(a.title), meta: true});
@@ -212,16 +215,14 @@ function highlight(text, regs, maxLen, cls = "") {
 function artHead(a, n) {
   const who = a.authors.length ? htmlEsc(a.authors.join("; ")) : "";
   const links = [];
-  if (a.published) links.push(`<a href="${htmlEsc(a.awdl)}" target="_blank">AWDL</a>`);
-  if (a.handle) links.push(`<a href="${htmlEsc(a.handle)}" target="_blank">handle</a>`);
-  else if (a.volume_handle) links.push(`no article handle yet (<a href="${htmlEsc(a.volume_handle)}" target="_blank">volume handle</a>)`);
+  if (a.full) links.push(`<a class="fulltext" href="${htmlEsc(a.full)}" target="_blank">Read full text</a>`);
   const label = `ISAW Papers ${htmlEsc(a.id)}${a.year ? ` (${htmlEsc(a.year)})` : ""}${a.published ? "" : " · unpublished"}` +
     (n ? ` · ${n} match${n === 1 ? "" : "es"}` : "");
   return `<div class="art"><span class="num">${label}</span>
     <div class="ttl">${htmlEsc(a.title)}</div><div class="meta">${who}${who ? " · " : ""}${links.join(" · ")}</div></div>`;
 }
 
-const awdlHref = u => ARTS[u.a].awdl + (u.anchor ? "#" + encodeURIComponent(u.anchor) : "");
+const fullHref = u => ARTS[u.a].full + (u.anchor ? "#" + encodeURIComponent(u.anchor) : ""); // the article at this passage
 const where = u => u.anchor ? "¶ " + htmlEsc(u.anchor) : "article";
 
 // One passage card. opts: regs and mark (highlighting, see highlight()), max (snippet
@@ -230,15 +231,15 @@ const where = u => u.anchor ? "¶ " + htmlEsc(u.anchor) : "article";
 function passageCard(u, opts) {
   const a = ARTS[u.a];
   const hl = highlight(u.text, opts.regs || [], opts.max, opts.mark);
-  const href = htmlEsc(awdlHref(u));
-  const loc = a.published ? `<a href="${href}" target="_blank" title="Open on AWDL">${where(u)}</a>` : `<span>${where(u)}</span>`;
-  const go = a.published ? ` <a class="go" href="${href}" target="_blank" title="Read on AWDL">read on AWDL&nbsp;→</a>` : "";
+  const href = a.full ? htmlEsc(fullHref(u)) : "";
+  const loc = href ? `<a href="${href}" target="_blank" title="Read the full text at this passage">${where(u)}</a>` : `<span>${where(u)}</span>`;
+  const go = href ? ` <a class="go" href="${href}" target="_blank">Read full text&nbsp;→</a>` : "";
   const cf = cfOf(u);
   const cfBtn = cf.length
     ? `<button type="button" class="cfbtn" aria-expanded="false" title="Similar passages in other articles">cf. ${cf.length}</button>` : "";
   return `<div class="u" data-uid="${htmlEsc(u.uid || "")}" data-from="${htmlEsc(opts.from || "")}">` +
     `<div class="h"><span class="k ${u.kind}">${u.kind}</span>${loc}${u.section ? `<span>${htmlEsc(u.section)}</span>` : ""}</div>` +
-    `<div class="x">${hl.html}${hl.cut ? `<button type="button" class="more" aria-expanded="false">[full text]</button>` : ""}${go}</div>` +
+    `<div class="x">${hl.html}${hl.cut ? `<button type="button" class="more" aria-expanded="false">[more]</button>` : ""}${go}</div>` +
     (cfBtn ? `<div class="cfbar">${cfBtn}</div>` : "") + `</div>`;
 }
 
@@ -255,7 +256,7 @@ function cfList(u, base) {
       `<div class="cftext">${highlight(v.text, termRegs(terms), CF_SNIPPET, "shared").html}</div>` +
       `<div class="cfmeta"><span>${why}</span>` +
       (onTrail ? `<span>on this trail</span>` : `<a class="follow" href="${htmlEsc(hrefFor([...base, uid]))}">follow trail →</a>`) +
-      (a.published ? `<a href="${htmlEsc(awdlHref(v))}" target="_blank">read on AWDL</a>` : "") + `</div></li>`;
+      (a.full ? `<a href="${htmlEsc(fullHref(v))}" target="_blank">Read full text</a>` : "") + `</div></li>`;
   });
   const marked = cfOf(u).some(c => c[2].length);
   return `<div class="cfwrap"><p class="cfkey">Similar passages in other articles.` +
@@ -263,14 +264,14 @@ function cfList(u, base) {
     `</p><ul class="cflist">${items.join("")}</ul></div>`;
 }
 
-// Delegated clicks inside #results: "[full text]"/"[less]" and cf. toggles.
+// Delegated clicks inside #results: "[more]"/"[less]" and cf. toggles.
 $("results").addEventListener("click", e => {
   const more = e.target.closest("button.more");
-  if (more) { // toggle between the snippet and the whole passage, keeping the AWDL link
+  if (more) { // toggle between the snippet and the whole passage, keeping the "Read full text" link
     const card = more.closest(".u"), x = card.querySelector(".x"), go = x.querySelector("a.go");
     const full = more.getAttribute("aria-expanded") !== "true";
     x.innerHTML = highlight(card._unit.text, card._regs || [], full ? 0 : SNIPPET, card._mark).html +
-      `<button type="button" class="more" aria-expanded="${full}">${full ? "[less]" : "[full text]"}</button>`;
+      `<button type="button" class="more" aria-expanded="${full}">${full ? "[less]" : "[more]"}</button>`;
     if (go) x.append(" ", go);
     return;
   }
@@ -283,7 +284,7 @@ $("results").addEventListener("click", e => {
     card.insertAdjacentHTML("beforeend", cfList(card._unit, card.dataset.from ? [card.dataset.from] : [card._unit.uid]));
   }
 });
-// Cards keep a reference to their unit and highlighting (for "[full text]"/"[less]").
+// Cards keep a reference to their unit and highlighting (for "[more]"/"[less]").
 function attach(box, units, regs, mark = "") {
   const cards = box.querySelectorAll(".u:not([data-bound])");
   cards.forEach((c, k) => { c._unit = units[k]; c._regs = regs; c._mark = mark; c.dataset.bound = "1"; });

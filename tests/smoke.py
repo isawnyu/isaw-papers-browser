@@ -69,8 +69,19 @@ def main():
         go("#q=amphora%20stamp")
         check(n_passages() >= 1 and len(page.query_selector_all("mark")) >= 2, "AND search highlights both terms")
         href = page.get_attribute(".u a.go", "href") or ""
-        check(href.startswith("https://awdl.dlib.nyu.edu/isaw/isaw-papers/") and "#" in href, "passages link to AWDL with a fragment")
+        check((href.startswith("https://hdl.handle.net/2333.1/") or href.startswith("https://awdl.dlib.nyu.edu/isaw/isaw-papers/7-"))
+              and "#" in href and page.inner_text(".u a.go").startswith("Read full text"),
+              "passages link to the full text at the passage, through the handle")
 
+        check("AWDL" not in page.inner_text("body"), "the interface never shows the name AWDL")
+        go("#q=triplicity")  # articles with handles of their own
+        hrefs = [x.get_attribute("href") for x in page.query_selector_all(".art .meta a")]
+        check(hrefs and all(h.startswith("https://hdl.handle.net/2333.1/") for h in hrefs)
+              and all(x.inner_text() == "Read full text" for x in page.query_selector_all(".art .meta a")),
+              "article headings have one 'Read full text' link, to the handle")
+        go("#q=Kansa")
+        check(page.get_attribute(".art .meta a", "href") == "https://awdl.dlib.nyu.edu/isaw/isaw-papers/7-10/",
+              "an article without its own handle links to its AWDL page")
         go("#q=ratzan")
         check("author" in kinds_shown(), "authors are searchable")
         go("#q=agoranomika")
@@ -119,13 +130,13 @@ def main():
 
         go("#q=Bransbourg")
         unit = page.query_selector(".u:has(button.more)")
-        check(unit is not None, "long passages are cut with [full text]")
+        check(unit is not None, "long passages are cut with [more]")
         if unit:
             snippet = unit.inner_text()
             unit.query_selector("button.more").click()
             btn = unit.query_selector("button.more")
             check(btn is not None and btn.inner_text() == "[less]" and unit.query_selector("a.go") is not None
-                  and len(unit.inner_text()) > len(snippet), "[full text] expands and keeps the AWDL link")
+                  and len(unit.inner_text()) > len(snippet), "[more] expands and keeps the 'Read full text' link")
             btn.click()
             check(unit.inner_text() == snippet, "[less] collapses back to the snippet")
 

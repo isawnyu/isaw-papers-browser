@@ -20,7 +20,7 @@ const SNIPPET = 420;                          // characters of a result shown be
 const CF_SNIPPET = 300;                       // characters of a cf. passage shown
 const CONTEXT = 220;                          // characters of the passages around a trail's focus
 const DEBOUNCE_MS = 180;
-const EXAMPLES = ["amphora", '"linked open data"', "oracle", "solidus", "Ptolemy -Almagest", "θεός"];
+const EXAMPLES = ["amphora", '"Late Antiquity"', "oracle", "solidus", "Ptolemy -Almagest", "θεός"];
 
 // ---------- helpers
 const $ = id => document.getElementById(id);

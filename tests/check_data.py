@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Validate the generated files: data.js (format, order, links, published articles only)
-and related.js (matches data.js; cf. links well-formed and cross-article).
+"""Validate the generated files: data.js (format, order, links, published articles only),
+related.js (matches data.js; cf. links well-formed and cross-article) and entities.js
+(matches data.js; places well-formed; every mention a span of its passage).
 
   python3 tests/check_data.py
 
@@ -109,6 +110,67 @@ def check_related(rel, data):
     return problems
 
 
+ENTITY_ID = {"places": re.compile(r"^(\d+|wd:Q\d+|name:.+)$"), "people": re.compile(r"^(Q\d+|name:.+)$"),
+             "events": re.compile(r"^(Q\d+|name:.+)$")}
+
+
+def check_entities(ent, data):
+    problems = []
+    p = problems.append
+    if ent.get("data_version") != data.get("version"):
+        return ["entities.js was built from another data.js (rebuild with build_entities.py)"]
+    texts = {}
+    for a in data["articles"]:
+        texts[f"{a['id']}.title"] = a["title"]
+        for i, u in enumerate(a["units"]):
+            texts[jsdata.uid(a["id"], i)] = u[3]
+    for kind, idre in ENTITY_ID.items():
+        ev = ent.get("method", {}).get(kind, {}).get("evaluation", {})
+        if not all(k in ev.get("all", {}) for k in ("precision", "recall", "passages")) or "accuracy" not in ev.get("linking", {}):
+            p(f"entities.js: method.{kind}.evaluation incomplete")
+        xs = ent.get(kind)
+        if not isinstance(xs, list) or not xs:
+            p(f"entities.js: no {kind}")
+            continue
+        ids = [x.get("id") for x in xs]
+        if len(set(ids)) != len(ids):
+            p(f"entities.js: duplicate {kind} ids")
+        for x in xs:
+            if not (isinstance(x.get("id"), str) and idre.match(x["id"]) and x.get("label")):
+                p(f"entities.js: bad {kind} entry {x!r:.80}")
+            if ("lat" in x) != ("lon" in x) or ("lat" in x and not (-90 <= x["lat"] <= 90 and -180 <= x["lon"] <= 180)):
+                p(f"entities.js: bad coordinates for {x.get('id')}")
+            if kind == "places" and x.get("id", "").isdigit() and x.get("uri") != f"https://pleiades.stoa.org/places/{x['id']}":
+                p(f"entities.js: {x['id']} should link to its Pleiades page")
+            if kind != "places" and x.get("id", "").startswith("Q") and x.get("uri") != f"https://www.wikidata.org/wiki/{x['id']}":
+                p(f"entities.js: {kind} {x['id']} should link to Wikidata")
+            d = x.get("dates")
+            if d is not None and not (isinstance(d, list) and len(d) == 2 and all(v is None or isinstance(v, int) for v in d)
+                                      and (None in d or d[0] <= d[1])):
+                p(f"entities.js: bad dates for {x.get('id')}: {d!r}")
+            if "dates_from" in x and (kind != "events" or d is None):
+                p(f"entities.js: dates_from without dates for {x.get('id')}")
+        used = set()
+        for uid, ms in ent.get("mentions", {}).get(kind, {}).items():
+            t = texts.get(uid)
+            if t is None:
+                p(f"entities.js: {kind} mentions for unknown passage {uid}")
+                continue
+            last = -1
+            for m in ms:
+                if not (isinstance(m, list) and len(m) == 4 and 0 <= m[0] < len(xs) and 0 <= m[1] < m[2] <= len(t)
+                        and 0 <= m[3] <= 100):
+                    p(f"entities.js: {kind} {uid}: bad mention {m}")
+                    continue
+                if m[1] < last:
+                    p(f"entities.js: {kind} {uid}: mentions not in text order")
+                last = m[1]
+                used.add(m[0])
+        if len(used) != len(xs):
+            p(f"entities.js: {len(xs) - len(used)} {kind} with no mention")
+    return problems
+
+
 def main():
     data = jsdata.read(jsdata.DATA, jsdata.DATA_VAR)
     if data is None:
@@ -120,6 +182,11 @@ def main():
         problems.append("related.js missing or not window.ISAW_RELATED = {...}; (build with build_related.py)")
     elif not problems:
         problems += check_related(rel, data)
+    ent = jsdata.read(jsdata.ENTITIES, jsdata.ENTITIES_VAR)
+    if ent is None:
+        problems.append("entities.js missing or not window.ISAW_ENTITIES = {...}; (build with build_entities.py)")
+    elif not problems:
+        problems += check_entities(ent, data)
     if problems:
         print(f"{len(problems)} problem(s):")
         print("\n".join("  " + x for x in problems[:100]))
@@ -127,7 +194,8 @@ def main():
     n = sum(len(a["units"]) for a in data["articles"])
     links = sum(len(v) for v in rel["related"].values())
     print(f"data.js OK: {len(data['articles'])} articles, {n} units, version {data['version']}\n"
-          f"related.js OK: {len(rel['related'])} passages with cf., {links} links")
+          f"related.js OK: {len(rel['related'])} passages with cf., {links} links\n"
+          "entities.js OK: " + ", ".join(f"{len(ent[k])} {k}" for k in ENTITY_ID))
     return 0
 
 

@@ -5,7 +5,7 @@
   python3 tests/smoke.py
 
 Serves the repo over http on a free port (as GitHub Pages does) and also opens it
-from file://. Covers search, URL state, type-ahead, cf. lists, trails and network.html.
+from file://. Covers search, URL state, type-ahead, cf. lists, trails, network.html and entities.html.
 Assertions avoid exact counts where a rebuild of data.js could change them. Runs every
 check, then exits 1 if any failed; runs in CI on every push.
 """
@@ -116,10 +116,14 @@ def main():
         check("in ISAW Papers 14" in status() and "art=14" in page.url, "article filter survives typing")
 
         go("#q=Polybius")
-        page.mouse.wheel(0, 1500)
-        page.wait_for_timeout(200)
         header_h = page.evaluate("document.querySelector('header.top').offsetHeight")
-        stuck = page.evaluate(f"[...document.querySelectorAll('.art')].some(h => Math.abs(h.getBoundingClientRect().top - {header_h}) < 2)")
+        stuck = False
+        for _ in range(6):   # a heading may be on its way out with its article's last passage: scroll on a little
+            page.mouse.wheel(0, 1500 if not _ else 250)
+            page.wait_for_timeout(200)
+            stuck = page.evaluate(f"[...document.querySelectorAll('.art')].some(h => Math.abs(h.getBoundingClientRect().top - {header_h}) < 2)")
+            if stuck:
+                break
         check(stuck, "article heading stays in view while its passages scroll")
         go("#q=coin")
         page.click("button.load")
@@ -233,7 +237,18 @@ def main():
         page.goto("about:blank")
         page.goto(base)
         page.wait_for_timeout(300)
-        check(page.query_selector('header a[href="network.html"]') is not None, "search page links to the network")
+        check(page.query_selector('header a[href="network.html#p=1.3"]') is not None, "search page links to the network, opening at passage 1.3")
+        views = []
+        for name in ("index.html", "network.html", "entities.html"):
+            page.goto("about:blank")
+            page.goto(base.replace("index.html", name))
+            page.wait_for_timeout(200)
+            views.append(page.eval_on_selector_all("header nav.views a", "as => as.map(a => [a.getAttribute('href'), a.textContent, a.getAttribute('aria-current')])"))
+        hrefs = [[h for h, _, _ in v] for v in views]
+        check(all(h == ["index.html", "network.html#p=1.3", "entities.html"] for h in hrefs)
+              and [[c for _, _, c in v].index("page") for v in views] == [0, 1, 2]
+              and all(sum(c == "page" for _, _, c in v) == 1 for v in views),
+              "every page has the same view links, the current one marked")
         page.goto("about:blank")
         page.goto(base + "#q=Demotic")
         page.wait_for_timeout(500)
@@ -277,6 +292,7 @@ def main():
         focus_target = net.query_selector("g.node:not(.sel)")
         fid = focus_target.get_attribute("aria-label").split(",")[0].split(" ", 1)
         hist = net.evaluate("history.length")
+        net.evaluate("document.activeElement && document.activeElement.blur()")  # an earlier click may have focused it
         focus_target.focus()
         net.wait_for_timeout(200)
         check(all(x in net.inner_text("#detail .dnum") for x in fid) and net.evaluate("history.length") == hist,
@@ -297,6 +313,85 @@ def main():
         fnet.goto((ROOT / "network.html").as_uri() + "#p=18-6.4")
         fnet.wait_for_timeout(800)
         check(fnet.query_selector("g.node.center") is not None, "network works from file:// (D3 is vendored)")
+
+        # entities.html (places)
+        ent = browser.new_page(viewport={"width": 1300, "height": 900})
+        ent.on("pageerror", lambda e: errors.append("places: " + str(e)))
+        ebase = base.replace("index.html", "entities.html")
+        ent.goto(ebase)
+        ent.wait_for_timeout(800)
+        check(len(ent.query_selector_all("#ents a.ent")) > 100 and len(ent.query_selector_all("#map circle.dot")) > 100,
+              "places: list and map of places")
+        check("Identified automatically" in ent.inner_text("#auto") and "%" in ent.inner_text("#quality")
+              and len(ent.query_selector_all("#tabs a")) == 3,
+              "entities: tabs for places, people and events; the page says they were found automatically, and how well")
+        ent.fill("#entfilter", "kenchr")
+        ent.wait_for_timeout(200)
+        check([x.inner_text().split("\n")[0] for x in ent.query_selector_all("#ents a.ent")][:1] == ["Kenchreai"], "places: filter")
+        ent.goto("about:blank")
+        ent.goto(ebase + "#p=570182")
+        ent.wait_for_timeout(800)
+        fulls = [a.get_attribute("href") for a in ent.query_selector_all("#entview a.go")]
+        check(ent.inner_text("#entview h2") == "Corinth" and ent.query_selector("#entview .pm mark") is not None
+              and fulls and all(h.startswith(("https://hdl.handle.net/2333.1/", "https://awdl.dlib.nyu.edu/isaw/isaw-papers/7-")) for h in fulls) and any("#" in h for h in fulls)
+              and "pleiades.stoa.org/places/570182" in (ent.get_attribute("#entview .pauth a", "href") or "")
+              and ent.query_selector("#map circle.dot.sel") is not None,
+              "places: a place shows its passages (mention marked, full text at the passage), its Pleiades link, and its dot")
+        ent.goto("about:blank")
+        ent.goto(ebase + "#k=people")
+        ent.wait_for_timeout(600)
+        check(len(ent.query_selector_all("#ents a.ent")) > 50 and not ent.is_visible("#map") and "People" in ent.inner_text("#quality"),
+              "people: list without the map, with its own figures")
+        ent.goto("about:blank")
+        ent.goto(ebase + "#k=people&p=Q1405")
+        ent.wait_for_timeout(600)
+        check(ent.inner_text("#entview h2") == "Augustus" and "wikidata.org/wiki/Q1405" in (ent.get_attribute("#entview .pauth a", "href") or "")
+              and ent.query_selector("#entview .pm mark") is not None, "people: a person (Augustus) with Wikidata link and passages")
+        ent.goto("about:blank")
+        ent.goto(ebase + "#k=events")
+        ent.wait_for_timeout(600)
+        first = ent.query_selector("#ents a.ent")
+        first.click()
+        ent.wait_for_timeout(500)
+        check("k=events" in ent.url and ent.query_selector("#entview .pm") is not None, "events: choosing one shows its passages")
+        ent.select_option("#entsort", "date")
+        ent.wait_for_timeout(300)
+        firsts = ent.eval_on_selector_all("#ents a.ent .d", "ds => ds.slice(0, 40).map(d => d.textContent)")
+        yrs = [-int(t.split()[0]) if t.endswith("BCE") else int(t.split()[0]) for t in firsts]
+        check(len(yrs) > 20 and yrs == sorted(yrs), "events: sorted by date, oldest first")
+        ent.click("#tabs a[href='#k=places']")
+        ent.wait_for_timeout(400)
+        check(ent.query_selector("#entsort option[value='date']") is None and ent.eval_on_selector("#entsort", "s => s.value") == "arts",
+              "places: no date sort")
+        ent.goto("about:blank")
+        ent.goto(ebase + "#p=570182")
+        ent.wait_for_timeout(800)
+        rel = ent.query_selector("#entview .pwith a")
+        if rel:
+            rel.click()
+            ent.wait_for_timeout(500)
+            check("&p=" in ent.url and ent.inner_text("#entview h2") != "Corinth", "entities: 'Often named with' opens another entity")
+        ent.query_selector("#map circle.dot:not(.sel)").dispatch_event("click")
+        ent.wait_for_timeout(500)
+        check(ent.query_selector("#entview h2") is not None, "places: clicking a dot opens its place")
+        ent.click("#mapfit")
+        ent.wait_for_timeout(900)
+        out = ent.evaluate("""() => { const b = document.getElementById('map').getBoundingClientRect();
+            return [...document.querySelectorAll('#map circle.dot')].filter(c => { const r = c.getBoundingClientRect();
+              return r.right < b.left - 1 || r.left > b.right + 1 || r.bottom < b.top - 1 || r.top > b.bottom + 1; }).length; }""")
+        check(out == 0, "places: 'Whole map' shows every place, China and the Americas too")
+        page.goto("about:blank")
+        page.goto(base + "#q=Actium")
+        page.wait_for_timeout(500)
+        hrefs = [a.get_attribute("href") for a in page.query_selector_all(".u .plc a")]
+        check(any(h.startswith("entities.html#k=places&p=") for h in hrefs) and any(h.startswith("entities.html#k=events&p=") for h in hrefs)
+              and page.query_selector('header a[href="entities.html"]'),
+              "search: passages list their places, people and events, linked to the entities page")
+        fent = browser.new_page()
+        fent.on("pageerror", lambda e: errors.append("places file:// " + str(e)))
+        fent.goto((ROOT / "entities.html").as_uri() + "#p=570182")
+        fent.wait_for_timeout(800)
+        check(fent.inner_text("#entview h2") == "Corinth", "places page works from file://")
 
         check(not errors, "no page errors" + (": " + "; ".join(errors) if errors else ""))
         browser.close()

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- ISAW Papers Browser: places named in the journal, recognised automatically. Markup only: styles in
+     style.css and entities.css, behaviour in entities-page.js (with vendor/d3 and vendor/land-50m.js), data
+     in data.js and entities.js via shared.js. See CLAUDE.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISAW Papers Browser: places, people, events</title>
+<meta name="description" content="Places, people, and events and periods of the ancient world named in ISAW Papers, identified automatically and linked to Pleiades and Wikidata, with every passage that names them.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="entities.css">
+</head>
+<body class="ent">
+<header class="top">
+  <a class="github-fork-ribbon" href="https://github.com/isawnyu/isaw-papers-browser" data-ribbon="Fork me on GitHub" title="Fork me on GitHub">Fork me on GitHub</a>
+  <div class="titlebar">
+    <h1>ISAW Papers Browser</h1>
+    <nav class="views" aria-label="Views"><a href="index.html">Search</a><a href="network.html#p=1.3">Network</a><a href="entities.html" aria-current="page">Places, people, events</a></nav>
+  </div>
+  <div class="sub">Places, people, and events and periods of the ancient world named in <a href="https://isaw.nyu.edu/publications/isaw-papers">ISAW Papers</a>, and every passage that names them.</div>
+  <p class="auto" id="auto"><b>Identified automatically.</b> A language model and gazetteers (Pleiades, Wikidata) found these; nobody has checked them one by one. <span id="quality"></span> <a id="report" href="https://github.com/isawnyu/isaw-papers-browser/issues/new?title=Entities%3A%20" target="_blank">Report an error</a></p>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Kinds"></nav>
+</header>
+<div class="entlayout">
+  <aside class="entlist" aria-label="List">
+    <div class="entctl">
+      <input id="entfilter" type="search" placeholder="Filter" aria-label="Filter the list" autocomplete="off">
+      <label>Sort <select id="entsort"><option value="arts">most articles</option><option value="az">A–Z</option></select></label>
+    </div>
+    <div id="ents"></div>
+  </aside>
+  <main class="entmain">
+    <div id="entstatus" aria-live="polite">Loading…</div>
+    <div class="mapwrap"><svg id="map" role="img" aria-label="Map of the places"></svg><div id="maptip" role="tooltip" hidden></div><button type="button" id="mapfit">Whole map</button></div>
+    <div id="entview"></div>
+  </main>
+</div>
+<footer>Data: <a href="https://pleiades.stoa.org">Pleiades</a> (CC BY) and <a href="https://www.wikidata.org">Wikidata</a> (CC0); period dates from <a href="https://perio.do">PeriodO</a> (CC0). Map: <a href="https://www.naturalearthdata.com">Natural Earth</a>. Article text: ISAW Papers, under each article’s licence. Code: <a href="https://github.com/isawnyu/isaw-papers-browser">github.com/isawnyu/isaw-papers-browser</a> (<span id="built"></span>).</footer>
+<noscript><p style="padding:20px">This page needs JavaScript. Browse the journal at <a href="https://isaw.nyu.edu/publications/isaw-papers">isaw.nyu.edu/publications/isaw-papers</a>.</p></noscript>
+<script src="data.js"></script>
+<script src="entities.js"></script>
+<script src="shared.js"></script>
+<script src="vendor/d3.v7.9.0.min.js"></script>
+<script src="vendor/land-50m.js"></script>
+<script src="entities-page.js"></script>
+</body>
+</html>

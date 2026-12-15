@@ -5,5 +5,9 @@ lxml>=5
 numpy>=1.26
 scikit-learn>=1.4
 sentence-transformers>=3
+# build_entities.py: rebuild entities.js (also numpy and scikit-learn; the language model, ~1.2 GB, downloads on first use)
+wordfreq>=3
+gliner>=0.2
+zstandard>=0.22    # unpacks the PeriodO dataset (period dates), which its server sends zstd-compressed
 # tests/smoke.py: browser smoke test (then: python3 -m playwright install chromium)
 playwright>=1.45

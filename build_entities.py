@@ -140,7 +140,7 @@ def build(data, refresh=False):
         def link(ms, aid, kind=kind, wd=wd):
             pe.link_article(kind, ms, wd, article_text[aid])
         thr, report, lab, y = model.evaluate(rows, texts, refs, link, lambda link_, lk: link_ in lk.split("|"),
-                                             model.MIN_PRECISION_PE)
+                                             model.MIN_PRECISION_PE, se_tolerance=True)
         print(json.dumps(report))
         model.Placer(rows).fit(lab, y).predict(rows)
         by_aid, overrides = apply_overrides(rows, plural, thr)

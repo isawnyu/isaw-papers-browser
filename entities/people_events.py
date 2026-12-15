@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 
 from wordfreq import zipf_frequency
 
-from .candidates import is_publication_place, modern_context
+from .candidates import in_web_address, is_publication_place, modern_context
 from .text import TOKEN, cap, fold
 
 PERSON_LABELS = ("ancient person", "modern scholar", "deity")
@@ -120,7 +120,8 @@ def candidates(kind, text, ner):
         k = fold(c["text"])
         if len(k) < 3 or (len(c["text"]) >= 4 and c["text"].isupper()):
             continue
-        if is_publication_place(text, c["s"], c["e"]) or NAME_OF_MODERN.match(text[c["e"]:c["e"] + 40]):
+        if (is_publication_place(text, c["s"], c["e"]) or NAME_OF_MODERN.match(text[c["e"]:c["e"] + 40])
+                or in_web_address(text, c["s"], c["e"])):
             continue
         if kind == "event" and (NOT_EVENT.search(c["text"])
                                 or (not any(ch.isupper() for ch in c["text"]) and not EVENT_HEAD.search(c["text"]))

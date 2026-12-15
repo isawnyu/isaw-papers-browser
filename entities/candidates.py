@@ -45,6 +45,16 @@ MODERN_AFTER = re.compile(r"^\s+([Mm]useum|University|Library)\b|^\s*,\s*(Biblio
                           r"Ägyptisches|Egyptian Museum|Archives?|Institut|K\d)")
 
 
+WEB_BEFORE = re.compile(r"(https?://|www\.)\S*$", re.I)
+WEB_AFTER = re.compile(r"^[\w.-]*\.(org|com|net|edu|gov|info|io|de|fr|it|gr|uk|nl|eu)\b", re.I)
+
+
+def in_web_address(text, s, e):
+    """A name inside a URL or a site's name ("Kerameikos.org", "…wikipedia.org/wiki/Lugdunum",
+    "bitbucket.org/Eumaeus/…"): never an ancient place, person or event."""
+    return bool(WEB_BEFORE.search(text[max(0, s - 120):s]) or WEB_AFTER.match(text[e:e + 40]))
+
+
 def modern_context(text, s, e):
     return bool(MODERN_BEFORE.search(text[max(0, s - 120):s]) or MODERN_AFTER.match(text[e:e + 40]))
 
@@ -125,7 +135,8 @@ def candidates(text, index, ner):
                   and not (len(text[c["s"]:c["e"]]) >= 4 and text[c["s"]:c["e"]].isupper())    # "PELLA": a cited author
                   and not is_publication_place(text, c["s"], c["e"])
                   and not IN_ORG_NAME.search(text[max(0, c["s"] - 80):c["s"]])
-                  and not modern_context(text, c["s"], c["e"])), key=lambda c: c["s"])
+                  and not modern_context(text, c["s"], c["e"])
+                  and not in_web_address(text, c["s"], c["e"])), key=lambda c: c["s"])
     for c in out:
         c["text"] = text[c["s"]:c["e"]]
     return out

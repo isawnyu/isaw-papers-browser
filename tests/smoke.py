@@ -354,8 +354,7 @@ def main():
         first.click()
         ent.wait_for_timeout(500)
         check("k=events" in ent.url and ent.query_selector("#entview .pm") is not None, "events: choosing one shows its passages")
-        ent.select_option("#entsort", "date")
-        ent.wait_for_timeout(300)
+        check(ent.eval_on_selector("#entsort", "s => s.value") == "date", "events: sorted by date by default")
         firsts = ent.eval_on_selector_all("#ents a.ent .d", "ds => ds.slice(0, 40).map(d => d.textContent)")
         yrs = [-int(t.split()[0]) if t.endswith("BCE") else int(t.split()[0]) for t in firsts]
         check(len(yrs) > 20 and yrs == sorted(yrs), "events: sorted by date, oldest first")

@@ -213,6 +213,18 @@ def assemble_places(mentions, places):
     return entities, _mentions(groups, order)
 
 
+def model_dates():
+    """entities/claude_dates.tsv: {key: (start, end, source)}, for events and periods no gazetteer dates."""
+    from entities import periodo
+    out = {}
+    for line in open(HERE / "entities" / "claude_dates.tsv", encoding="utf-8"):
+        if line.startswith("#") or not line.strip():
+            continue
+        name, a, b, source = line.rstrip("\n").split("\t")[:4]
+        out[periodo.key(name)] = (int(a), int(b), source)
+    return out
+
+
 def assemble_pe(kind, mentions, wd, periods=None):
     """periods: the PeriodO index, which dates events and periods that Wikidata does not."""
     from entities import periodo
@@ -234,6 +246,10 @@ def assemble_pe(kind, mentions, wd, periods=None):
             d = periodo.dates(periods, e["label"])
             if d:
                 e["dates"], e["dates_from"] = [d[0], d[1]], f"PeriodO ({d[2]} definition{'s' if d[2] > 1 else ''})"
+        if "dates" not in e and kind == "event":       # last pass: dates supplied from a model's own knowledge
+            d = model_dates().get(periodo.key(e["label"]))
+            if d:
+                e["dates"], e["dates_from"] = [d[0], d[1]], f"{d[2]} (from the model's own knowledge)"
         entities.append(e)
     return entities, _mentions(groups, order)
 

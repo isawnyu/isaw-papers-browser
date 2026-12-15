@@ -76,14 +76,15 @@ function renderTabs() {
   $("tabs").innerHTML = KINDS.map(k => `<a role="tab" aria-selected="${k.key === kind}" class="${k.key === kind ? "on" : ""}" href="#k=${k.key}">` +
     `${k.tab} <span>${LISTED[k.key].length}</span></a>`).join("");
 }
-const DATE_OPT = Object.assign(document.createElement("option"), {value: "date", textContent: "date"});
+const DATE_OPT = Object.assign(document.createElement("option"), {value: "date", textContent: "Date"});
+const SORT = {places: "arts", people: "arts", events: "date"};   // each tab keeps its own sort; events default to date
 function renderList() {
   const q = fold($("entfilter").value.trim());
   const list = LISTED[kind].filter(x => !q || fold(x.label).includes(q) || (x.title && fold(x.title).includes(q)));
   // chronological order: events and periods only (an option added and removed, since Safari ignores hidden options)
   if (kind === "events" && !DATE_OPT.parentNode) $("entsort").append(DATE_OPT);
-  if (kind !== "events" && DATE_OPT.parentNode) { if ($("entsort").value === "date") $("entsort").value = "arts"; DATE_OPT.remove(); }
-  const by = $("entsort").value;
+  if (kind !== "events" && DATE_OPT.parentNode) DATE_OPT.remove();
+  const by = $("entsort").value = SORT[kind];
   if (by === "az") list.sort((a, b) => a.label.localeCompare(b.label));
   // by start, then end; undated last, A–Z
   if (by === "date") list.sort((a, b) => (start(a) ?? Infinity) - (start(b) ?? Infinity) || (end(a) ?? Infinity) - (end(b) ?? Infinity) ||
@@ -210,7 +211,8 @@ function renderEntity(x) {
   const withLinks = rel.map(r => `<a href="${hrefFor(r.x)}" class="w-${r.x.kind}" title="${KIND[r.x.kind].one}">${htmlEsc(r.x.label)}</a>`);
   $("entview").innerHTML = `<div class="phead"><div class="pkind">${KIND[x.kind].one}</div><h2>${htmlEsc(x.label)}</h2>` +
     `<div class="pmeta">${plural(x.arts.size, "article")} · ${plural(x.nPass, "passage")}` +
-    (dates(x) ? ` · ${htmlEsc(dates(x))}` + (x.dates_from ? ` <span class="dsrc">(dates: <a href="https://perio.do" title="median of the PeriodO definitions of this period">${htmlEsc(x.dates_from)}</a>)</span>` : "") : "") +
+    (dates(x) ? ` · ${htmlEsc(dates(x))}` + (x.dates_from ? ` <span class="dsrc">(dates: ${x.dates_from.startsWith("PeriodO")
+      ? `<a href="https://perio.do" title="median of the PeriodO definitions of this period">${htmlEsc(x.dates_from)}</a>` : htmlEsc(x.dates_from)})</span>` : "") : "") +
     (names.length > 1 ? ` · written ${names.slice(0, 6).map(n => `<i>${htmlEsc(n)}</i>`).join(", ")}` : "") + `</div>` +
     `<div class="pauth">${auth}</div>` + (x.desc ? `<p class="pdesc">${htmlEsc(x.desc)}</p>` : "") +
     `<div class="pacts"><a href="index.html#q=${encodeURIComponent('"' + x.label + '"')}">Search for “${htmlEsc(x.label)}”</a> · <a href="${htmlEsc(report)}" target="_blank">Report an error</a>` +
@@ -260,7 +262,7 @@ function render() {
 }
 window.addEventListener("hashchange", () => { render(); document.querySelector(".entmain").scrollTop = 0; });
 $("entfilter").addEventListener("input", renderList);
-$("entsort").addEventListener("change", renderList);
+$("entsort").addEventListener("change", () => { SORT[kind] = $("entsort").value; renderList(); });
 window.addEventListener("resize", () => { if (kind === "places") sizeMap(); });
 
 // ---------- start-up

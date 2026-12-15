@@ -1,0 +1,25 @@
+# Dates for events and periods that neither Wikidata nor PeriodO dates, supplied from the knowledge of the model
+# named in the source column, not from a cited dataset. Applied last, only to entries still without dates, and shown
+# on the page as approximate ("c.") with the source. Years as integers, BCE negative. Check and correct freely;
+# replace a row when a better source turns up. Names are matched as in PeriodO (case, accents and a trailing
+# "period" ignored). Names that are not periods (Olympiad, Saros and Metonic cycles, table columns) are left out.
+# name<TAB>start<TAB>end<TAB>source<TAB>note
+Pharaonic period	-3100	-332	Claude Opus 5.5	unification of Egypt to Alexander
+early Pharaonic period	-3100	-2686	Claude Opus 5.5	the Early Dynastic period
+Naqada period II	-3500	-3200	Claude Opus 5.5	Naqada II (Gerzean)
+Hyksos period	-1650	-1550	Claude Opus 5.5	Fifteenth Dynasty
+Seventeenth Dynasty	-1580	-1550	Claude Opus 5.5
+Twenty-sixth Dynasty	-664	-525	Claude Opus 5.5	Saite dynasty
+Archaic to Classic period	-800	-323	Claude Opus 5.5	Greek Archaic and Classical periods
+Athenian Empire	-478	-404	Claude Opus 5.5	Delian League to the end of the Peloponnesian War
+early Hellenistic Egypt	-332	-246	Claude Opus 5.5	Alexander to the death of Ptolemy II
+Chremonidian War	-267	-261	Claude Opus 5.5
+Upper Egyptian Revolt	-207	-186	Claude Opus 5.5	the Great Theban Revolt
+late Hellenistic Delos	-166	-69	Claude Opus 5.5	free port under Athens to the sack of 69 BCE
+Seleukid Kingdom	-312	-63	Claude Opus 5.5
+European Iron Age	-800	-1	Claude Opus 5.5	varies by region
+early Roman Principate	-27	68	Claude Opus 5.5	Augustus to Nero
+Post-Antonine period	193	284	Claude Opus 5.5	after the Antonines to Diocletian
+Tetrarchic period	293	313	Claude Opus 5.5
+Later Empire	284	476	Claude Opus 5.5	the later Roman Empire, Diocletian to 476
+Arabic period	750	1258	Claude Opus 5.5	Arabic astrology, roughly the Abbasid period

@@ -37,6 +37,7 @@ Similarity is computed in advance (`build_related.py`): multilingual sentence em
 | `build_related.py` | Rebuilds `related.js` from `data.js` |
 | `jsdata.py` | Helpers shared by the builders and tests |
 | `tests/` | `check_data.py` (index validation), `smoke.py` (browser test) |
+| `requirements.txt` | Python packages for the builders and tests (`pip install -r requirements.txt`) |
 
 Working on the interface needs only these files.
 

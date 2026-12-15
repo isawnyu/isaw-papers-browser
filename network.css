@@ -8,7 +8,7 @@ body.net{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .artlist{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 #artfilter{margin:10px 12px 6px;padding:5px 8px;border:1px solid #bbb;border-radius:5px;font-size:13px}
 #arts{overflow:auto;font-size:13px;padding-bottom:10px}
-#arts button.artbtn,#arts span.none{display:flex;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;gap:6px;padding:3px 12px;color:inherit;text-decoration:none;align-items:baseline}
+#arts button.artbtn,#arts span.none{display:flex;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;gap:6px;padding:3px 12px;align-items:baseline}
 #arts button.artbtn:hover,#arts button.artbtn:focus-visible{background:#f0ede4}
 #arts button.artbtn.open{background:#efe8f6;font-weight:600}
 #arts .ps-list{list-style:none;margin:0 0 6px;padding:2px 0 4px 34px;background:#f7f4fb}
@@ -47,6 +47,8 @@ body.net{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .node.center circle{stroke:#1d1d1b;stroke-width:3}
 .node.expanded circle{stroke:#1d1d1b;stroke-width:2;stroke-dasharray:3 2}
 .node.sel circle{stroke:var(--accent);stroke-width:4;stroke-dasharray:none}
+.node:focus{outline:none}
+.node:focus-visible circle{stroke:var(--accent);stroke-width:5;stroke-dasharray:none}
 .node text{font:12.5px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1d1d1b;paint-order:stroke;stroke:#fbfaf6;stroke-width:3.5px;pointer-events:none}
 .node text.place{font-weight:700}
 .node text.about{fill:#5b5850;font-size:12px}
@@ -68,22 +70,13 @@ body.net{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .detail h3{font:600 13px sans-serif;margin:16px 0 6px;color:var(--ink)}
 .detail ul{list-style:none;margin:0;padding:0}
 .detail .hint{color:var(--muted);margin:0 0 4px;font-size:12.5px}
-.pairs li{border-top:1px solid var(--line);padding:8px 0}
-.pairs li.more{display:none}
-.pairs.all li.more{display:block}
-.ps{margin:0 0 6px}
-
-.pshead{font-size:12px;color:var(--muted)}
 .pstext{font:14px/1.5 Georgia,"Times New Roman",serif;margin:6px 0;max-height:45vh;overflow:auto}
 .ps a{font-size:12px}
-.pairs .why{font-size:12px;color:var(--muted)}
-.showmore{font:12.5px sans-serif;color:var(--accent);background:none;border:1px solid var(--line);border-radius:4px;padding:2px 8px;cursor:pointer;margin-top:6px}
 .linked li{padding:5px 0;border-top:1px solid var(--line)}
 .linked .why{font-size:12px;color:var(--muted)}
 #netstatus .start ul{margin:6px 0;padding-left:20px}
 #netstatus .start li{margin:4px 0}
 #netstatus .start .hint{color:var(--muted);font-size:13px}
-.linked .cnt{color:var(--muted);font-size:12px}
 
 @media (max-width:900px){
   body.net{height:auto;overflow:auto}

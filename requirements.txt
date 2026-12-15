@@ -1,0 +1,9 @@
+# Python packages for the maintenance scripts and checks (the site itself needs none).
+# build.py: rebuild data.js from ../isaw-papers
+lxml>=5
+# build_related.py: rebuild related.js (the model, ~470 MB, downloads on first use)
+numpy>=1.26
+scikit-learn>=1.4
+sentence-transformers>=3
+# tests/smoke.py: browser smoke test (then: python3 -m playwright install chromium)
+playwright>=1.45

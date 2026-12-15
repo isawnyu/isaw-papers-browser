@@ -5,8 +5,9 @@
   python3 tests/smoke.py
 
 Serves the repo over http on a free port (as GitHub Pages does) and also opens it
-from file://. Covers search, URL state, type-ahead, cf. lists, trails and network.html. Assertions avoid exact counts where a rebuild of data.js could change
-them. Exits 1 on the first failure; runs in CI on every push.
+from file://. Covers search, URL state, type-ahead, cf. lists, trails and network.html.
+Assertions avoid exact counts where a rebuild of data.js could change them. Runs every
+check, then exits 1 if any failed; runs in CI on every push.
 """
 import functools
 import http.server
@@ -256,6 +257,12 @@ def main():
             show_all.click()
             net.wait_for_timeout(500)
             check("all=" in net.url and nodes() > n0, "network: 'Show all' adds the remaining links")
+            fewer = net.query_selector('#detail a:text-matches("^Show only the strongest")')
+            check(fewer is not None, "network: after 'Show all', the panel offers to show only the strongest again")
+            if fewer:
+                fewer.click()
+                net.wait_for_timeout(500)
+                check("all=" not in net.url and nodes() == n0, "network: 'Show only the strongest' undoes 'Show all'")
         target = net.query_selector("g.node:not(.sel)")
         tid = target.get_attribute("aria-label").split(",")[0].split(" ", 1)   # [article id, "¶ anchor"]
         hist = net.evaluate("history.length")
@@ -267,6 +274,13 @@ def main():
         net.wait_for_timeout(200)
         check(shown and not net.is_visible("#tip") and has() and net.evaluate("history.length") == hist,
               "network: hovering shows a tooltip and selects the passage; the panel keeps it after the pointer leaves")
+        focus_target = net.query_selector("g.node:not(.sel)")
+        fid = focus_target.get_attribute("aria-label").split(",")[0].split(" ", 1)
+        hist = net.evaluate("history.length")
+        focus_target.focus()
+        net.wait_for_timeout(200)
+        check(all(x in net.inner_text("#detail .dnum") for x in fid) and net.evaluate("history.length") == hist,
+              "network: focusing a passage with the keyboard shows it in the panel")
         net.click("g.link line.hit >> nth=0", force=True)
         net.wait_for_timeout(400)
         fulls = [a.get_attribute("href") for a in net.query_selector_all('#detail a:text-matches("^Read full text")')]

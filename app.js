@@ -213,7 +213,7 @@ function passageCard(u, opts) {
   const go = href ? ` <a class="go" href="${href}" target="_blank">Read full text&nbsp;→</a>` : "";
   const cf = cfOf(u);
   const cfBtn = cf.length
-    ? `<button type="button" class="cfbtn" aria-expanded="false" title="Similar passages in other articles">cf. ${cf.length}</button>` : "";
+    ? `<button type="button" class="cfbtn" aria-expanded="false" title="Similar passages in other articles" aria-label="${cf.length} similar passages in other articles">cf. ${cf.length}</button>` : "";
   return `<div class="u" data-uid="${htmlEsc(u.uid || "")}" data-from="${htmlEsc(opts.from || "")}">` +
     `<div class="h"><span class="k ${u.kind}">${u.kind}</span>${loc}${u.section ? `<span>${htmlEsc(u.section)}</span>` : ""}</div>` +
     `<div class="x">${hl.html}${hl.cut ? `<button type="button" class="more" aria-expanded="false">[more]</button>` : ""}${go}</div>` +
@@ -253,6 +253,7 @@ $("results").addEventListener("click", e => {
     x.innerHTML = highlight(card._unit.text, card._regs || [], full ? 0 : SNIPPET, card._mark).html +
       `<button type="button" class="more" aria-expanded="${full}">${full ? "[less]" : "[more]"}</button>`;
     if (go) x.append(" ", go);
+    x.querySelector("button.more").focus({preventScroll: true}); // keep keyboard focus on the toggle
     return;
   }
   const btn = e.target.closest("button.cfbtn");
@@ -292,7 +293,7 @@ function renderSearch() {
   $("status").innerHTML = `<b>${shown.length.toLocaleString()}</b> ${shown.length === 1 ? "passage" : "passages"}` +
     (selArt
       ? ` in ISAW Papers ${htmlEsc(selArt)} <a href="#" id="clr">(show all ${hits.length.toLocaleString()} in ${plural(counts.size, "article")})</a>`
-      : ` in <b>${counts.size}</b> ${counts.size === 1 ? "article" : "articles"}`) + ` · ${ms} ms`;
+      : ` in <b>${counts.size}</b> ${counts.size === 1 ? "article" : "articles"}`) + `<span aria-hidden="true"> · ${ms} ms</span>`;
   const clr = $("clr");
   if (clr) clr.onclick = e => { e.preventDefault(); selArt = null; render(); };
   const box = $("results");

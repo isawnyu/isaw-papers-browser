@@ -13,9 +13,9 @@
 (() => {
 
 const IPB = window.IPB;
-const status = document.getElementById("netstatus");
-if (!IPB) { status.textContent = "The search index (data.js) could not be loaded."; return; }
-if (!IPB.REL) { status.textContent = "The cf. index (related.js) is missing or out of date, so there is no network to show."; return; }
+const netStatus = document.getElementById("netstatus");
+if (!IPB) { netStatus.textContent = "The search index (data.js) could not be loaded."; return; }
+if (!IPB.REL) { netStatus.textContent = "The cf. index (related.js) is missing or out of date, so there is no network to show."; return; }
 const {ARTS, BY_ID, BY_UID, REL, fullHref, where, htmlEsc} = IPB;
 const $ = id => document.getElementById(id);
 
@@ -26,11 +26,15 @@ const ABOUT_TERMS = 2;     // terms in a node's "about" line
 const OPENING_WORDS = 5;   // words of the text used instead, when a passage has no shared terms
 const SNIP = 160;          // characters of a passage in lists
 const MAX_ZOOM_FIT = 1.4;  // fitting never zooms in further than this
-// Colour = issue: the edited volumes get colours; single articles share one.
-const ISSUE_COLOURS = {"7": "#4e79a7", "18": "#e15759", "20": "#59a14f", "22": "#f28e2b", "29": "#b07aa1"};
+// Colour = issue. Edited issues (volumes with contributions "N-M") get colours from PALETTE in
+// volume order; the other articles share SINGLE. Derived from the data, so a newly published
+// edited volume gets its colour without code changes.
+const PALETTE = ["#4e79a7", "#e15759", "#59a14f", "#f28e2b", "#b07aa1", "#76b7b2", "#9c755f", "#edc948", "#ff9da7"];
 const SINGLE = "#8d877a";
-const artOf = uid => ARTS[BY_UID.get(uid).a];
 const issueOf = id => id.split("-")[0];
+const ISSUE_COLOURS = Object.fromEntries([...new Set(ARTS.filter(a => a.id.includes("-")).map(a => issueOf(a.id)))]
+  .sort((x, y) => Number(x) - Number(y)).map((v, i) => [v, PALETTE[i] || SINGLE]));
+const artOf = uid => ARTS[BY_UID.get(uid).a];
 const colourOf = uid => ISSUE_COLOURS[issueOf(artOf(uid).id)] || SINGLE;
 const issueName = i => ISSUE_COLOURS[i] ? `Issue ${i}: ${BY_ID.get(i)?.title || ""}` : "Articles not in an edited issue";
 
@@ -136,7 +140,7 @@ const radius = d => d.center ? 15 : d.expanded ? 11 : 9;
 
 function render() {
   if (!state.p) { showStart(); return; }
-  status.textContent = "";
+  netStatus.textContent = "";
   model = buildModel();
   const {nodes, links} = model;
   for (const d of nodes) {
@@ -171,7 +175,8 @@ function render() {
   nodeSel.on("click", onNodeClick)
     .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onNodeClick(e, d); } })
     .on("mouseenter", (e, d) => { hover(d, true); dwell(e, d.id, tipForNode(d)); }).on("mousemove", moveTip)
-    .on("mouseleave", (e, d) => { hover(d, false); undwell(); });
+    .on("mouseleave", (e, d) => { hover(d, false); undwell(); })
+    .on("focus", (e, d) => selectQuietly(d.id));            // keyboard: Tab to a node shows it in the panel
 
   sim.nodes(nodes);
   sim.force("link").links(links);
@@ -221,14 +226,17 @@ function dwell(e, id, html) {
   dwellTimer = setTimeout(() => {
     tip.innerHTML = html;
     tip.hidden = false;
-    if (state.sel !== id) {
-      state.sel = id;
-      history.replaceState(null, "", location.pathname + hrefFor(state));
-      nodeSel.classed("sel", d => d.id === id);
-      linkSel.classed("sel", l => l.id === id);
-      renderPanel();
-    }
+    selectQuietly(id);
   }, DWELL_MS);
+}
+// Select a node or line without a Back step (hover, keyboard focus): mark it, show it in the panel.
+function selectQuietly(id) {
+  if (state.sel === id) return;
+  state.sel = id;
+  history.replaceState(null, "", location.pathname + hrefFor(state));
+  nodeSel.classed("sel", d => d.id === id);
+  linkSel.classed("sel", l => l.id === id);
+  renderPanel();
 }
 function undwell() { clearTimeout(dwellTimer); tip.hidden = true; }
 function moveTip(e) {
@@ -300,6 +308,7 @@ function renderPanel() {
       acts.push(`<a href="${htmlEsc(hrefFor(s))}">${node.expanded ? "Hide the passages it adds" : "Add the passages it links to"}</a>`);
     }
     if (c && c.total > c.shown) { const s = copy(state); s.all.add(uid); acts.push(`<a href="${htmlEsc(hrefFor(s))}">Show all ${c.total} linked passages (${c.shown} shown)</a>`); }
+    else if (c && state.all.has(uid) && c.total > LIMIT) { const s = copy(state); s.all.delete(uid); acts.push(`<a href="${htmlEsc(hrefFor(s))}">Show only the strongest ${LIMIT}</a>`); }
     if (uid !== state.p) acts.push(`<a href="${htmlEsc(hrefFor(fresh(uid)))}">Start again from this passage</a>`);
     acts.push(`<a href="index.html#trail=${encodeURIComponent(uid)}">Open in search</a>`);
     const linked = linksOf(uid).map(([v, l]) => {
@@ -343,15 +352,23 @@ function showStart() {
   positions.clear();
   $("detail").innerHTML = "";
   $("legend").innerHTML = "";
-  const starts = [...LINKS.keys()]
+  // Passages linking to the most different articles (with at least two shared terms, so
+  // their labels say something), the best one from each of five issues.
+  const ranked = [...LINKS.keys()]
     .map(uid => [uid, new Set(linksOf(uid).map(([v]) => artOf(v).id)).size, TERMS.get(uid)?.size || 0])
-    .filter(x => x[2] >= 2).sort((a, b) => b[1] - a[1] || b[2] - a[2] || (a[0] < b[0] ? -1 : 1))
-    .filter(([uid], _, arr) => arr.findIndex(([v]) => issueOf(artOf(v).id) === issueOf(artOf(uid).id)) === arr.findIndex(([v]) => v === uid))
-    .slice(0, 5)                                   // the best passage of each of five different issues
-    .map(([uid]) => `<li><a href="${htmlEsc(hrefFor(fresh(uid)))}"><b>${htmlEsc(placeOf(uid))}</b> ${htmlEsc(snip(artOf(uid).title, 70))}</a> <span class="hint">about: ${htmlEsc(about(uid))}</span></li>`);
-  status.innerHTML = `<div class="start"><p>This network follows the “cf.” links of the search page: each passage of an article is linked to similar passages in other articles.</p>` +
+    .filter(x => x[2] >= 2).sort((a, b) => b[1] - a[1] || b[2] - a[2] || (a[0] < b[0] ? -1 : 1));
+  const seen = new Set(), starts = [];
+  for (const [uid] of ranked) {
+    const issue = issueOf(artOf(uid).id);
+    if (seen.has(issue)) continue;
+    seen.add(issue);
+    starts.push(uid);
+    if (starts.length === 5) break;
+  }
+  const items = starts.map(uid => `<li><a href="${htmlEsc(hrefFor(fresh(uid)))}"><b>${htmlEsc(placeOf(uid))}</b> ${htmlEsc(snip(artOf(uid).title, 70))}</a> <span class="hint">about: ${htmlEsc(about(uid))}</span></li>`);
+  netStatus.innerHTML = `<div class="start"><p>This network follows the “cf.” links of the search page: each passage of an article is linked to similar passages in other articles.</p>` +
     `<p>Choose an article on the left (the number is how many of its passages have links), then one of its passages. That passage appears at the centre with the passages it links to; click any of them to add the passages it links to in turn.</p>` +
-    `<p>Some passages to start from:</p><ul>${starts.join("")}</ul></div>`;
+    `<p>Some passages to start from:</p><ul>${items.join("")}</ul></div>`;
   markList();
 }
 

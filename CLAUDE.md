@@ -17,7 +17,8 @@ Client-side full-text search of ISAW Papers, the born-digital journal of NYU's I
 - `jsdata.py` — shared by the builders and tests: reading/writing the generated files, data version, passage ids.
 - `tests/check_data.py` — validates `data.js` and `related.js` (standard library only).
 - `tests/smoke.py` — browser smoke test (Playwright).
-- `.github/workflows/check.yml` — runs both tests on every push and pull request.
+- `requirements.txt` — Python packages for the builders and tests (the site itself needs none).
+- `.github/workflows/check.yml` — runs both tests on every push and pull request (read-only token, 15-minute limit, superseded runs cancelled).
 - `network.js` — the network page's behaviour (plain script, IIFE; uses D3).
 - `vendor/d3.v7.9.0.min.js` — D3, kept in the repo so the network page works offline and from disk; `vendor/README.md` records source, version, licence (ISC) and checksum.
 - `.nojekyll` — Pages serves the files as they are. `.gitignore` — `.DS_Store`, `__pycache__`, `.cache/`.
@@ -90,11 +91,12 @@ window.ISAW_RELATED = {
 - Readability rules (an earlier version with unlabelled passage dots was rejected as meaningless):
   - Every node is labelled: line 1 its place ("18-6 ¶ p3"), line 2 what it is about: its most frequent shared terms across its links (`about()`, `TERMS`), or its first words if it has none.
   - The network grows a step at a time from one passage: the centre plus its links (at most `LIMIT` = 6 until "Show all"); clicking a passage adds its links (click again to remove). Lines only from a passage to the links it shows, so the graph stays a tree of steps.
-  - A legend says in words what circles, labels, lines and colours mean. Colour = issue (edited issues 7, 18, 20, 22, 29 by colour, named from the volume's title; other articles grey).
+  - A legend says in words what circles, labels, lines and colours mean. Colour = issue: edited issues (those with "N-M" contributions; now 7, 18, 20, 22, 29) get colours from `PALETTE` in volume order, derived from the data, so a newly published edited volume is coloured without code changes; other articles grey.
   - Hovering fades everything not connected. After `DWELL_MS` (350 ms) the page's own tooltip appears (text, or shared terms for a line; browsers' built-in SVG tooltips are slow and untimeable, so none are used) and the hovered node or line becomes the selection: the side panel shows it and keeps it after the pointer leaves. Hover-selection updates `sel` with `history.replaceState` (no Back step); clicks add Back steps.
+- Keyboard: nodes are focusable buttons (Enter/Space = click); focusing one selects it as hovering does (no Back step).
 - Ways in from the search page: "Network view →" in the header, and a small "network" link beside every "cf." button and on a trail's cf. heading, opening `network.html#p=<uid>`.
 - Start: choose an article in the left list (filterable; the number is how many of its passages have links); it unfolds into its linked passages with snippets; choosing one starts the network. The start page also suggests a passage from each of five issues.
-- Side panel: the selected passage in full (article, authors, section, "Read full text →" through the handle, "Add the passages it links to", "Show all N", "Start again from this passage", "Open in search") and its linked passages with reasons; or, for a selected line, the two passages one above the other with what they share, and "Open the two as a trail in search".
+- Side panel: the selected passage in full (article, authors, section, "Read full text →" through the handle, "Add the passages it links to", "Show all N" (then "Show only the strongest 6"), "Start again from this passage", "Open in search") and its linked passages with reasons; or, for a selected line, the two passages one above the other with what they share, and "Open the two as a trail in search".
 - State is the URL fragment only: `#p=18-6.4&exp=18-1.52&all=18-1.52&sel=13.3~20-13.4` (p: centre passage; exp: expanded passages; all: passages showing all their links; sel: selected passage, or a line as `uid~uid`). Every step is a hash change: Back undoes it; views can be shared. The graph is rebuilt from the state (`buildModel`), keeping positions of nodes already shown; a new centre starts a fresh layout.
 - Layout: D3 force simulation, centre pinned; settles in about 2 s, then zooms out just enough to fit if needed ("Fit to window" on demand). Lines have a wide invisible hit area for hovering and clicking. ⌘/Ctrl-click a node to read its full text.
 - Class names: the network's article buttons are `artbtn`; don't reuse search-page class names (`.art`, `.u`, …), whose styles in `style.css` are global.

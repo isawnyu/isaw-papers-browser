@@ -14,13 +14,13 @@ if (!D || !Array.isArray(D.articles)) return; // index.html shows a fallback mes
 const AWDL = "https://awdl.dlib.nyu.edu/isaw/isaw-papers/";
 const KINDS = ["title", "author", "abstract", "body", "note", "bibliography", "caption", "table"];
 const MODES = ["start", "word", "any"];       // match modes; the first is the default
-const SORTS = ["doc", "hits"];                // "doc" (article order) is the default
+const SORTS = ["hits", "doc"];                // "hits" (most hits first) is the default; "doc": article order
 const PAGE = 250;                             // results rendered per "Show more"
 const SNIPPET = 420;                          // characters of a result shown before "[full text]"
 const CF_SNIPPET = 300;                       // characters of a cf. passage shown
 const CONTEXT = 220;                          // characters of the passages around a trail's focus
 const DEBOUNCE_MS = 180;
-const EXAMPLES = ["amphora", '"linked open data"', "Antikythera", "solidus", "Ptolemy -Almagest", "θεός"];
+const EXAMPLES = ["amphora", '"linked open data"', "oracle", "solidus", "Ptolemy -Almagest", "θεός"];
 
 // ---------- helpers
 const $ = id => document.getElementById(id);

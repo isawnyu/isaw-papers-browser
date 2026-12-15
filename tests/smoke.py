@@ -85,11 +85,11 @@ def main():
         check(n_passages() >= 1, "accent-insensitive Greek")
 
         go("#q=amphora&mode=bogus&art=999&sort=bogus")
-        check(page.input_value("#mode") == "start" and page.input_value("#sort") == "doc", "invalid URL state falls back to defaults")
+        check(page.input_value("#mode") == "start" and page.input_value("#sort") == "hits", "invalid URL state falls back to defaults")
         check("in ISAW Papers 999" not in status() and n_passages() > 0, "unknown article id is ignored")
 
-        go("#q=amphora&sort=hits&kinds=note")
-        check(page.input_value("#sort") == "hits" and set(kinds_shown()) == {"note"}, "sort and kinds read from URL")
+        go("#q=amphora&sort=doc&kinds=note")
+        check(page.input_value("#sort") == "doc" and set(kinds_shown()) == {"note"}, "sort and kinds read from URL")
         go("#q=amphora")
         check(all(b.is_checked() for b in page.query_selector_all("[data-kind]")), "kinds reset when the URL has none")
 

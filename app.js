@@ -20,7 +20,9 @@ const SNIPPET = 420;                          // characters of a result shown be
 const CF_SNIPPET = 300;                       // characters of a cf. passage shown
 const CONTEXT = 220;                          // characters of the passages around a trail's focus
 const DEBOUNCE_MS = 180;
-const EXAMPLES = ["amphora", '"Late Antiquity"', "oracle", "solidus", "gold -silver", "θεός"];
+// Example searches on the start page: [query, optional note on the syntax it shows].
+const EXAMPLES = [["amphora"], ['"Late Antiquity"', "exact phrase search"], ["oracle"], ["solidus"],
+  ["gold -silver", "negation"], ["θεός"]];
 
 // ---------- helpers
 const $ = id => document.getElementById(id);
@@ -383,7 +385,8 @@ function renderIntro() {
   $("results").innerHTML = a
     ? artHead(a) + `<p class="intro">Type a term to search within this article.</p>`
     : `<div class="intro"><p>Type a word or phrase to find every passage in ISAW Papers that contains it: titles, authors, body text, notes, bibliography entries, figure captions and table rows. Each result links to that spot in the published article.${cfNote}</p>
-       <p>Examples: ${EXAMPLES.map(q => `<a href="#q=${encodeURIComponent(q)}">${htmlEsc(q)}</a>`).join(" · ")}</p></div>`;
+       <p>Examples: ${EXAMPLES.map(([q, note]) => `<a href="#q=${encodeURIComponent(q)}">${htmlEsc(q)}</a>` +
+         (note ? ` <span class="exnote">(${htmlEsc(note)})</span>` : "")).join(" · ")}</p></div>`;
 }
 
 // ---------- rendering: trail (a path through cf. links; the last passage is the focus)

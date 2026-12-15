@@ -52,3 +52,12 @@ pip install playwright && python3 -m playwright install chromium
 python3 tests/smoke.py
 ```
 Both run on every push (GitHub Actions). See `CLAUDE.md` for conventions and data formats.
+
+## Licence
+
+The code (HTML, CSS, JavaScript, Python, tests and workflow) is dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); see `LICENSE`. Much of it was written with an AI assistant, and no copyright is asserted in it.
+
+Not covered by CC0:
+
+- The article text in `data.js` and `related.js`, taken from ISAW Papers, which is published under a Creative Commons Attribution (CC BY) licence; the version is given in each article. The interface credits each passage's article, title and authors and links to the published article.
+- `vendor/d3.v7.9.0.min.js`: D3, under the ISC licence (see `vendor/README.md`).

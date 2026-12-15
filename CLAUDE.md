@@ -23,6 +23,7 @@ Client-side full-text search of ISAW Papers, the born-digital journal of NYU's I
 - `vendor/d3.v7.9.0.min.js` — D3, kept in the repo so the network page works offline and from disk; `vendor/README.md` records source, version, licence (ISC) and checksum.
 - `.nojekyll` — Pages serves the files as they are. `.gitignore` — `.DS_Store`, `__pycache__`, `.cache/`.
 - `README.md` — public description.
+- `LICENSE` — CC0 1.0 legal code (scope in README "Licence").
 
 ## Hard constraints
 
@@ -142,4 +143,4 @@ python3 tests/smoke.py             # pip install playwright && python3 -m playwr
 
 - `main` is what Pages serves; a push publishes. The editor commits and pushes; don't unless asked.
 - Commit the project files listed above; never `.DS_Store`, `__pycache__`, `.cache/` or local builds with unpublished articles (`tests/check_data.py` fails on those).
-- No licence file yet: the editor decides the code licence.
+- Licence: the code is CC0 1.0 (`LICENSE`, the unmodified CC0 legal code so GitHub recognises it); the scope is stated in README "Licence": the article text in `data.js`/`related.js` stays under ISAW Papers' CC BY licence, `vendor/` under its own (D3: ISC). Keep new code files under CC0; don't add copyright headers.

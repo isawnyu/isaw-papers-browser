@@ -1,6 +1,6 @@
 # ISAW Papers Browser
 
-Client-side full-text search of ISAW Papers, the born-digital journal of NYU's Institute for the Study of the Ancient World (https://isaw.nyu.edu/publications/isaw-papers), with "cf." links from each passage to similar passages in other articles. Live at https://isawnyu.github.io/isaw-papers-browser/ (GitHub Pages, served from `main`, root). Public repo: `isawnyu/isaw-papers-browser`. Long-term aim: a keyword *and concept* browser.
+Client-side browser for ISAW Papers, the born-digital journal of NYU's Institute for the Study of the Ancient World (https://isaw.nyu.edu/publications/isaw-papers): full-text search with "cf." links from each passage to similar passages in other articles (`index.html`), the same links as a network (`network.html`), and places, people, and events and periods identified automatically (`entities.html`). Live at https://isawnyu.github.io/isaw-papers-browser/ (GitHub Pages, served from `main`, root). Public repo: `isawnyu/isaw-papers-browser`. Long-term aim: a keyword *and concept* browser.
 
 ## Files
 
@@ -26,9 +26,13 @@ Client-side full-text search of ISAW Papers, the born-digital journal of NYU's I
 - `entities/` — `sources.py` (Pleiades and Wikidata downloads), `gazetteer.py`, `candidates.py`, `features.py`, `ner.py` (GLiNER), `model.py` (classifier and evaluation), `linking.py` (places), `people_events.py` (people and events), `periodo.py` (period dates from PeriodO, perio.do, CC0; the dataset is served zstd-compressed, hence `zstandard`), `text.py`; `reference/*.tsv` (hand annotations, the training and test data); `aliases.tsv` (extra names for gazetteer places); `overrides.tsv` (corrections).
 - `vendor/land-50m.js` — Natural Earth land outlines for the places map (`window.ISAW_LAND`), recorded in `vendor/README.md`.
 - `vendor/d3.v7.9.0.min.js` — D3, kept in the repo so the network page works offline and from disk; `vendor/README.md` records source, version, licence (ISC) and checksum.
-- `.nojekyll` — Pages serves the files as they are. `.gitignore` — `.DS_Store`, `__pycache__`, `.cache/`.
-- `README.md` — public description.
+- `.nojekyll` — Pages serves the files as they are. `.gitignore` — `.DS_Store`, `__pycache__`, `.cache/`, `.venv/`.
+- `README.md` — public description, and "Developing" for newcomers (setup, how the pages fit together, where to start, what needs what). Keep it in step with this file when the structure or setup changes.
 - `LICENSE` — CC0 1.0 legal code (scope in README "Licence").
+
+## Working without the source
+
+Most work needs no source files. A clone of the repository has everything the pages need (the indexes are committed), and `related.js` and `entities.js` rebuild from the committed `data.js` alone. Only `build.py` (rebuilding `data.js`) needs the journal's source in `../isaw-papers/`; without it, `build.py` says so and changes nothing. Setup for the tests and builders is in README "Developing" (a `.venv`, `pip install -r requirements.txt`, `python3 -m playwright install chromium`). CI uses Python 3.12.
 
 ## Hard constraints
 

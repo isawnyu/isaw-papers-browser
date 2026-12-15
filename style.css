@@ -4,10 +4,17 @@
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px 10px}
-h1{font:600 18px/1.2 Georgia,serif;margin:0 0 8px}
-h1 small{font:12px sans-serif;color:var(--muted);margin-left:8px;white-space:nowrap;display:inline-block}
-@media (max-width:800px){header.top h1{padding-right:80px}header.top .sub{padding-right:64px}}
-.sub{font-size:13.5px;color:var(--muted);margin:-4px 0 9px}
+h1{font:600 18px/1.2 Georgia,serif;margin:0}
+/* The same row of view links on every page; aria-current marks the page shown. */
+.titlebar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin:0 0 8px;padding-right:110px}
+.views{display:flex;gap:16px;font:13px sans-serif}
+.views a{color:var(--accent);text-decoration:none;padding-bottom:1px;border-bottom:2px solid transparent;white-space:nowrap}
+.views a:hover{border-bottom-color:#dccbeb}
+.views a[aria-current=page]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+#built{white-space:nowrap}
+#built:not(:empty)::before{content:"("}#built:not(:empty)::after{content:")"}
+@media (max-width:800px){.titlebar{padding-right:80px}header.top .sub{padding-right:64px}}
+.sub{font-size:13.5px;color:var(--muted);margin:-4px 0 9px;padding-right:110px}
 .sub a{color:var(--accent)}
 .searchwrap{position:relative;max-width:760px}
 #q{width:100%;font-size:18px;padding:9px 12px;border:1px solid #bbb;border-radius:6px;background:#fff}
@@ -69,8 +76,10 @@ footer{font-size:12px;color:var(--muted);padding:20px 24px}
 .netlink{font:12px sans-serif;color:var(--muted);margin-left:10px;text-decoration:none}
 .netlink:hover{color:var(--accent);text-decoration:underline}
 .cfh .netlink{font-weight:400}
-h1 .tonet{font:12.5px sans-serif;color:var(--accent);text-decoration:none;margin-left:10px;white-space:nowrap}
-h1 .tonet:hover{text-decoration:underline}
+.plc{font:12px sans-serif;color:var(--muted);margin-top:5px}
+.plc a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #bbb}
+.plc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.plc .sep{color:#ccc;margin:0 4px}
 .cflist{list-style:none;margin:4px 0 2px;padding:0 0 0 12px;border-left:2px solid #dccbeb}
 .cfkey{font-size:12px;color:var(--muted);margin:8px 0 0}
 mark.shared{background:#e9ddf5;color:inherit}

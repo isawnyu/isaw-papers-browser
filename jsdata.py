@@ -1,8 +1,8 @@
-"""Shared helpers for the two generated files, data.js and related.js.
+"""Shared helpers for the generated files: data.js, related.js and entities.js.
 
 Both are JSON wrapped in a JS assignment (window.NAME = {...};) so that index.html
 can load them with <script src> and works when opened from disk (file://).
-Standard library only: imported by build.py, build_related.py and the tests.
+Standard library only: imported by the builders and the tests.
 """
 import datetime
 import hashlib
@@ -14,6 +14,8 @@ DATA = ROOT / "data.js"          # window.ISAW_DATA: articles and their passages
 RELATED = ROOT / "related.js"    # window.ISAW_RELATED: cf. neighbours per passage (build_related.py)
 DATA_VAR = "ISAW_DATA"
 RELATED_VAR = "ISAW_RELATED"
+ENTITIES = ROOT / "entities.js"  # window.ISAW_ENTITIES: places recognised in the passages (build_entities.py)
+ENTITIES_VAR = "ISAW_ENTITIES"
 
 
 def prefix(var):
@@ -46,8 +48,8 @@ def now():
 
 
 def version_of(articles):
-    """Content hash of the articles. related.js records the version of data.js it was built
-    from; the page ignores a related.js whose version does not match."""
+    """Content hash of the articles. related.js and entities.js record the version of data.js
+    they were built from; the pages ignore one whose version does not match."""
     blob = json.dumps(articles, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(blob).hexdigest()[:16]
 

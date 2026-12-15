@@ -1,0 +1,416 @@
+# Reference annotations: place names in 297 passages sampled at random across all articles (up to 2 body
+# passages and 1 note per article, sometimes a caption, table row or abstract; seed 20261215). Annotated 2026-12-15.
+# uid<TAB>name as written<TAB>link: Pleiades id(s) "a|b"; "x" = a place with no right Pleiades entry (any
+# Pleiades link is wrong); "?" = a place, link not judged. A passage with no places has the single line "uid<TAB>-".
+# Every whole-word occurrence of the name in the passage counts. What counts as a place: CLAUDE.md, "Building entities.js".
+# Revised 2026-12-15 (editor's rule): only ancient-world places. A place named in a modern context (a museum's or
+# university's city, a place of publication, a conference venue, where a manuscript is kept now) is not a mention.
+20-1.4	-
+20-11.5	-
+7-12.4	-
+7-2.4	-
+4.434	-
+1.192	-
+19.25	Hermopolite nome	736922
+19.25	Hermopolite	?
+19.25	Panopolite	?
+19.25	Panopolis	756613
+29-2.56	-
+27.0	-
+9.12	Medinet el-Fayyum	?
+28.2	-
+7-11.2	-
+21.2	-
+20-4.10	-
+18-8.5	Egypt	981503
+18-8.5	Saqqâra	?
+20-11.21	-
+2.17	Tanis	727236
+2.17	Egypt	981503
+2.17	Athribis	727078
+2.17	Alexandria	727070
+2.17	Cyrene	373778
+2.17	Pella	678326
+2.17	Israel	?
+2.17	Yodfat	678201
+2.17	Akko	678010
+2.17	Giv’at Yasaf	?
+2.17	Jerusalem	687928
+2.17	Ramat Aviv	?
+2.17	Sasa	678375
+2.17	Haifa-Qr Ha-Orvim	?
+2.17	Beth Shean	678378
+2.17	Ake	678010
+2.17	Dora	678121
+2.17	Kibbutz Ginosar	?
+2.17	Sea of Galilee	678430
+2.17	Ras Ibn Hani	668262
+2.17	Latakia	?
+2.17	Laodiceia	?
+2.17	Syria	1306
+2.17	Lycia	638965
+2.17	Limyra	638961
+2.17	Caria	599564
+2.17	Caunus	638796
+2.17	Dali	?
+2.17	Cyprus	707498
+2.17	Archegesion	?
+2.17	Delos	599588|599587
+2.17	Crete	589748
+2.17	Tevere	423080
+2.17	Puglia	442469
+2.17	Este	393382
+20-12.68	-
+7-27.8	-
+18-1.11	Nubia	953201624
+7-18.5	Adab	787747618
+20-5.99	-
+20-7.10	-
+22-7.74	-
+18-3.13	-
+7-5.50	-
+20-4.36	-
+15.0	-
+20-3.0	-
+1.10	-
+18-6.15	-
+7-30.5	-
+3.436	-
+29-3.2	Oxyrhynchus	736983
+18-11.37	-
+25.355	-
+3.124	-
+18-3.19	Egypt	981503
+22-1.1	-
+18-7.5	Nile	727172
+18-7.5	Egypt	981503
+20-1.0	Mediterranean	1043
+26.24	-
+18-7.4	Egypt	981503
+27.45	-
+20-10.64	-
+22-6.7	Europe	?
+22-6.7	Africa	775
+22-6.7	Middle East	x
+22-6.7	Anatolia	837
+22-6.7	Asia	915832
+22-6.7	Mesoamerica	x
+22-6.7	Andes	x
+20-4.80	-
+31.25	Antioch	658381
+20-3.59	-
+13.196	Leptiminus	?
+13.196	Lamta	?
+13.196	Tunisia	x
+6.5	Delos	599588|599587
+6.5	Rheneia	599919|599918
+24.176	-
+20-3.61	-
+5.9	-
+9.0	Soknopaiou Nesos	737053
+9.0	Dime	737053
+2.15	-
+7-25.0	-
+7-15.23	-
+7-30.22	-
+7-30.37	-
+7-8.5	-
+29-4.0	Mediterranean	1043
+29-4.0	Central Asia	?
+29-4.0	Eurasia	x
+5.37	-
+29-3.8	Oxyrhynchus	736983
+7-25.5	-
+7-4.0	Herculaneum	432873|438748
+22-2.92	Commagene	658443
+22-2.92	Rome	423025
+22-2.92	Near East	?
+29-3.38	-
+29-4.90	-
+20-5.141	-
+18-4.56	-
+17.64	-
+7-3.29	-
+8.11	-
+4.0	-
+10.0	Kenchreai	570347|570346|550635
+10.0	Greece	x
+10.0	Corinth	570182
+20-6.75	-
+7-27.3	-
+22-3.43	Rome	423025
+20-13.12	-
+7-23.8	-
+20-5.58	-
+24.46	-
+24.40	-
+20-10.49	-
+18-6.9	-
+7-13.2	-
+18-4.149	-
+7-9.12	-
+7-19.17	-
+8.29	-
+7-15.56	-
+18-11.4	Patmos	599872|599871
+7-14.3	Cappadocia	628949
+4.203	-
+7-23.10	-
+26.0	Yinxu	x
+16.0	Kharga Oasis	776210
+16.0	Egypt	981503
+16.0	Western Desert	?
+16.0	Umm al-Dabadib	776237
+16.0	Kharga	776210
+7-8.20	-
+26.4	-
+20-2.50	-
+7-5.41	-
+7-7.2	-
+7-20.19	Aquileia	187290|118569
+7-20.19	Italy	1052
+7-17.3	Actium	530771|530772
+7-17.3	Nikopolis	531013
+7-17.3	Greece	x
+7-26.4	-
+16.26	Qasr al-Sumayra	776224
+15.8	-
+20-13.13	-
+13.221	Maghreb	?
+9.215	-
+7-7.1	-
+20-2.18	Ephesus	599612
+7-26.3	Körös	?
+7-26.3	Shala Valley	?
+7-26.3	Cappadocia	628949
+19.14	-
+6.15	Quartier du Théâtre	?
+6.15	Quartier de l’Inopos	?
+6.15	Quartier de Skardhana	?
+6.15	Quartier Nord	?
+6.15	Quartier du Stade	568838229
+18-2.39	-
+22-8.1	-
+23.156	-
+22-8.15	Bamiyan	?
+18-1.20	-
+20-9.55	-
+21.0	-
+20-8.32	-
+20-3.45	-
+22-2.71	-
+7-1.5	-
+20-5.91	-
+20-7.276	-
+17.612	-
+7-4.1	Herculaneum	432873|438748
+7-4.1	Mount Vesuvius	433189
+7-4.1	Bay of Naples	433059
+7-4.1	Italy	1052
+10.36	Kenchreai	570347|570346|550635
+7-14.4	-
+7-18.19	-
+18-5.9	Thebes	786017
+19.85	-
+20-2.16	-
+10.151	-
+7-22.4	-
+23.31	-
+22-6.96	-
+7-13.3	-
+20-10.32	-
+10.16	Kenchreai	570347|570346|550635
+10.16	Eastern Mediterranean	?
+18-1.32	-
+7-15.35	-
+17.102	-
+13.305	-
+22-2.67	Commagene	658443
+22-2.67	Edessa	658457
+22-2.67	Palmyra	668331
+22-2.67	Nisibis	874623
+22-2.67	Hatra	894004
+22-2.67	Adiabene	893935
+19.0	Atripe	756538
+12.156	-
+15.18	-
+20-8.3	-
+20-13.77	-
+20-3.122	-
+6.0	Quartier du Stade	568838229
+6.0	Delos	599588|599587
+18-9.0	Delphi	540726
+22-8.35	-
+22-1.22	-
+26.17	Anyang	x
+20-9.6	-
+7-20.16	-
+12.415	-
+6.136	-
+7-6.0	-
+20-7.0	Ethiopia	?
+20-7.0	Eritrea	x
+9.76	-
+7-24.16	-
+7-19.5	-
+13.86	Numidia	305120|981539
+7-10.35	-
+28.3	-
+8.173	-
+14.74	Gaul	993
+14.74	Trier	108894
+14.74	Milan	383706
+14.74	Britain	20419
+20-10.173	-
+18-2.47	-
+7-22.6	Pompeii	433032
+7-22.6	Vesuvius	433189
+7-27.4	-
+22-7.137	-
+7-5.2	-
+29-3.178	-
+4.114	-
+22-3.47	-
+7-21.0	Pompeii	433032
+18-5.187	Egypt	981503
+18-7.116	-
+7-24.23	-
+29-4.52	-
+18-10.28	-
+5.6	-
+27.11	Alexandria	727070
+24.241	-
+20-1.20	Mediterranean	1043
+20-1.20	Near East	?
+1.12	-
+7-13.8	-
+7-28.6	-
+20-6.0	-
+22-4.32	Egypt	981503
+22-4.32	Middle East	x
+7-5.12	-
+3.184	Sicca Veneria	315152
+3.184	Thabraca	315192
+3.184	Civitavecchia	413076
+22-2.44	-
+11.66	-
+7-16.0	-
+20-12.4	Southeast Europe	?
+31.143	-
+31.3	Egypt	981503
+31.3	Karanis	736932
+31.3	Fayyum Oasis	170198552
+31.3	Dakhleh Oasis	?
+12.515	-
+20-11.1	-
+7-12.37	-
+16.37	-
+20-7.66	-
+18-11.0	-
+23.264	-
+7-2.3	-
+7-10.41	Anatolia	837
+12.41	-
+25.43	Drehem	359215729
+25.43	Umma	44626252
+25.43	Nippur	912910
+11.16	-
+22-2.0	-
+7-20.22	-
+7-3.4	-
+7-16.5	York	89175
+31.0	‘Ain es-Sabil	?
+31.0	Dakhleh Oasis	?
+31.0	Egypt	981503
+31.0	Kellis	776189
+18-5.26	Egypt	981503
+18-10.15	Egypt	981503
+14.144	-
+20-9.14	-
+7-6.3	-
+7-21.1	Pompeii	433032
+29-2.84	-
+7-9.10	-
+18-8.1	-
+7-6.12	-
+20-7.112	-
+29-2.5	Thebes	786017
+29-2.5	Egypt	981503
+3.197	Lanuvium	422956
+22-6.11	-
+20-2.22	-
+10.12	Corinth	570182
+10.12	Kenchreai	570347|570346|550635
+10.12	Nicopolis	531013
+24.0	-
+12.182	-
+18-10.8	-
+21.62	-
+29-4.122	Turfan	?
+29-4.122	Merv	961934
+29-4.122	Mediterranean	1043
+29-4.122	Dunhuang	?
+29-4.122	West Asia	?
+7-18.2	-
+31.104	Nicomedia	511337
+31.104	Egypt	981503
+31.104	‘Ain es-Sabil	?
+22-1.0	-
+21.12	-
+20-13.42	-
+8.37	-
+22-4.16	Egypt	981503
+22-4.16	Middle East	x
+22-4.16	Antinoë	756518
+16.60	-
+29-4.9	Kellis	776189
+22-6.0	-
+22-5.28	-
+20-6.25	-
+29-4.306	-
+20-10.0	-
+11.131	-
+4.525	Keskintos	?
+7-17.1	Mediterranean	1043
+7-11.6	-
+7-28.2	-
+3.0	Mediterranean Sea	1043
+22-4.102	-
+7-29.3	South Bulgaria	?
+7-29.3	Eurasia	x
+18-6.107	-
+18-3.87	-
+17.3	-
+20-3.50	-
+22-5.6	-
+27.116	-
+11.4	-
+25.46	-
+16.52	Kharga	776210
+16.52	Egypt	981503
+20-6.108	-
+22-7.29	-
+7-1.14	Athens	579885
+7-1.14	Attica	579888
+7-12.10	-
+18-4.45	-
+14.1	Egypt	981503
+7-11.19	-
+7-24.9	-
+18-9.1	-
+18-2.83	-
+7-29.4	-
+22-5.19	-
+18-10.11	Rhodope	501592
+18-10.11	Thrace	501638
+22-1.65	-
+7-28.1	Assyria	29492
+7-28.1	Nineveh	874621
+7-10.19	Turkey	x
+7-10.19	Anatolia	837
+7-10.28	Karain Cave	?
+18-2.154	-
+1.0	Babylonia	912816
+21.11	-
+20-1.24	-
+29-2.37	-

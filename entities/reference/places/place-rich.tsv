@@ -1,0 +1,66 @@
+# Reference annotations: place names in 40 place-rich passages (at least two gazetteer matches, 120–700 characters,
+# one per article, not in random.tsv; seed 7). Same format and conventions as random.tsv. Annotated 2026-12-15.
+17.47	-
+31.4	‘Ain es-Sabil	?
+31.4	Mut	776202|624813669
+31.4	Dakhleh Oasis	?
+31.4	Mothis	776202
+31.4	Kellis	776189
+10.122	Carthage	?
+10.122	Benghazi	?
+23.121	-
+20-10.229	-
+6.116	Delos	599588|599587
+29-3.164	Oxyrhynchus	736983
+22-4.29	-
+22-2.34	-
+14.90	Antioch	658381
+3.150	Terracina	?
+3.150	Latium	?
+3.150	Rome	423025
+3.150	Campania	?
+3.150	Italy	1052
+9.37	Alesia	?
+9.37	Tel es-Samarat	?
+9.37	Jericho	?
+9.37	West Bank	x
+9.37	Quartier de Skardhana	?
+9.37	Delos	599588|599587
+13.173	Sidi Khrebish	?
+13.173	Benghazi	?
+13.173	Berenice	?
+8.89	-
+4.523	-
+29-4.312	Rome	423025
+18-1.51	Egypt	981503
+15.5	Alexandria	727070
+15.5	Babylon	893951
+22-1.35	-
+5.17	Edessa	658457
+2.85	Cyrenaica	?
+2.85	Cyrene	373778
+2.85	Libya	?
+2.85	Italy	1052
+2.85	Rome	423025
+18-7.108	Heliopolis	?
+29-2.80	-
+7-7.10	-
+20-12.35	Southeastern Europe	?
+20-6.56	-
+12.441	-
+16.51	Kharga	776210
+16.51	Black Sea	?
+27.24	-
+19.31	White Monastery	?
+7-5.1	-
+18-10.4	-
+20-2.6	-
+7-3.41	-
+20-4.50	Babylonia	912816
+20-5.10	-
+22-6.104	Rhodes	?
+22-6.104	Olympia	?
+20-9.50	-
+20-7.253	Red Sea	?
+20-7.253	Horn of Africa	?
+18-5.51	-

@@ -10,7 +10,7 @@
 
 const IPB = window.IPB;
 if (!IPB) return; // data.js did not load; index.html shows a fallback message
-const {D, ARTS, BY_ID, BY_UID, REL, cfOf, fullHref, where, htmlEsc} = IPB;
+const {D, ARTS, BY_ID, BY_UID, REL, cfOf, entitiesOf, fullHref, where, htmlEsc} = IPB;
 
 // ---------- config
 const KINDS = ["title", "author", "abstract", "body", "note", "bibliography", "caption", "table"];
@@ -217,7 +217,18 @@ function passageCard(u, opts) {
   return `<div class="u" data-uid="${htmlEsc(u.uid || "")}" data-from="${htmlEsc(opts.from || "")}">` +
     `<div class="h"><span class="k ${u.kind}">${u.kind}</span>${loc}${u.section ? `<span>${htmlEsc(u.section)}</span>` : ""}</div>` +
     `<div class="x">${hl.html}${hl.cut ? `<button type="button" class="more" aria-expanded="false">[more]</button>` : ""}${go}</div>` +
-    (cfBtn ? `<div class="cfbar">${cfBtn}${netLink(u)}</div>` : "") + `</div>`;
+    (cfBtn ? `<div class="cfbar">${cfBtn}${netLink(u)}</div>` : "") + entitiesLine(u) + `</div>`;
+}
+
+// Places, people and events recognised automatically in passage u (entities.js), linked to the entities page.
+const ENT_KINDS = [["places", "Places"], ["people", "People"], ["events", "Events and periods"]];
+function entitiesLine(u) {
+  if (!u.uid) return "";
+  const parts = ENT_KINDS.map(([k, name]) => {
+    const xs = entitiesOf(u.uid, k);
+    return xs.length ? `${name}: ${xs.map(x => `<a href="entities.html#k=${k}&amp;p=${encodeURIComponent(x.id)}">${htmlEsc(x.label)}</a>`).join(" · ")}` : "";
+  }).filter(Boolean);
+  return parts.length ? `<div class="plc" title="Identified automatically">${parts.join(" <span class=\"sep\">|</span> ")}</div>` : "";
 }
 
 // Link to the network view, centred on passage u.

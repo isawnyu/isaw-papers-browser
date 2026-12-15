@@ -1,0 +1,178 @@
+# Reference annotations: ancient people (and legendary/mythological humans; not gods, not modern scholars) in 150
+# passages: the first 110 of places/random.tsv's sample and the 40 of places/place-rich.tsv. Annotated 2026-12-15.
+# uid<TAB>name as written<TAB>link: Wikidata QID(s) "Q1|Q2"; "?" = an ancient person, link not judged.
+# A passage with no ancient people has the single line "uid<TAB>-". Every whole-word occurrence counts.
+20-1.4	-
+20-11.5	-
+7-12.4	-
+7-2.4	Evagrius Ponticus	Q437869
+4.434	-
+1.192	-
+19.25	Shenoute	?
+19.25	Pkol	?
+29-2.56	-
+27.0	Ptolemy	Q34943
+9.12	-
+28.2	Ptolemy	Q34943
+7-11.2	-
+21.2	-
+20-4.10	-
+18-8.5	Nektanebo II	?
+18-8.5	Nektanebos	?
+18-8.5	Herodotus	Q26825
+20-11.21	-
+2.17	Demetrius Poliorcetes	Q59734
+2.17	Ptolemy I	?
+20-12.68	-
+7-27.8	-
+18-1.11	Setna	?
+18-1.11	Si-Osiris	?
+18-1.11	Djoser	Q174367
+18-1.11	Imhotep	Q131171
+18-1.11	Enmerkar	?
+7-18.5	-
+20-5.99	-
+20-7.10	-
+22-7.74	-
+18-3.13	-
+7-5.50	-
+20-4.36	-
+15.0	-
+20-3.0	-
+1.10	Ptolemy	Q34943
+18-6.15	-
+7-30.5	-
+3.436	-
+29-3.2	-
+18-11.37	-
+25.355	-
+3.124	-
+18-3.19	Setne Khaemwaset	?
+18-3.19	Ramesses II	Q1523
+18-3.19	Setne	?
+22-1.1	-
+18-7.5	Nectanebo	?
+20-1.0	-
+26.24	Sima Qian	Q9372
+26.24	Zhou	?
+26.24	Wu ding	?
+18-7.4	Nectanebo	?
+27.45	-
+20-10.64	-
+22-6.7	-
+20-4.80	-
+31.25	-
+20-3.59	-
+13.196	-
+6.5	-
+24.176	-
+20-3.61	-
+5.9	-
+9.0	Alexander	Q8409
+2.15	-
+7-25.0	-
+7-15.23	-
+7-30.22	-
+7-30.37	-
+7-8.5	-
+29-4.0	-
+5.37	-
+29-3.8	Joshua	Q7734
+29-3.8	Jeremiah	Q158825
+7-25.5	-
+7-4.0	-
+22-2.92	-
+29-3.38	-
+29-4.90	-
+20-5.141	-
+17.64	-
+7-3.29	-
+8.11	-
+4.0	-
+10.0	-
+20-6.75	-
+7-27.3	-
+22-3.43	-
+20-13.12	-
+7-23.8	-
+20-5.58	-
+24.46	-
+24.40	-
+20-10.49	-
+18-6.9	-
+7-13.2	-
+18-4.149	-
+7-9.12	-
+7-19.17	-
+18-4.56	Enmerkar	Q351543
+8.29	-
+7-15.56	-
+7-14.3	-
+4.203	-
+7-23.10	-
+26.0	-
+16.0	-
+7-8.20	-
+26.4	-
+20-2.50	-
+7-5.41	-
+7-7.2	-
+7-20.19	-
+7-26.4	-
+16.26	-
+15.8	-
+20-13.13	-
+13.221	-
+18-11.4	Ezekiel	Q194064
+18-11.4	Ezra	Q191787
+18-11.4	John of Patmos	Q2733634
+7-17.3	Augustus	Q1405
+7-17.3	Antony	Q51673
+7-17.3	Cleopatra	Q635
+17.47	-
+31.4	-
+10.122	-
+20-10.229	-
+6.116	-
+29-3.164	-
+22-4.29	-
+14.90	-
+3.150	-
+9.37	-
+13.173	-
+8.89	-
+4.523	-
+18-1.51	-
+15.5	-
+22-1.35	-
+29-2.80	-
+7-7.10	-
+20-12.35	-
+20-6.56	-
+16.51	-
+27.24	-
+7-5.1	-
+18-10.4	-
+20-2.6	-
+7-3.41	-
+20-4.50	-
+20-5.10	-
+22-6.104	-
+20-9.50	-
+20-7.253	-
+18-5.51	-
+23.121	Ptolemy	Q34943
+22-2.34	Menelaus	Q171839
+22-2.34	Paris	?
+29-4.312	Augustine	Q8018
+5.17	Jacob of Edessa	Q929541
+5.17	Iacobi Edesseni	?
+2.85	Ptolemy VIII	?
+2.85	Euergetes	?
+18-7.108	Manetho	Q174380
+12.441	Olympiodorus	?
+12.441	Paulus	?
+12.441	Hephaestio	?
+12.441	Dorotheus	?
+19.31	Besa	Q30887661
+19.31	Shenoute	?

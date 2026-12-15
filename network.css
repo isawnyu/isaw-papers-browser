@@ -1,7 +1,6 @@
 /* ISAW Papers Browser: network page (network.html). Builds on style.css. */
 body.net{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .net header.top{position:static}
-.net h1 small{font-size:13px}
 .netlayout{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr) 340px}
 
 /* left: articles */
@@ -81,7 +80,7 @@ body.net{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 @media (max-width:900px){
   body.net{height:auto;overflow:auto}
   .netlayout{grid-template-columns:minmax(0,1fr)}
-  .net header.top h1{padding-right:80px}.net header.top .sub{padding-right:64px}
+  .net .titlebar{padding-right:80px}.net header.top .sub{padding-right:64px}
   .artlist{max-height:28vh;border-right:0;border-bottom:1px solid var(--line)}
   #graph{height:62vh;flex:none}
   .detail{border-left:0;border-top:1px solid var(--line)}

@@ -1,0 +1,74 @@
+# Corrections to the automatic recognition, applied to the whole journal by name (case and accents ignored).
+# One per line, tab-separated; the first column is the kind: places, people or events.
+#   KIND<TAB>not-a-place<TAB>Name                 never mark this name as one of KIND
+#   KIND<TAB>not-a-place<TAB>Name<TAB>22-2,18-6   … only in these articles
+#   KIND<TAB>place<TAB>Name                       always mark it (it is then linked as usual)
+#   KIND<TAB>link<TAB>Name<TAB>id or -            always mark it and link it to this entry (- : to none);
+#                                                 ids: Pleiades id or wd:Q… for places, Q… for people and events
+places	not-a-place	Ammon
+places	not-a-place	Saros
+places	not-a-place	Senet
+places	not-a-place	Underworld
+places	not-a-place	Lares Compitales
+places	not-a-place	Iron Curtain
+places	not-a-place	La Tène D2
+places	not-a-place	OrAn
+places	not-a-place	Svoronos
+places	link	Milano	383706
+places	link	Ontario	wd:Q1904
+places	link	Maison des Sceaux	-
+places	not-a-place	Hydra
+places	not-a-place	Academy
+places	link	Stadion	-
+places	not-a-place	Monument
+places	not-a-place	Liber
+places	not-a-place	Latin
+places	not-a-place	British
+places	not-a-place	Uighur
+places	not-a-place	Middle Kingdom
+places	not-a-place	HMT
+places	not-a-place	Holy Cross
+places	not-a-place	Athena
+places	not-a-place	Poseidon
+places	not-a-place	Imouthes
+places	not-a-place	Attila
+places	not-a-place	Room 6
+places	not-a-place	Northern hemisphere
+places	not-a-place	Ginza
+places	not-a-place	Tène
+places	not-a-place	Strato
+places	not-a-place	Dumbarton Oaks
+places	not-a-place	Egyptian kingdom
+places	not-a-place	Corona
+places	not-a-place	Isla Dorada
+places	not-a-place	Logia
+places	not-a-place	Athenaiôn
+places	not-a-place	Torre
+places	link	Monastery of Cyriacus	-
+places	link	Hippodrome	-
+places	link	Cardiff	wd:Q10690
+places	link	Medina	wd:Q35484
+places	not-a-place	Paris	22-2
+places	not-a-place	St. Petersburg	29-4
+places	link	Georgia	wd:Q230
+places	link	Anshan	922729
+people	not-a-place	Roman
+people	not-a-place	Arcturus
+people	not-a-place	Men
+people	not-a-place	Seth
+people	not-a-place	Hermes
+people	not-a-place	Hydra
+people	not-a-place	Perseus
+people	not-a-place	Ram
+people	not-a-place	Shen
+people	not-a-place	Ecclesiastes
+people	not-a-place	Louis
+people	not-a-place	Mohammed Ahmed
+people	not-a-place	Rauh
+people	not-a-place	Parthenos
+people	not-a-place	Setne II
+people	not-a-place	Victor
+events	not-a-place	period
+events	not-a-place	late period
+events	not-a-place	Setne II
+events	not-a-place	Antikythera Wreck

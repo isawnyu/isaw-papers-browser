@@ -1,5 +1,6 @@
 /* ISAW Papers Browser: data shared by the search page (app.js) and the network page
-   (network.js). Reads window.ISAW_DATA (data.js) and window.ISAW_RELATED (related.js) and
+   (network.js) and the places page (entities-page.js). Reads window.ISAW_DATA (data.js), and
+   window.ISAW_RELATED (related.js) and window.ISAW_ENTITIES (entities.js) where loaded, and
    exposes window.IPB, or null if data.js did not load. Plain script, loaded after the
    two data files and before the page's own script. See CLAUDE.md for the data formats. */
 "use strict";
@@ -36,8 +37,19 @@ window.IPB = (() => {
   if (R && !REL) console.warn("related.js does not match data.js (rebuild with build_related.py); cf. links are off");
   const cfOf = u => (REL && u.uid && REL[u.uid]) || [];
 
+  // Entities recognised in a passage (entities.js, optional), only if built from this data.js:
+  // entitiesOf(uid, kind) -> [{id, label, …}] for kind "places", "people" or "events".
+  const EN = window.ISAW_ENTITIES;
+  const ENT = EN && EN.data_version === D.version && EN.mentions && EN.places ? EN : null;
+  const entitiesOf = (uid, kind) => {
+    const ms = ENT && ENT.mentions[kind] && ENT.mentions[kind][uid];
+    if (!ms) return [];
+    const seen = new Set();
+    return ms.map(m => ENT[kind][m[0]]).filter(x => x && !seen.has(x.id) && seen.add(x.id));
+  };
+
   const fullHref = u => ARTS[u.a].full + (u.anchor ? "#" + encodeURIComponent(u.anchor) : ""); // the article at this passage
   const where = u => u.anchor ? "¶ " + htmlEsc(u.anchor) : "article";                          // HTML
 
-  return {D, ARTS, BY_ID, BY_UID, REL, cfOf, fullHref, where, htmlEsc};
+  return {D, ARTS, BY_ID, BY_UID, REL, ENT, cfOf, entitiesOf, fullHref, where, htmlEsc};
 })();

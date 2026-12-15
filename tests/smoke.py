@@ -103,6 +103,20 @@ def main():
         page.wait_for_timeout(400)
         check("in ISAW Papers 14" in status() and "art=14" in page.url, "article filter survives typing")
 
+        go("#q=Polybius")
+        page.mouse.wheel(0, 1500)
+        page.wait_for_timeout(200)
+        header_h = page.evaluate("document.querySelector('header.top').offsetHeight")
+        stuck = page.evaluate(f"[...document.querySelectorAll('.art')].some(h => Math.abs(h.getBoundingClientRect().top - {header_h}) < 2)")
+        check(stuck, "article heading stays in view while its passages scroll")
+        go("#q=coin")
+        page.click("button.load")
+        page.wait_for_timeout(300)
+        heads = page.evaluate("[...document.querySelectorAll('.group')].map(g => g.querySelector('.art .num').textContent.split(' ')[2])")
+        cards_outside = page.evaluate("document.querySelectorAll('#results > .u').length")
+        check(len(heads) == len(set(heads)) and cards_outside == 0,
+              "one group per article, also across 'Show more' pages")
+
         go("#q=Bransbourg")
         unit = page.query_selector(".u:has(button.more)")
         check(unit is not None, "long passages are cut with [full text]")

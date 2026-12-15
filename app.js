@@ -326,16 +326,26 @@ function renderResults(list, regs) {
   const counts = new Map();
   for (const h of list) counts.set(h.a, (counts.get(h.a) || 0) + 1);
   let shown = 0;
+  // Each article's heading and cards form one .group, so the (sticky) heading scrolls
+  // away with the article's last card. A page that continues the previous page's article
+  // adds its first cards to that article's group.
   const more = () => {
     box.querySelector("button.load")?.remove();
-    let html = "", prevA = shown ? list[shown - 1].a : -1;
     const stop = Math.min(list.length, shown + PAGE);
-    for (let i = shown; i < stop; i++) {
+    let i = shown;
+    const last = box.querySelector(".group:last-of-type");
+    if (last && shown && list[shown - 1].a === list[i].a) {
+      let cont = "";
+      for (; i < stop && list[i].a === list[shown - 1].a; i++) cont += passageCard(list[i], {regs, max: SNIPPET});
+      last.insertAdjacentHTML("beforeend", cont);
+    }
+    let html = "";
+    for (; i < stop; i++) {
       const u = list[i];
-      if (u.a !== prevA) { html += artHead(ARTS[u.a], counts.get(u.a)); prevA = u.a; }
+      if (i === shown || u.a !== list[i - 1].a) html += (html ? "</div>" : "") + `<div class="group">` + artHead(ARTS[u.a], counts.get(u.a));
       html += passageCard(u, {regs, max: SNIPPET});
     }
-    box.insertAdjacentHTML("beforeend", html);
+    box.insertAdjacentHTML("beforeend", html + (html ? "</div>" : ""));
     attach(box, list.slice(shown, stop), regs);
     shown = stop;
     if (shown < list.length) {

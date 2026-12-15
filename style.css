@@ -33,7 +33,10 @@ aside .facethead{padding:3px 14px 6px;font-weight:600;color:var(--muted)}
 aside .a.unpub .t{font-style:italic;color:#8a8780}
 main{padding:12px 24px 60px;max-width:1000px}
 #status{color:var(--muted);font-size:13px;margin-bottom:10px}
-.art{margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+/* Article headings stay in view below the sticky page header while their passages scroll,
+   and leave with the article's last passage (each article's results are one .group).
+   --hh is the header's height (app.js). */
+.art{margin:22px 0 8px;padding:6px 0 4px;border-bottom:2px solid var(--line);position:sticky;top:var(--hh,0);z-index:2;background:var(--bg)}
 .art .num{font:600 13px sans-serif;color:var(--accent)}
 .art .ttl{font:600 17px/1.3 Georgia,serif}
 .art .meta{font-size:13px;color:var(--muted)}
@@ -53,7 +56,7 @@ button.load{margin:16px 0;padding:8px 16px;font-size:14px;cursor:pointer}
 .intro a{color:var(--accent);text-decoration:none;white-space:nowrap}
 .intro a:hover{text-decoration:underline}
 footer{font-size:12px;color:var(--muted);padding:20px 24px}
-@media (max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;max-height:28vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:10px 14px 40px}header.top{position:relative}.help{display:none}}
+@media (max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;max-height:28vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:10px 14px 40px}header.top{position:relative}.art{top:0}.help{display:none}}
 
 /* cf. (similar passages in other articles) and trails */
 .cfbar{margin-top:6px}

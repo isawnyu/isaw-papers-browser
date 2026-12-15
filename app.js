@@ -1,17 +1,18 @@
-/* ISAW Papers Browser: client-side search over window.ISAW_DATA (data.js), with
-   "cf." links to similar passages in other articles from window.ISAW_RELATED (related.js).
+/* ISAW Papers Browser: the search page. Full-text search over the passages, with "cf."
+   links to similar passages in other articles, and trails through them. Data comes from
+   window.IPB (shared.js, over data.js and related.js).
    Plain script, no modules or build step, so index.html also works from file://.
-   Sections: config · helpers · text folding · corpus · cf. index · type-ahead ·
+   Sections: config · helpers · text folding · corpus · type-ahead ·
    query parsing · URL state · rendering: passages · rendering: search · rendering: trail ·
    suggestions · events · start-up. See CLAUDE.md for data formats and conventions. */
 "use strict";
 (() => {
 
-const D = window.ISAW_DATA;
-if (!D || !Array.isArray(D.articles)) return; // index.html shows a fallback message
+const IPB = window.IPB;
+if (!IPB) return; // data.js did not load; index.html shows a fallback message
+const {D, ARTS, BY_ID, BY_UID, REL, cfOf, fullHref, where, htmlEsc} = IPB;
 
 // ---------- config
-const AWDL = "https://awdl.dlib.nyu.edu/isaw/isaw-papers/";
 const KINDS = ["title", "author", "abstract", "body", "note", "bibliography", "caption", "table"];
 const MODES = ["start", "word", "any"];       // match modes; the first is the default
 const SORTS = ["hits", "doc"];                // "hits" (most hits first) is the default; "doc": article order
@@ -26,7 +27,6 @@ const EXAMPLES = [["amphora"], ['"Late Antiquity"', "exact phrase search"], ["or
 
 // ---------- helpers
 const $ = id => document.getElementById(id);
-const htmlEsc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? "" : "s"}`;
 
 // ---------- text folding: lowercase, strip diacritics (NFD), final sigma -> σ.
@@ -60,39 +60,16 @@ function foldMap(s) { // -> [folded, map: folded index -> [origStart, origEnd]]
   return [out, map];
 }
 
-// ---------- corpus: one flat list of searchable units, in document order.
-// Passages from data.js get a uid "articleId.position" (as in build_related.py) and are
-// kept per article for context. Title and author units are added here: flagged meta,
-// no uid, linked to the article itself, not counted as passages.
-const ARTS = D.articles;
-const BY_ID = new Map();     // article id -> article
-const BY_UID = new Map();    // passage uid -> unit
+// ---------- corpus: one flat list of searchable units, in document order: each article's
+// title and authors (added here: flagged meta, no uid, linked to the article itself, not
+// counted as passages), then its passages (from shared.js) with their folded text.
 const U = [];                // {a: article index, kind, anchor, section, text, f, uid?, meta?}
 ARTS.forEach((a, ai) => {
-  a.idx = ai;
-  a.awdl = AWDL + a.id + "/";
-  // Where "Read full text" goes: the handle (persistent; it redirects to AWDL and keeps a
-  // #fragment), else the AWDL page (issue 7 contributions have no handles yet).
-  a.full = a.handle || (a.published ? a.awdl : null);
-  a.passages = [];
-  BY_ID.set(a.id, a);
   if (a.title) U.push({a: ai, kind: "title", anchor: "", section: "", text: a.title, f: fold(a.title), meta: true});
   for (const au of a.authors) U.push({a: ai, kind: "author", anchor: "", section: "", text: au, f: fold(au), meta: true});
-  a.units.forEach(([kind, anchor, section, text], i) => {
-    const u = {a: ai, kind, anchor, section, text, f: fold(text), uid: `${a.id}.${i}`, pos: i};
-    U.push(u);
-    a.passages.push(u);
-    BY_UID.set(u.uid, u);
-  });
+  for (const u of a.passages) { u.f = fold(u.text); U.push(u); }
 });
 const PASSAGES = U.reduce((n, u) => n + (u.meta ? 0 : 1), 0);
-
-// ---------- cf. index: uid -> [[uid, score, [shared terms]], ...], best first.
-// Used only if it was built from this exact data.js.
-const R = window.ISAW_RELATED;
-const REL = R && R.data_version === D.version && R.related ? R.related : null;
-if (R && !REL) console.warn("related.js does not match data.js (rebuild with build_related.py); cf. links are off");
-const cfOf = u => (REL && u.uid && REL[u.uid]) || [];
 
 // ---------- type-ahead vocabulary: sorted [foldedKey, count, displayForm]
 let VOCAB = null;
@@ -224,8 +201,6 @@ function artHead(a, n) {
     <div class="ttl">${htmlEsc(a.title)}</div><div class="meta">${who}${who ? " · " : ""}${links.join(" · ")}</div></div>`;
 }
 
-const fullHref = u => ARTS[u.a].full + (u.anchor ? "#" + encodeURIComponent(u.anchor) : ""); // the article at this passage
-const where = u => u.anchor ? "¶ " + htmlEsc(u.anchor) : "article";
 
 // One passage card. opts: regs and mark (highlighting, see highlight()), max (snippet
 // length, 0 = full), from (uid of the passage this card is shown next to, so "follow"
@@ -242,8 +217,11 @@ function passageCard(u, opts) {
   return `<div class="u" data-uid="${htmlEsc(u.uid || "")}" data-from="${htmlEsc(opts.from || "")}">` +
     `<div class="h"><span class="k ${u.kind}">${u.kind}</span>${loc}${u.section ? `<span>${htmlEsc(u.section)}</span>` : ""}</div>` +
     `<div class="x">${hl.html}${hl.cut ? `<button type="button" class="more" aria-expanded="false">[more]</button>` : ""}${go}</div>` +
-    (cfBtn ? `<div class="cfbar">${cfBtn}</div>` : "") + `</div>`;
+    (cfBtn ? `<div class="cfbar">${cfBtn}${netLink(u)}</div>` : "") + `</div>`;
 }
+
+// Link to the network view, centred on passage u.
+const netLink = u => ` <a class="netlink" href="network.html#p=${encodeURIComponent(u.uid)}" title="See this passage and its links as a network">network</a>`;
 
 // The cf. list of passage u, as shown under a card or in a trail. base: the trail so far
 // (a "follow" link goes to base + that passage).
@@ -414,7 +392,7 @@ function renderTrail() {
   const box = $("results");
   box.innerHTML = `<nav class="crumbs" aria-label="Trail">${crumbs}</nav>` + artHead(a) + viaNote + near(-1) +
     passageCard(focus, {regs: termRegs(via), max: 0, mark: "shared"}) + near(1) +
-    `<h2 class="cfh">cf. in other articles</h2>` + (cf.length ? cfList(focus, trail) : "") +
+    `<h2 class="cfh">cf. in other articles${cf.length ? netLink(focus) : ""}</h2>` + (cf.length ? cfList(focus, trail) : "") +
     (note ? `<p class="empty">${note}</p>` : "");
   attach(box, [focus], termRegs(via), "shared");
   box.querySelector(".u .cfbar")?.remove(); // the focus's cf. list is shown in full below

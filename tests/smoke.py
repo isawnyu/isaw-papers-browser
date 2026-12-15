@@ -5,7 +5,7 @@
   python3 tests/smoke.py
 
 Serves the repo over http on a free port (as GitHub Pages does) and also opens it
-from file://. Covers search, URL state, type-ahead, cf. lists and trails. Assertions avoid exact counts where a rebuild of data.js could change
+from file://. Covers search, URL state, type-ahead, cf. lists, trails and network.html. Assertions avoid exact counts where a rebuild of data.js could change
 them. Exits 1 on the first failure; runs in CI on every push.
 """
 import functools
@@ -208,6 +208,70 @@ def main():
         fpage.goto((ROOT / "index.html").as_uri() + "#q=amphora")
         fpage.wait_for_timeout(500)
         check(fpage.inner_text("#status")[:1].isdigit(), "works from file://")
+
+        # network.html
+        net = browser.new_page(viewport={"width": 1300, "height": 900})
+        net.on("pageerror", lambda e: errors.append("network: " + str(e)))
+        nbase = base.replace("index.html", "network.html")
+
+        def ngo(fragment):
+            net.goto("about:blank")
+            net.goto(nbase + fragment)
+            net.wait_for_timeout(600)
+
+        def nclick(selector):
+            net.click(selector + " circle", force=True)
+            net.wait_for_timeout(500)
+
+        def nodes(kind=""):
+            return len(net.query_selector_all("g.node" + kind))
+
+        ngo("")
+        check(len(net.query_selector_all("#arts button.artbtn")) > 50 and len(net.query_selector_all("#netstatus .start li a")) >= 3,
+              "network: article list and starting passages")
+        page.goto("about:blank")
+        page.goto(base)
+        page.wait_for_timeout(300)
+        check(page.query_selector('header a[href="network.html"]') is not None, "search page links to the network")
+        page.goto("about:blank")
+        page.goto(base + "#q=Demotic")
+        page.wait_for_timeout(500)
+        nl = page.query_selector(".u .cfbar a.netlink")
+        check(nl is not None and nl.get_attribute("href").startswith("network.html#p="), "passages with cf. link to the network view")
+        net.click('button.artbtn[data-art="18-6"]')
+        net.wait_for_timeout(200)
+        check(len(net.query_selector_all("#arts .ps-list a")) > 5, "network: an article opens to its linked passages")
+        net.click("#arts .ps-list a >> nth=3")
+        net.wait_for_timeout(700)
+        labels = [n.query_selector("text.about").text_content() for n in net.query_selector_all("g.node")]
+        check(net.url.split("#")[1].startswith("p=18-6.") and 2 <= nodes() <= 7 and nodes(".center") == 1
+              and all(l.strip() for l in labels) and all(n.query_selector("text.place").text_content().strip() for n in net.query_selector_all("g.node")),
+              "network: a passage starts with its links (at most 6), every node labelled with place and topic")
+        before = nodes()
+        nclick("g.node:not(.center)")
+        check("exp=" in net.url and nodes() > before, "network: clicking a passage adds the passages it links to")
+        show_all = net.query_selector('#detail a:text-matches("^Show all")')
+        if show_all:
+            n0 = nodes()
+            show_all.click()
+            net.wait_for_timeout(500)
+            check("all=" in net.url and nodes() > n0, "network: 'Show all' adds the remaining links")
+        net.click("g.link line.hit >> nth=0", force=True)
+        net.wait_for_timeout(400)
+        fulls = [a.get_attribute("href") for a in net.query_selector_all('#detail a:text-matches("^Read full text")')]
+        check("~" in net.url and len(net.query_selector_all("#detail .ps")) == 2 and len(fulls) == 2 and all("#" in h for h in fulls),
+              "network: clicking a line compares the two passages, each linked to its full text")
+        url = net.url
+        net.go_back()
+        net.wait_for_timeout(400)
+        check(net.url != url and "~" not in net.url, "network: Back undoes the last step")
+        ngo("#p=999.1")
+        check(nodes() == 0 and net.query_selector("#netstatus .start") is not None, "network: an unknown passage shows the start page")
+        fnet = browser.new_page()
+        fnet.on("pageerror", lambda e: errors.append("network file:// " + str(e)))
+        fnet.goto((ROOT / "network.html").as_uri() + "#p=18-6.4")
+        fnet.wait_for_timeout(800)
+        check(fnet.query_selector("g.node.center") is not None, "network works from file:// (D3 is vendored)")
 
         check(not errors, "no page errors" + (": " + "; ".join(errors) if errors else ""))
         browser.close()

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- ISAW Papers Browser: network of cf. links between articles and passages. Markup only:
+     styles in style.css and network.css, behaviour in network.js (with vendor/d3), data in
+     data.js and related.js via shared.js. See CLAUDE.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISAW Papers Browser: network</title>
+<meta name="description" content="Follow similar passages from article to article across ISAW Papers: an explorable network of linked passages.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="network.css">
+</head>
+<body class="net">
+<header class="top">
+  <a class="github-fork-ribbon" href="https://github.com/isawnyu/isaw-papers-browser" data-ribbon="Fork me on GitHub" title="Fork me on GitHub">Fork me on GitHub</a>
+  <h1>ISAW Papers Browser <small>network</small></h1>
+  <div class="sub">Follow similar passages from article to article across <a href="https://isaw.nyu.edu/publications/isaw-papers">ISAW Papers</a>. · <a href="index.html">Search</a></div>
+</header>
+<div class="netlayout">
+  <aside class="artlist" aria-label="Articles">
+    <input id="artfilter" type="search" placeholder="Filter articles" aria-label="Filter articles" autocomplete="off">
+    <div id="arts"></div>
+  </aside>
+  <main class="netmain">
+    <div id="netstatus" aria-live="polite">Loading…</div>
+    <svg id="graph" role="img" aria-label="Network of linked passages"></svg>
+    <div class="legend" id="legend"></div>
+  </main>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</div>
+<noscript><p style="padding:20px">This page needs JavaScript. Browse the journal at <a href="https://isaw.nyu.edu/publications/isaw-papers">isaw.nyu.edu/publications/isaw-papers</a>.</p></noscript>
+<script src="data.js"></script>
+<script src="related.js"></script>
+<script src="shared.js"></script>
+<script src="vendor/d3.v7.9.0.min.js"></script>
+<script src="network.js"></script>
+</body>
+</html>

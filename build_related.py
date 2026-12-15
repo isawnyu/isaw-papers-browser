@@ -51,6 +51,9 @@ MIN_CHARS = 150
 MIN_WORDS = 20
 SKIP_SECTION = re.compile(r"acknowledg|remerciement|danksagung|ringraziament|funding|copyright|licen[cs]e", re.I)
 DUPLICATE = 0.8            # TF-IDF cosine above which two passages count as copies
+GREEK = 0.3                # share of Greek letters above which a passage counts as mostly Greek; two
+                           # such passages are paired only if they share specific terms, since the
+                           # model alone links Greek quotations by language rather than content
 REASON_MIN = 0.06          # TF-IDF cosine below which shared terms are not given as the reason
 REASON_TERMS = 3
 REASON_MAX_ARTICLES = 20   # a term used in more articles than this is too general to explain a link
@@ -73,7 +76,13 @@ le la les un une des du de et ou mais ne pas avec pour par sur dans est sont eta
 ce ces cette il elle ils elles nous vous leur leurs son sa ses plus
 il lo gli una uno degli della delle dello dei del di da dal dalla nel nella con per tra fra che non sono
 el los las y en por para con una su sus al lo como
-van von ten ter dos das""".split())   # last line: name particles, so "Van Hoesen" pairs as "hoesen 1959"
+van von ten ter dos das
+και των τησ του την τον τουσ τοισ ταισ τοιν εισ δια απο επι κατα μετα περι υπο προσ παρα γαρ μεν ουν δη
+αυτου αυτων αυτον αυτοισ αυτοσ αυτη αυτην αλλ αλλα ουδε ουτε μητε ουκ ουχ οτι εστι εστιν ειναι ησαν
+τισ τινα τινοσ ταυτα τουτο τουτων ουτοσ ουτωσ ωσπερ οπωσ οσα οσοι ημιν υμιν αυτουσ αυτασ αυτοισ πολλα πολλοι πολλων
+trans transl""".split())
+# "van von …": name particles, so "Van Hoesen" pairs as "hoesen 1959". Greek lines: function words, folded
+# (no accents, final sigma as σ), as tokens() sees them. Last line: "trans(l)." of cited translations.
 WORD = re.compile(r"[^\W\d_]{3,}|\d{4}")
 
 
@@ -90,6 +99,11 @@ def tokens(text):
     out = [w for w in words if w not in STOP and not w.isdigit()]
     out += [f"{a} {b}" for a, b in zip(words, words[1:]) if a not in STOP and b not in STOP and not a.isdigit()]
     return out
+
+
+def greek_share(text):
+    letters = [c for c in text if c.isalpha()]
+    return sum(1 for c in letters if "\u0370" <= c <= "\u03ff" or "\u1f00" <= c <= "\u1fff") / max(1, len(letters))
 
 
 def candidates(data):
@@ -174,6 +188,7 @@ def build(data, cutoff=CUTOFF, log=print):
     uids = [c[0] for c in cands]
     arts = np.array([c[1] for c in cands])
     texts = [c[2] for c in cands]
+    greek = np.array([greek_share(t) > GREEK for t in texts])
     log(f"{len(cands)} passages take part (of {sum(len(a['units']) for a in data['articles'])})")
     X, vocab = lexical_matrix(texts)
     forms = display_forms(texts)
@@ -191,6 +206,8 @@ def build(data, cutoff=CUTOFF, log=print):
             dup = (lex[r] >= DUPLICATE) & np.isfinite(s)
             duplicates += int(np.count_nonzero(dup))
             s[dup] = -np.inf                             # copies are not discoveries
+            if greek[i]:                                 # Greek with Greek: only with shared specific terms
+                s[greek & (lex[r] < REASON_MIN)] = -np.inf
             pool = np.argpartition(-s, POOL)[:POOL]
             best.append(float(s[pool].max()))
             keep, per_art = [], Counter()
@@ -200,17 +217,18 @@ def build(data, cutoff=CUTOFF, log=print):
                     per_art[arts[j]] += 1
                     if len(keep) == PER_PASSAGE:
                         break
-            if keep:
-                related[uids[i]] = [[uids[j], round(float(s[j]), 3),
-                                     shared_terms(X, vocab, forms, spec, i, j) if lex[r][j] >= REASON_MIN else []]
-                                    for j in keep]
+            entries = [[uids[j], round(float(s[j]), 3),
+                        shared_terms(X, vocab, forms, spec, i, j) if lex[r][j] >= REASON_MIN else []] for j in keep]
+            entries = [e for e, j in zip(entries, keep) if e[2] or not (greek[i] and greek[j])]
+            if entries:
+                related[uids[i]] = entries
     n = sum(len(v) for v in related.values())
     log(f"{len(related)} passages have a cf. ({len(related) / len(cands):.0%}), {n} links; "
         f"{duplicates // 2} near-duplicate pairs dropped")
     method = {"model": f"{MODEL}@{MODEL_REVISION[:10]}",
               "score": f"embedding cosine + {LEX_BOOST} x tf-idf cosine (folded unigrams and bigrams)",
               "cutoff": cutoff, "per_passage": PER_PASSAGE, "per_article": PER_ARTICLE, "kinds": sorted(KINDS),
-              "min_chars": MIN_CHARS, "duplicate": DUPLICATE}
+              "min_chars": MIN_CHARS, "duplicate": DUPLICATE, "greek": GREEK}
     return {"data_version": data["version"], "method": method, "related": related}, np.array(best)
 
 

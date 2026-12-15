@@ -1,4 +1,5 @@
-/* ISAW Papers Browser: styles. See CLAUDE.md. */
+/* ISAW Papers Browser: styles of the search page (index.html), and the base (variables, header)
+   shared with the network page, whose own rules are in network.css. See CLAUDE.md. */
 :root{--ink:#1d1d1b;--muted:#6b6b66;--line:#ddd9cf;--bg:#fbfaf6;--accent:#57068c;--hl:#fde68a;--card:#fff}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
@@ -22,16 +23,16 @@ h1 small{font:12px sans-serif;color:var(--muted);margin-left:8px;white-space:now
 .help{font-size:12px;color:var(--muted);margin-top:4px}
 code{background:#eee;padding:0 3px;border-radius:3px}
 .layout{display:grid;grid-template-columns:270px 1fr;gap:0;min-height:calc(100vh - 150px)}
-aside{border-right:1px solid var(--line);padding:10px 0;font-size:13px;overflow:auto;max-height:calc(100vh - var(--hh,150px));position:sticky;top:var(--hh,150px)}
-aside .a{display:flex;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;gap:6px;padding:3px 14px;cursor:pointer;align-items:baseline}
-aside .a:hover,aside .a:focus-visible{background:#f0ede4}
-aside .a.sel{background:#efe8f6;font-weight:600}
-aside .a .n{flex:0 0 42px;color:var(--muted);text-align:right}
-aside .a .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-aside .a .c{color:var(--accent);font-variant-numeric:tabular-nums}
-aside .facethead{padding:3px 14px 6px;font-weight:600;color:var(--muted)}
-aside .a.unpub .t{font-style:italic;color:#8a8780}
-main{padding:12px 24px 60px;max-width:1000px}
+#facets{border-right:1px solid var(--line);padding:10px 0;font-size:13px;overflow:auto;max-height:calc(100vh - var(--hh,150px));position:sticky;top:var(--hh,150px)}
+#facets .a{display:flex;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;gap:6px;padding:3px 14px;cursor:pointer;align-items:baseline}
+#facets .a:hover,#facets .a:focus-visible{background:#f0ede4}
+#facets .a.sel{background:#efe8f6;font-weight:600}
+#facets .a .n{flex:0 0 42px;color:var(--muted);text-align:right}
+#facets .a .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#facets .a .c{color:var(--accent);font-variant-numeric:tabular-nums}
+#facets .facethead{padding:3px 14px 6px;font-weight:600;color:var(--muted)}
+#facets .a.unpub .t{font-style:italic;color:#8a8780}
+.layout main{padding:12px 24px 60px;max-width:1000px}
 #status{color:var(--muted);font-size:13px;margin-bottom:10px}
 /* Article headings stay in view below the sticky page header while their passages scroll,
    and leave with the article's last passage (each article's results are one .group).
@@ -58,13 +59,18 @@ button.load{margin:16px 0;padding:8px 16px;font-size:14px;cursor:pointer}
 .intro .exnote{font:13px sans-serif;color:var(--muted)}
 .intro .ex{white-space:nowrap}
 footer{font-size:12px;color:var(--muted);padding:20px 24px}
-@media (max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;max-height:28vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:10px 14px 40px}header.top{position:relative}.art{top:0}.help{display:none}}
+@media (max-width:800px){.layout{grid-template-columns:1fr}#facets{position:static;max-height:28vh;border-right:0;border-bottom:1px solid var(--line)}.layout main{padding:10px 14px 40px}header.top{position:relative}.art{top:0}.help{display:none}}
 
 /* cf. (similar passages in other articles) and trails */
 .cfbar{margin-top:6px}
 .cfbtn{font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--accent);background:#f4eefa;border:1px solid #dccbeb;border-radius:4px;padding:3px 7px;cursor:pointer}
 .cfbtn:hover,.cfbtn[aria-expanded="true"]{background:#e9ddf5}
 .cfbtn.static{cursor:default;display:inline-block}
+.netlink{font:12px sans-serif;color:var(--muted);margin-left:10px;text-decoration:none}
+.netlink:hover{color:var(--accent);text-decoration:underline}
+.cfh .netlink{font-weight:400}
+h1 .tonet{font:12.5px sans-serif;color:var(--accent);text-decoration:none;margin-left:10px;white-space:nowrap}
+h1 .tonet:hover{text-decoration:underline}
 .cflist{list-style:none;margin:4px 0 2px;padding:0 0 0 12px;border-left:2px solid #dccbeb}
 .cfkey{font-size:12px;color:var(--muted);margin:8px 0 0}
 mark.shared{background:#e9ddf5;color:inherit}

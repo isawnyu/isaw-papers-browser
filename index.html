@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ISAW Papers Browser. Markup only: styles in style.css, behaviour in app.js, search index in data.js, cf. index in related.js. See CLAUDE.md. -->
+<!-- ISAW Papers Browser. Markup only: styles in style.css, behaviour in app.js, search index in data.js, cf. index in related.js, data shared with network.html in shared.js. See CLAUDE.md. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,7 +12,7 @@
 <body>
 <header class="top">
   <a class="github-fork-ribbon" href="https://github.com/isawnyu/isaw-papers-browser" data-ribbon="Fork me on GitHub" title="Fork me on GitHub">Fork me on GitHub</a>
-  <h1>ISAW Papers Browser <small id="built"></small></h1>
+  <h1>ISAW Papers Browser <small id="built"></small> <a class="tonet" href="network.html">Network view →</a></h1>
   <div class="sub">Full-text search of <a href="https://isaw.nyu.edu/publications/isaw-papers">ISAW Papers</a>, the born-digital journal of NYU’s Institute for the Study of the Ancient World. Results link to the published articles.</div>
   <div class="searchwrap">
     <input id="q" type="search" aria-label="Search ISAW Papers" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false" placeholder="Search ISAW Papers — e.g. amphora, &quot;Late Antiquity&quot;, gold -silver" autocomplete="off" spellcheck="false" autofocus>
@@ -43,6 +43,7 @@
 <script src="data.js"></script>
 <script>if (!window.ISAW_DATA) document.getElementById("status").innerHTML = 'The search index (data.js) could not be loaded. Browse the journal at <a href="https://isaw.nyu.edu/publications/isaw-papers">isaw.nyu.edu/publications/isaw-papers</a>.';</script>
 <script src="related.js"></script>
+<script src="shared.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

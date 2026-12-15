@@ -2,9 +2,9 @@
 
 Full-text search of [ISAW Papers](https://isaw.nyu.edu/publications/isaw-papers), the born-digital journal of NYU's Institute for the Study of the Ancient World, with links from each passage to similar passages in other articles. Every result links to its place in the published article in NYU's [Ancient World Digital Library (AWDL)](https://awdl.dlib.nyu.edu/), through the article's permanent handle (`https://hdl.handle.net/2333.1/…`) where it has one.
 
-**Live:** https://isawnyu.github.io/isaw-papers-browser/
+**Live:** https://isawnyu.github.io/isaw-papers-browser/ · network view: https://isawnyu.github.io/isaw-papers-browser/network.html
 
-Everything runs in the browser. To use it locally, open `index.html` (no server needed).
+Everything runs in the browser. To use it locally, open `index.html` or `network.html` (no server needed).
 
 ## Searching
 
@@ -19,11 +19,18 @@ Where a passage has a **cf.** button, it lists up to five passages in *other* ar
 
 Similarity is computed in advance (`build_related.py`): multilingual sentence embeddings ([intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)) plus a small boost for shared rare terms. Only close matches are shown.
 
+## Network view
+
+`network.html` shows the same cf. links as a network of passages. Choose an article, then one of its passages: it appears at the centre with the passages in other articles that it links to. Each passage is labelled with its article and place, and with what it is about (the terms it shares with the passages it links to). Click a passage to add the passages it links to, and so on, one step at a time; click a line to compare the two passages. Colours show the issue. Every passage links to its place in the full text, and the view is kept in the URL.
+
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html`, `style.css`, `app.js` | The interface: plain HTML, CSS and JavaScript, no build step |
+| `index.html`, `style.css`, `app.js` | The search page: plain HTML, CSS and JavaScript, no build step |
+| `network.html`, `network.css`, `network.js` | The network page |
+| `shared.js` | Data handling used by both pages |
+| `vendor/` | [D3](https://d3js.org) 7.9.0 for the network, kept in the repo so everything works offline |
 | `data.js` | The search index (generated, committed) |
 | `related.js` | The cf. index (generated from `data.js`, committed) |
 | `build.py` | Rebuilds `data.js` from a local directory of the journal's source files |

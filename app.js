@@ -22,7 +22,7 @@ const CF_SNIPPET = 300;                       // characters of a cf. passage sho
 const CONTEXT = 220;                          // characters of the passages around a trail's focus
 const DEBOUNCE_MS = 180;
 // Example searches on the start page: [query, optional note on the syntax it shows].
-const EXAMPLES = [["amphora"], ['"Late Antiquity"', "exact phrase search"], ["oracle"], ["solidus"],
+const EXAMPLES = [["loan"], ["amphora"], ['"Late Antiquity"', "exact phrase search"], ["oracle"], ["solidus"],
   ["gold -silver", "negation"], ["θεός"]];
 
 // ---------- helpers

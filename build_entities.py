@@ -17,7 +17,7 @@ How a place is recognised (details in CLAUDE.md, "entities.js"):
     recall at 90% precision. The cross-validated scores are stored in entities.js and shown on the page.
  3. Each place is linked to one entry: Pleiades where the place is known in antiquity, otherwise
     Wikidata, otherwise left unlinked. See entities/linking.py.
- 4. entities/overrides.tsv corrects what the method gets wrong, by name, for the whole journal.
+ 4. entities/overrides.tsv corrects what the method gets wrong, by name, for the whole journal or some articles.
 People and events go through the same steps with their own candidates, features, Wikidata lookups and
 reference annotations (entities/people_events.py); see CLAUDE.md, "Building entities.js".
 
@@ -44,28 +44,39 @@ DESC_CHARS = 240
 
 
 def read_overrides(kind):
-    """For one kind: name (folded) -> ("not-a-place",) | ("not-a-place", "article,article") | ("place",) | ("link", id).
-    (The verbs keep their place-era names for every kind: "not-a-place" means "not one of these".)"""
+    """For one kind: name (folded) -> [(verb, id or None, set of article ids or None for all)], rules limited to
+    some articles first. Verbs: "not-a-place", "place", "link" (id: an entry, or "-" for none). The verbs keep their
+    place-era names for every kind: "not-a-place" means "not one of these"."""
     from entities.text import fold
-    out = {}
+    out = defaultdict(list)
     if OVERRIDES.exists():
         for line in OVERRIDES.read_text(encoding="utf-8").splitlines():
             if line.startswith("#") or not line.strip():
                 continue
-            p = line.split("\t")
-            if p[0] == kind:
-                out[fold(p[2])] = (p[1], *p[3:4])
+            p = line.rstrip("\n").split("\t")
+            if p[0] != kind:
+                continue
+            ident, arts = (p[3] if len(p) > 3 else None, p[4] if len(p) > 4 else None) if p[1] == "link" \
+                else (None, p[3] if len(p) > 3 else None)
+            out[fold(p[2])].append((p[1], ident, set(arts.split(",")) if arts else None))
+    for rules in out.values():
+        rules.sort(key=lambda r: r[2] is None)
     return out
+
+
+def rule(overrides, name, aid):
+    """The correction for this name in this article, or None."""
+    from entities.text import fold
+    return next((r for r in overrides.get(fold(name), []) if r[2] is None or aid in r[2]), None)
 
 
 def apply_overrides(rows, kind, thr):
     """-> {article id: [mentions at or above the threshold]}, after the corrections for this kind."""
-    from entities.text import fold
     overrides = read_overrides(kind)
     by_aid = defaultdict(list)
     for r in rows:
-        o = overrides.get(fold(r["text"]))
-        if o and o[0] == "not-a-place" and (len(o) == 1 or r["aid"] in o[1].split(",")):
+        o = rule(overrides, r["text"], r["aid"])
+        if o and o[0] == "not-a-place":
             r["p"] = 0.0
         elif o and o[0] in ("place", "link"):
             r["p"] = max(r["p"], 0.99)
@@ -115,8 +126,8 @@ def build(data, refresh=False):
     for aid, ms in by_aid.items():
         linking.link_article(ms, places, index, extra, ptext)
         for r in ms:
-            o = overrides.get(fold(r["text"]))
-            if o and o[0] == "link" and len(o) > 1:
+            o = rule(overrides, r["text"], aid)
+            if o and o[0] == "link" and o[1]:
                 r["link"] = o[1] if o[1] in places else None      # "-": a place, but no entry fits
             mentions.append(r)
     out["method"]["places"] = {"gazetteers": ["Pleiades (pleiades.stoa.org, CC BY)", "Wikidata (wikidata.org, CC0)"],
@@ -148,8 +159,8 @@ def build(data, refresh=False):
         for aid, ms in by_aid.items():
             link(ms, aid)
             for r in ms:
-                o = overrides.get(fold(r["text"]))
-                if o and o[0] == "link" and len(o) > 1:
+                o = rule(overrides, r["text"], aid)
+                if o and o[0] == "link" and o[1]:
                     r["link"] = None if o[1] == "-" else o[1]
                 mentions.append(r)
         # a name left unlinked in one article gets the link it has elsewhere, if Wikidata has only one ancient

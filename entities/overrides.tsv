@@ -2,9 +2,11 @@
 # One per line, tab-separated; the first column is the kind: places, people or events.
 #   KIND<TAB>not-a-place<TAB>Name                 never mark this name as one of KIND
 #   KIND<TAB>not-a-place<TAB>Name<TAB>22-2,18-6   … only in these articles
-#   KIND<TAB>place<TAB>Name                       always mark it (it is then linked as usual)
-#   KIND<TAB>link<TAB>Name<TAB>id or -            always mark it and link it to this entry (- : to none);
+#   KIND<TAB>place<TAB>Name[<TAB>articles]        always mark it (it is then linked as usual)
+#   KIND<TAB>link<TAB>Name<TAB>id or -[<TAB>articles]  always mark it and link it to this entry (- : to none);
 #                                                 ids: Pleiades id or wd:Q… for places, Q… for people and events
+# A name may have several lines; a line limited to some articles comes before one for the whole journal.
+# Modern places (a museum's city, a place of publication) are not ancient-world entities: list them by article.
 places	not-a-place	Ammon
 places	not-a-place	Saros
 places	not-a-place	Senet
@@ -75,3 +77,10 @@ events	not-a-place	period
 events	not-a-place	late period
 events	not-a-place	Setne II
 events	not-a-place	Antikythera Wreck
+places	not-a-place	Philadelphia	7-7
+places	link	Philadelphia	737008	19,22-7
+places	not-a-place	Baghdad	7-7
+places	not-a-place	London	10,2,20-12,20-5,3,4,7-21,7-7
+places	not-a-place	Augusta	13
+places	not-a-place	Paris	13,18-7,19,2,20-12,29-4,3,6,9
+places	not-a-place	La Rochelle	3

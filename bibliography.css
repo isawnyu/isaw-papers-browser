@@ -15,3 +15,4 @@
 .phead .hint{font:12.5px/1.5 sans-serif;color:var(--muted);max-width:800px}
 .pmeta a{color:var(--accent);text-decoration:none}
 .pmeta a:hover{text-decoration:underline}
+.pm .x a:not(.go){color:var(--accent);word-break:break-all}

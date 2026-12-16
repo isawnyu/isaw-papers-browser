@@ -115,6 +115,21 @@ function renderList() {
 
 // ---------- work view
 const KINDNOTE = "kind and fields as read by " + htmlEsc(B.source);
+// Web addresses and DOIs in an entry as written, made into links (the text itself is unchanged).
+const URLISH = /\b(?:https?:\/\/|www\.)[^\s<>"“”]+|\bdoi:\s?10\.\d{4,9}\/[^\s<>"“”]+/gi;
+function linkify(text) {
+  let out = "", i = 0;
+  for (const m of text.matchAll(URLISH)) {
+    let u = m[0];
+    while (/[.,;:!?’'”\]]$/.test(u) || (u.endsWith(")") && (u.match(/\(/g) || []).length < (u.match(/\)/g) || []).length)) u = u.slice(0, -1);
+    const href = /^doi:/i.test(u) ? "https://doi.org/" + u.replace(/^doi:\s?/i, "") : /^www\./i.test(u) ? "https://" + u : u;
+    out += htmlEsc(text.slice(i, m.index)) + `<a href="${htmlEsc(href)}" target="_blank" rel="noopener">${htmlEsc(u)}</a>`;
+    i = m.index + u.length;
+  }
+  return out + htmlEsc(text.slice(i));
+}
+// The last part of a web address ("nature05357-s1.pdf"), to tell apart two links to the same site.
+const linkTail = h => decodeURIComponent(h.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop() || h).slice(0, 40);
 function linkLabel(h) {
   const host = h.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
   return /doi\.org$/.test(host) ? "DOI" : /worldcat/.test(host) ? "WorldCat" : /lccn\.loc\.gov/.test(host) ? "Library of Congress" :
@@ -136,7 +151,7 @@ function renderWork(w) {
         const href = a.full ? htmlEsc(fullHref(u)) : "";
         return `<div class="pm"><div class="h">${href ? `<a href="${href}" target="_blank" title="Read the bibliography at this entry">Bibliography${u.anchor ? " · " + htmlEsc(u.anchor) : ""}</a>` : "Bibliography"}` +
           (e.cite_key ? ` <span>cited as ${htmlEsc(e.cite_key)}</span>` : "") + `</div>` +
-          `<div class="x">${htmlEsc(u.text)}${href ? ` <a class="go" href="${href}" target="_blank">Read full text&nbsp;→</a>` : ""}</div></div>`;
+          `<div class="x">${linkify(u.text)}${href ? ` <a class="go" href="${href}" target="_blank">Read full text&nbsp;→</a>` : ""}</div></div>`;
       }).join("") + `</section>`;
   });
   const people = w.people.map(({p, roles}) => `<a href="${hrefPerson(p)}">${htmlEsc(p.name)}</a>${roles.includes("editor") && !roles.includes("author") ? " (ed.)" : ""}`);
@@ -148,7 +163,8 @@ function renderWork(w) {
     `<h2>${htmlEsc(w.title)}</h2>` +
     `<div class="cite main">${cite(w)}</div>` +
     `<div class="pmeta">Cited in ${plural(w.articles.length, "article")}` + (people.length ? ` · ${people.join(", ")}` : "") + `</div>` +
-    (links.length ? `<div class="pauth">${links.map(h => `<a href="${htmlEsc(h)}" target="_blank">${htmlEsc(linkLabel(h))}</a>`).join(" · ")}</div>` : "") +
+    (links.length ? `<div class="pauth">${links.map(h => `<a href="${htmlEsc(h)}" target="_blank" rel="noopener" title="${htmlEsc(h)}">` +
+      `${htmlEsc(linkLabel(h) + (links.filter(g => linkLabel(g) === linkLabel(h)).length > 1 ? ` (${linkTail(h)})` : ""))}</a>`).join(" · ")}</div>` : "") +
     `<div class="pacts"><a href="index.html#q=${encodeURIComponent('"' + w.title.split(/[:.]/)[0].trim() + '"')}">Search the articles for this title</a> · ` +
     `<a href="${htmlEsc(report)}" target="_blank">Report an error</a></div>${variants}</div>` + groups.join("");
 }

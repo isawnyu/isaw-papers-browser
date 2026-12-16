@@ -465,6 +465,17 @@ def main():
         check("Almagest" in page.inner_text("#entview h2") and len(page.query_selector_all("#entview .pa")) >= 3
               and page.query_selector("#entview .pm a.go") is not None,
               "bibliography: a work shows each citing article, with the entry as written, linked to the full text")
+        page.goto("about:blank")
+        page.goto(bbase)
+        page.wait_for_timeout(500)
+        page.fill("#entfilter", "Decoding the ancient Greek astronomical calculator")
+        page.wait_for_timeout(200)
+        page.click("#ents a.ent >> nth=0")
+        page.wait_for_timeout(300)
+        live = [a.get_attribute("href") for a in page.query_selector_all("#entview .pm .x a:not(.go)")]
+        labels = [a.inner_text() for a in page.query_selector_all("#entview .pauth a")]
+        check(any(h.startswith("http://www.nature.com/") and not h.endswith(".") for h in live) and len(set(labels)) == len(labels),
+              "bibliography: web addresses in an entry are live links; links to the same site are told apart")
         n_all = len(page.query_selector_all("#ents a.ent"))
         page.fill("#entfilter", "")
         page.select_option("#kindsel", "e")

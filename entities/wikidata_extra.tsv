@@ -1,0 +1,10 @@
+# Wikidata entries used by entities/overrides.tsv that the cached Wikidata download does not hold
+# (it holds only entries found by name). Copied by hand from the sources given.
+# id	description	source
+Q140188	Greek astronomer and mathematician (c.310–c.230 BC)	https://www.wikidata.org/wiki/Q140188
+Q180109	ancient Greek geometer and astronomer noted for his writings on conic sections	https://openlibrary.org/works/OL246675A (its Wikidata id and description)
+Q41866	Eastern Roman Emperor who ruled from 527 to 565 (482-565)	https://www.wikidata.org/wiki/Q41866
+Q161853	ancient Greek mathematician and engineer	https://www.wikidata.org/wiki/Q161853
+Q39595	4th Pharaoh of Ptolemaic Egypt (r. 221–204 BC)	https://www.wikidata.org/wiki/Q39595
+Q184176	general of Alexander and founder of the Seleucid dynasty	https://www.wikidata.org/wiki/Q184176
+Q191324	period in the history of ancient Egypt between about 2000 BC and 1700 BC	https://www.wikidata.org/wiki/Q191324

@@ -5,7 +5,8 @@
 #   KIND<TAB>place<TAB>Name[<TAB>articles]        always mark it (it is then linked as usual)
 #   KIND<TAB>link<TAB>Name<TAB>id or -[<TAB>articles]  always mark it and link it to this entry (- : to none);
 #                                                 ids: Pleiades id or wd:Q… for places, Q… for people and events
-# A name may have several lines; a line limited to some articles comes before one for the whole journal.
+# Articles may also be single passages, as article.position (8.112). A name may have several lines; a line
+# limited to some articles or passages comes before one for the whole journal.
 # Modern places (a museum's city, a place of publication) are not ancient-world entities: list them by article.
 places	not-a-place	Ammon
 places	not-a-place	Saros
@@ -85,3 +86,92 @@ places	not-a-place	Augusta	13
 places	not-a-place	Paris	13,18-7,19,2,20-12,29-4,3,6,9
 places	not-a-place	La Rochelle	3
 people	link	Ptolemy	Q34943	3,11,17,24,27
+people	link	Hipparchus	Q159905	11,17,28
+people	link	Hipparchos	Q159905	4
+people	link	Dorotheus	Q921532	1,12
+people	link	Valens	Q1051470	1,12,24
+people	link	Valens	Q172471	14
+people	link	Aristarchus	Q140188	11
+people	link	Aristarchos	-	6
+people	link	Alexandros	-	6
+people	link	Alexander	Q8409	9,18-1,22-5
+people	link	Apollonius	Q180109	4,12
+people	not-a-place	Apollonios	17
+people	not-a-place	Ἀπολλώνιος	17
+people	not-a-place	Asclepius
+people	not-a-place	She
+people	link	Amenhotep	-	18-5
+people	link	Kallimachos	Q192417	20-9
+people	link	Constantine	Q8413	14,31
+people	link	Constantine	-	19
+people	link	Dioscorus	Q3656011	19
+people	link	Heliodorus	Q313011	18-7
+people	link	Heliodorus	-	24
+people	link	Hephaestio	Q1320609	1
+people	link	Hippolytus	Q207113	24
+people	link	Imhotep	Q131171	18-5
+people	link	John	Q2733634	18-1,18-11
+people	link	John	-	19
+people	link	John	Q328804	29-4
+people	link	Joseph	Q145746	18-1
+people	link	Moses	-	19
+people	link	Moses	Q9077	18-7
+people	link	Nektanebo II	Q313126	18-8
+people	link	Olympias	Q223134	18-7
+people	link	Polybius	Q131169	3
+people	link	Tiberius	Q1407	3
+places	link	Africa	981504	14
+places	not-a-place	Africa	20-5,20-7,8.112,8.174
+places	link	Asia	915832	7-8,22-6
+places	link	Asia	981509	29-3
+places	not-a-place	Europe	14,20-10,20-12,3,7-11,20-5,22-4
+places	link	Pella	491687	18-7
+places	link	Salamis	707617	2
+places	not-a-place	Thebes	22-1
+events	link	Iron Age	Q11764	20-3
+events	link	Isin-Larsa periods	Q13577667	18-4
+events	link	Roman Empire	Q2277
+people	link	Justinian	Q41866
+people	link	Caesar	Q1048	3,22-6
+people	not-a-place	Caesar	14
+people	link	Lucius	-	10,18-11
+people	link	Zhou	-	26
+people	link	Diphilos	-	16
+people	link	Athenogenes	-	22-7
+people	not-a-place	Fabian	26
+people	not-a-place	Yang	26
+people	link	Stephen	-	19
+people	link	Epiphanes	Q39957	2
+people	link	Philopator	Q39595	2
+people	link	Seleucus	Q184176	2
+people	link	Peisistratus	-	6
+people	link	Gallus	Q352506	14
+people	link	Thessalos	-	18-6
+people	link	Heron of Alexandria	Q161853
+people	not-a-place	Persephone
+people	not-a-place	Amun
+people	not-a-place	Nile
+people	link	Aurélien	Q46780	13
+people	link	Cato	Q180081	3
+people	link	Thrasyllus	-	1,12
+people	link	Timothy	-	18-5
+people	not-a-place	Cepheus	27
+people	link	Petosiris	-	1
+people	link	Serapion	-	12
+people	not-a-place	Regulus	12
+people	not-a-place	Marathus	2
+people	not-a-place	Kay	6
+people	link	Chrysis	-	20-3
+people	link	Lucius Appuleius	-	9
+people	link	Berenice	-	2
+people	link	Eurydice	-	2
+people	not-a-place	Syme	22-2
+people	link	Lysistrata	-	18-9
+people	not-a-place	Ibrahim	10
+people	link	Dioskourides	-	6
+people	not-a-place	Samuel	17
+people	not-a-place	Tang	29-4
+events	link	Middle Kingdom	Q191324
+events	link	Battle of Actium	Q160387
+events	link	Republic	Q17167	3,14
+events	link	Archaic Period	Q271834	18-10

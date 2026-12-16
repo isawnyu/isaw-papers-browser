@@ -64,10 +64,10 @@ def read_overrides(kind):
     return out
 
 
-def rule(overrides, name, aid):
-    """The correction for this name in this article, or None."""
+def rule(overrides, name, aid, uid=None):
+    """The correction for this name in this article (or this passage, "article.position"), or None."""
     from entities.text import fold
-    return next((r for r in overrides.get(fold(name), []) if r[2] is None or aid in r[2]), None)
+    return next((r for r in overrides.get(fold(name), []) if r[2] is None or aid in r[2] or uid in r[2]), None)
 
 
 def apply_overrides(rows, kind, thr):
@@ -75,7 +75,7 @@ def apply_overrides(rows, kind, thr):
     overrides = read_overrides(kind)
     by_aid = defaultdict(list)
     for r in rows:
-        o = rule(overrides, r["text"], r["aid"])
+        o = rule(overrides, r["text"], r["aid"], r["uid"])
         if o and o[0] == "not-a-place":
             r["p"] = 0.0
         elif o and o[0] in ("place", "link"):
@@ -126,7 +126,7 @@ def build(data, refresh=False):
     for aid, ms in by_aid.items():
         linking.link_article(ms, places, index, extra, ptext)
         for r in ms:
-            o = rule(overrides, r["text"], aid)
+            o = rule(overrides, r["text"], aid, r["uid"])
             if o and o[0] == "link" and o[1]:
                 r["link"] = o[1] if o[1] in places else None      # "-": a place, but no entry fits
             mentions.append(r)
@@ -159,7 +159,7 @@ def build(data, refresh=False):
         for aid, ms in by_aid.items():
             link(ms, aid)
             for r in ms:
-                o = rule(overrides, r["text"], aid)
+                o = rule(overrides, r["text"], aid, r["uid"])
                 if o and o[0] == "link" and o[1]:
                     r["link"] = None if o[1] == "-" else o[1]
                 mentions.append(r)
@@ -236,15 +236,37 @@ def model_dates():
     return out
 
 
+def fuller_label(forms):
+    """The most frequent form of a name, or, if the text also uses a fuller form containing it
+    ("Vettius Valens" for "Valens", "Alexander the Great" for "Alexander"), the most frequent fuller form."""
+    base = forms.most_common(1)[0][0]
+    fuller = [(n, len(f), f) for f, n in forms.items() if f != base and (f.startswith(base + " ") or f.endswith(" " + base))]
+    return max(fuller)[2] if fuller else base
+
+
+def wikidata_extra():
+    """entities/wikidata_extra.tsv: Wikidata id -> description, for entries the overrides link to by hand."""
+    f = HERE / "entities" / "wikidata_extra.tsv"
+    out = {}
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                p = line.split("\t")
+                out[p[0]] = p[1] if len(p) > 1 else ""
+    return out
+
+
 def assemble_pe(kind, mentions, wd, periods=None):
     """periods: the PeriodO index, which dates events and periods that Wikidata does not."""
     from entities import periodo
     items = {h["q"]: h for v in wd.values() for h in v.get("ancient", [])}
+    for q, desc in wikidata_extra().items():      # entries named in overrides.tsv but not found by name
+        items.setdefault(q, {"q": q, "desc": desc})
     groups, order = _group(mentions, kind)
     entities = []
     for eid in order:
         ms = groups[eid]
-        e = {"id": eid, "label": Counter(r["text"] for r in ms).most_common(1)[0][0]}
+        e = {"id": eid, "label": fuller_label(Counter(r["text"] for r in ms))}
         h = items.get(eid)
         if h:
             e["uri"] = f"https://www.wikidata.org/wiki/{eid}"

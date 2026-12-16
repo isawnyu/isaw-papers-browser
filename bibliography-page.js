@@ -27,7 +27,7 @@ if (!B || B.data_version !== IPB.D.version || !Array.isArray(B.works)) {
   $("entstatus").textContent = "The bibliography index (bibliography.js) is missing or was built from another version of the search index; rebuild it with build_bibliography.py.";
   return;
 }
-const {ARTS, BY_ID, BY_UID, fullHref, htmlEsc} = IPB;
+const {ARTS, BY_ID, BY_UID, fullHref, htmlEsc, goLink} = IPB;
 const WORKS = B.works, BY_WID = new Map(WORKS.map(w => [w.id, w]));
 const PEOPLE = B.people, BY_PKEY = new Map(PEOPLE.map(p => [p.key, p]));
 const fold = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -149,9 +149,9 @@ function renderWork(w) {
     return `<section class="pa"><div class="art"><span class="num">ISAW Papers ${htmlEsc(a.id)}${a.year ? ` (${htmlEsc(a.year)})` : ""}</span>` +
       `<div class="ttl">${htmlEsc(a.title)}</div></div>` + list.map(({u, e}) => {
         const href = a.full ? htmlEsc(fullHref(u)) : "";
-        return `<div class="pm"><div class="h">${href ? `<a href="${href}" target="_blank" title="Read the bibliography at this entry">Bibliography${u.anchor ? " · " + htmlEsc(u.anchor) : ""}</a>` : "Bibliography"}` +
+        return `<div class="pm"><div class="h">${href ? `<a href="${href}" target="_blank" title="Go to the article at this entry">Bibliography${u.anchor ? " · " + htmlEsc(u.anchor) : ""}</a>` : "Bibliography"}` +
           (e.cite_key ? ` <span>cited as ${htmlEsc(e.cite_key)}</span>` : "") + `</div>` +
-          `<div class="x">${linkify(u.text)}${href ? ` <a class="go" href="${href}" target="_blank">Read full text&nbsp;→</a>` : ""}</div></div>`;
+          `<div class="x">${linkify(u.text)}${href ? " " + goLink(href) : ""}</div></div>`;
       }).join("") + `</section>`;
   });
   const people = w.people.map(({p, roles}) => `<a href="${hrefPerson(p)}">${htmlEsc(p.name)}</a>${roles.includes("editor") && !roles.includes("author") ? " (ed.)" : ""}`);
@@ -187,7 +187,7 @@ function renderStart() {
   const nArts = new Set(WORKS.flatMap(w => w.articles)).size, nEntries = WORKS.reduce((s, w) => s + w.entries.length, 0);
   $("entview").innerHTML = `<div class="intro"><p>${WORKS.length.toLocaleString()} works cited in the bibliographies of ${plural(nArts, "article")} ` +
     `(${nEntries.toLocaleString()} distinct entries), by ${PEOPLE.length.toLocaleString()} authors and editors. ` +
-    `Choose one to see the articles that cite it, each with the entry as the article wrote it, linked to the full text.</p>` +
+    `Choose one to see the articles that cite it, each with the entry as the article wrote it, linked to that entry in the article.</p>` +
     `<p class="hint">The kinds (modern scholarship, editions and translations of ancient texts, reference works and corpora, digital resources) ` +
     `can be chosen under the list. Citations in the text of the articles are not linked yet: only the bibliographies are read.</p></div>`;
 }

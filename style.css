@@ -56,7 +56,8 @@ code{background:#eee;padding:0 3px;border-radius:3px}
 .u .x{font:15.5px/1.55 Georgia,"Times New Roman",serif}
 .u a{color:var(--accent);text-decoration:none}.u a:hover{text-decoration:underline}
 mark{background:var(--hl);padding:0 1px;border-radius:2px}
-.u a.go{font:12.5px sans-serif;white-space:nowrap;margin-left:6px}
+a.go{font:12.5px sans-serif;white-space:nowrap;margin-left:6px;color:var(--accent);text-decoration:none}a.go:hover{text-decoration:underline}
+svg.ext{display:inline-block;vertical-align:-1px;margin-left:3px}
 .more{cursor:pointer;color:var(--accent);font:12px sans-serif;margin-left:4px;border:0;background:none;padding:0}
 button.load{margin:16px 0;padding:8px 16px;font-size:14px;cursor:pointer}
 .empty{color:var(--muted);padding:30px 0}

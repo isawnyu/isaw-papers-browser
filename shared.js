@@ -13,7 +13,7 @@ window.IPB = (() => {
   const htmlEsc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 
   // Articles, and their passages with uids "articleId.position" (as in build_related.py),
-  // in document order. a.full is where "Read full text" goes: the handle (persistent; it
+  // in document order. a.full is where "Go to article" goes: the handle (persistent; it
   // redirects to AWDL and keeps a #fragment), else the AWDL page (issue 7 contributions
   // have no handles yet).
   const ARTS = D.articles;
@@ -61,5 +61,25 @@ window.IPB = (() => {
   const fullHref = u => ARTS[u.a].full + (u.anchor ? "#" + encodeURIComponent(u.anchor) : ""); // the article at this passage
   const where = u => u.anchor ? "¶ " + htmlEsc(u.anchor) : "article";                          // HTML
 
-  return {D, ARTS, BY_ID, BY_UID, REL, ENT, BIB, cfOf, entitiesOf, workOf, fullHref, where, htmlEsc};
+  // The link from a passage or article to the published article (href already escaped), the same on every page:
+  // "Go to article" with an external-link icon; it opens in a new tab.
+  const EXT_ICON = `<svg class="ext" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M5 2.5H2.5v7h7V7M7 1.5h3.5V5M10.5 1.5 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const goLink = (href, cls = "go") =>
+    `<a class="${cls}" href="${href}" target="_blank" rel="noopener" title="Open the published article at this point (new tab)">Go to article${EXT_ICON}</a>`;
+
+  // A cut passage with "[more]"/"[less]" to show the whole of it (both as html); the uncut passage as is.
+  // Must sit directly inside its container. Pages that rebuild the text themselves (app.js) use their own button.more.
+  const moreText = (cut, whole) => cut === whole ? whole :
+    `<span class="xs">${cut}</span><span class="xf" hidden>${whole}</span><button type="button" class="more" data-swap aria-expanded="false">[more]</button>`;
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button.more[data-swap]");
+    if (!b) return;
+    const open = b.getAttribute("aria-expanded") !== "true", box = b.parentElement;
+    box.querySelector(":scope > .xs").hidden = open;
+    box.querySelector(":scope > .xf").hidden = !open;
+    b.setAttribute("aria-expanded", String(open));
+    b.textContent = open ? "[less]" : "[more]";
+  });
+
+  return {D, ARTS, BY_ID, BY_UID, REL, ENT, BIB, cfOf, entitiesOf, workOf, fullHref, where, htmlEsc, goLink, moreText};
 })();

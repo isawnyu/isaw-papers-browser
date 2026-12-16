@@ -16,7 +16,7 @@ const IPB = window.IPB;
 const netStatus = document.getElementById("netstatus");
 if (!IPB) { netStatus.textContent = "The search index (data.js) could not be loaded."; return; }
 if (!IPB.REL) { netStatus.textContent = "The cf. index (related.js) is missing or out of date, so there is no network to show."; return; }
-const {ARTS, BY_ID, BY_UID, REL, fullHref, where, htmlEsc} = IPB;
+const {ARTS, BY_ID, BY_UID, REL, fullHref, where, htmlEsc, goLink, moreText} = IPB;
 const $ = id => document.getElementById(id);
 
 // ---------- config
@@ -288,8 +288,8 @@ function passageBlock(uid, full) {
   const u = BY_UID.get(uid), a = artOf(uid);
   return `<div class="ps"><div class="dnum">${swatch(uid)}ISAW Papers ${htmlEsc(a.id)}${a.year ? ` (${htmlEsc(a.year)})` : ""} · ${where(u)}</div>` +
     `<h2>${htmlEsc(a.title)}</h2><div class="dmeta">${htmlEsc(a.authors.join("; "))}${u.section ? " · " + htmlEsc(u.section) : ""}</div>` +
-    `<div class="pstext">${htmlEsc(full ? u.text : snip(u.text, 600))}</div>` +
-    (a.full ? `<a href="${htmlEsc(fullHref(u))}" target="_blank">Read full text →</a>` : "") + `</div>`;
+    `<div class="pstext">${full ? htmlEsc(u.text) : moreText(htmlEsc(snip(u.text, 600)), htmlEsc(u.text))}</div>` +
+    (a.full ? goLink(htmlEsc(fullHref(u)), "") : "") + `</div>`;
 }
 function renderPanel() {
   const box = $("detail");

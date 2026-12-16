@@ -32,7 +32,7 @@ if (!E || E.data_version !== IPB.D.version || !E.mentions || !E.places) {
   $("entstatus").textContent = "The entities index (entities.js) is missing or was built from another version of the search index; rebuild it with build_entities.py.";
   return;
 }
-const {ARTS, BY_ID, BY_UID, fullHref, where, htmlEsc} = IPB;
+const {ARTS, BY_ID, BY_UID, fullHref, where, htmlEsc, goLink, moreText} = IPB;
 const KIND = Object.fromEntries(KINDS.map(k => [k.key, k]));
 const TABS = [...KINDS, {key: "network", tab: "Network"}];   // the kinds, then the network of all three
 const ENT = {}, BY_EID = new Map(), LISTED = {};   // ENT[kind][i]; BY_EID: "kind:id" -> entity
@@ -176,7 +176,9 @@ function snippet(m) {
   const t = m.u.text, a = Math.max(0, m.s - SNIP / 2), b = Math.min(t.length, m.e + SNIP / 2);
   const cut = i => { const j = t.indexOf(" ", i); return j < 0 ? i : j; };
   const s = a > 0 ? cut(a) + 1 : 0, e = b < t.length ? cut(b) : t.length;
-  return (s > 0 ? "… " : "") + htmlEsc(t.slice(s, m.s)) + `<mark>${htmlEsc(t.slice(m.s, m.e))}</mark>` + htmlEsc(t.slice(m.e, e)) + (e < t.length ? " …" : "");
+  const marked = (s, e) => htmlEsc(t.slice(s, m.s)) + `<mark>${htmlEsc(t.slice(m.s, m.e))}</mark>` + htmlEsc(t.slice(m.e, e));
+  if (s === 0 && e === t.length) return marked(0, t.length);
+  return moreText((s > 0 ? "… " : "") + marked(s, e) + (e < t.length ? " …" : ""), marked(0, t.length));
 }
 // Entities of any kind named in the same passages, most distinctive first (shared passages / √(passages of each)).
 function namedWith(x) {
@@ -203,10 +205,10 @@ function renderEntity(x) {
       const href = a.full ? htmlEsc(m.u.title ? a.full : fullHref(m.u)) : "";
       const loc = m.u.title ? "title" : where(m.u);
       cards.push(`<div class="pm${m.conf < LESS_SURE ? " unsure" : ""}"${cards.length >= PER_ARTICLE ? " hidden" : ""}>` +
-        `<div class="h">${href ? `<a href="${href}" target="_blank" title="Read the full text at this passage">${loc}</a>` : loc}` +
+        `<div class="h">${href ? `<a href="${href}" target="_blank" title="Go to the article at this passage">${loc}</a>` : loc}` +
         (m.u.section ? ` <span>${htmlEsc(m.u.section)}</span>` : "") +
         (m.conf < LESS_SURE ? ` <span class="lsure" title="The method is less sure of this one (${m.conf}%)">less certain</span>` : "") + `</div>` +
-        `<div class="x">${snippet(m)}${href ? ` <a class="go" href="${href}" target="_blank">Read full text&nbsp;→</a>` : ""}</div></div>`);
+        `<div class="x">${snippet(m)}${href ? " " + goLink(href) : ""}</div></div>`);
     }
     const more = cards.length > PER_ARTICLE ? `<button type="button" class="showall">Show all ${cards.length} passages</button>` : "";
     return `<section class="pa"><div class="art"><span class="num">ISAW Papers ${htmlEsc(a.id)}${a.year ? ` (${htmlEsc(a.year)})` : ""} · ${plural(cards.length, "passage")}</span>` +
@@ -237,7 +239,7 @@ function renderStart() {
   const k = KIND[kind], n = new Set(LISTED[kind].flatMap(x => [...x.arts.keys()])).size;
   const count = LISTED[kind].length;
   $("entview").innerHTML = `<div class="intro"><p>${count.toLocaleString()} ${count === 1 ? k.one : k.many} named in ${plural(n, "article")}. ` +
-    `Choose one${kind === "places" ? " from the list or the map" : ""} to see every passage that names it, each linked to the full text.</p>` +
+    `Choose one${kind === "places" ? " from the list or the map" : ""} to see every passage that names it, each linked to its place in the article.</p>` +
     (kind === "places" ? `<p class="hint">Places are linked to <a href="https://pleiades.stoa.org">Pleiades</a> where they are known in antiquity, otherwise to <a href="https://www.wikidata.org">Wikidata</a>. Dot size: number of articles; grey dots: places Pleiades does not have.</p>`
       : `<p class="hint">${k.tab} are linked to <a href="https://www.wikidata.org">Wikidata</a> where the name points to one entry; otherwise the name is listed as written.</p>`) + `</div>`;
 }
@@ -453,20 +455,24 @@ function markedPassage(u, xs) {
     if (a > 0) a = t.indexOf(" ", a) + 1;
     if (b < t.length) { const j = t.indexOf(" ", b); b = j < 0 ? t.length : j; }
   }
-  let out = "", i = a;
-  for (const [s, e] of rs) {
-    if (s < i || e > b) continue;
-    out += htmlEsc(t.slice(i, s)) + `<mark>${htmlEsc(t.slice(s, e))}</mark>`;
-    i = e;
-  }
-  return (a > 0 ? "… " : "") + out + htmlEsc(t.slice(i, b)) + (b < t.length ? " …" : "");
+  const marked = (a, b) => {
+    let out = "", i = a;
+    for (const [s, e] of rs) {
+      if (s < i || e > b) continue;
+      out += htmlEsc(t.slice(i, s)) + `<mark>${htmlEsc(t.slice(s, e))}</mark>`;
+      i = e;
+    }
+    return out + htmlEsc(t.slice(i, b));
+  };
+  if (a === 0 && b === t.length) return marked(0, t.length);
+  return moreText((a > 0 ? "… " : "") + marked(a, b) + (b < t.length ? " …" : ""), marked(0, t.length));
 }
 function passageCard(u, xs, hidden) {
   const a = ARTS[u.a], href = a.full ? htmlEsc(u.title ? a.full : fullHref(u)) : "", loc = u.title ? "title" : where(u);
   return `<div class="pm"${hidden ? " hidden" : ""}><div class="h"><span>ISAW Papers ${htmlEsc(a.id)}</span>` +
-    `${href ? `<a href="${href}" target="_blank" title="Read the full text at this passage">${loc}</a>` : loc}` +
+    `${href ? `<a href="${href}" target="_blank" title="Go to the article at this passage">${loc}</a>` : loc}` +
     (u.section ? ` <span>${htmlEsc(u.section)}</span>` : "") + `</div>` +
-    `<div class="x">${markedPassage(u, xs)}${href ? ` <a class="go" href="${href}" target="_blank">Read full text&nbsp;→</a>` : ""}</div></div>`;
+    `<div class="x">${markedPassage(u, xs)}${href ? " " + goLink(href) : ""}</div></div>`;
 }
 const entLink = x => `<a href="${hrefFor(x)}" class="w-${x.kind}">${htmlEsc(x.label)}</a>`;
 function renderNetPanel() {

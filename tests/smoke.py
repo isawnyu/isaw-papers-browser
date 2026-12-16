@@ -71,15 +71,15 @@ def main():
         check(n_passages() >= 1 and len(page.query_selector_all("mark")) >= 2, "AND search highlights both terms")
         href = page.get_attribute(".u a.go", "href") or ""
         check((href.startswith("https://hdl.handle.net/2333.1/") or href.startswith("https://awdl.dlib.nyu.edu/isaw/isaw-papers/7-"))
-              and "#" in href and page.inner_text(".u a.go").startswith("Read full text"),
-              "passages link to the full text at the passage, through the handle")
+              and "#" in href and page.inner_text(".u a.go").strip() == "Go to article" and page.query_selector(".u a.go svg.ext") is not None,
+              "passages link to the article at the passage ([Go to article] with the external-link icon), through the handle")
 
         check("AWDL" not in page.inner_text("body"), "the interface never shows the name AWDL")
         go("#q=triplicity")  # articles with handles of their own
         hrefs = [x.get_attribute("href") for x in page.query_selector_all(".art .meta a")]
         check(hrefs and all(h.startswith("https://hdl.handle.net/2333.1/") for h in hrefs)
-              and all(x.inner_text() == "Read full text" for x in page.query_selector_all(".art .meta a")),
-              "article headings have one 'Read full text' link, to the handle")
+              and all(x.inner_text().strip() == "Go to article" for x in page.query_selector_all(".art .meta a")),
+              "article headings have one 'Go to article' link, to the handle")
         go("#q=Kansa")
         check(page.get_attribute(".art .meta a", "href") == "https://awdl.dlib.nyu.edu/isaw/isaw-papers/7-10/",
               "an article without its own handle links to its AWDL page")
@@ -141,7 +141,7 @@ def main():
             unit.query_selector("button.more").click()
             btn = unit.query_selector("button.more")
             check(btn is not None and btn.inner_text() == "[less]" and unit.query_selector("a.go") is not None
-                  and len(unit.inner_text()) > len(snippet), "[more] expands and keeps the 'Read full text' link")
+                  and len(unit.inner_text()) > len(snippet), "[more] expands and keeps the 'Go to article' link")
             btn.click()
             check(unit.inner_text() == snippet, "[less] collapses back to the snippet")
 
@@ -299,7 +299,7 @@ def main():
               "network: focusing a passage with the keyboard shows it in the panel")
         net.click("g.link line.hit >> nth=0", force=True)
         net.wait_for_timeout(400)
-        fulls = [a.get_attribute("href") for a in net.query_selector_all('#detail a:text-matches("^Read full text")')]
+        fulls = [a.get_attribute("href") for a in net.query_selector_all('#detail a:text-matches("^Go to article")')]
         check("~" in net.url and len(net.query_selector_all("#detail .ps")) == 2 and len(fulls) == 2 and all("#" in h for h in fulls),
               "network: clicking a line compares the two passages, each linked to its full text")
         url = net.url
@@ -337,6 +337,14 @@ def main():
               and "pleiades.stoa.org/places/570182" in (ent.get_attribute("#entview .pauth a", "href") or "")
               and ent.query_selector("#map circle.dot.sel") is not None,
               "places: a place shows its passages (mention marked, full text at the passage), its Pleiades link, and its dot")
+        cut = ent.query_selector("#entview .pm .x:has(button.more)")
+        if cut:
+            before = cut.inner_text(); cut.query_selector("button.more").click()
+            opened = cut.inner_text(); b = cut.query_selector("button.more")
+            ok = b.inner_text() == "[less]" and len(opened) > len(before) and cut.query_selector("a.go") is not None
+            b.click()
+            ok = ok and cut.inner_text() == before
+        check(cut is not None and ok, "places: a cut passage has [more]/[less], keeping 'Go to article'")
         ent.goto("about:blank")
         ent.goto(ebase + "#k=people")
         ent.wait_for_timeout(600)

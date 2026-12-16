@@ -10,7 +10,7 @@
 
 const IPB = window.IPB;
 if (!IPB) return; // data.js did not load; index.html shows a fallback message
-const {D, ARTS, BY_ID, BY_UID, REL, cfOf, entitiesOf, workOf, fullHref, where, htmlEsc} = IPB;
+const {D, ARTS, BY_ID, BY_UID, REL, cfOf, entitiesOf, workOf, fullHref, where, htmlEsc, goLink, moreText} = IPB;
 
 // ---------- config
 const KINDS = ["title", "author", "abstract", "body", "note", "bibliography", "caption", "table"];
@@ -194,7 +194,7 @@ function highlight(text, regs, maxLen, cls = "") {
 function artHead(a, n) {
   const who = a.authors.length ? htmlEsc(a.authors.join("; ")) : "";
   const links = [];
-  if (a.full) links.push(`<a class="fulltext" href="${htmlEsc(a.full)}" target="_blank">Read full text</a>`);
+  if (a.full) links.push(goLink(htmlEsc(a.full), "fulltext"));
   const label = `ISAW Papers ${htmlEsc(a.id)}${a.year ? ` (${htmlEsc(a.year)})` : ""}${a.published ? "" : " · unpublished"}` +
     (n ? ` · ${n} match${n === 1 ? "" : "es"}` : "");
   return `<div class="art"><span class="num">${label}</span>
@@ -209,8 +209,8 @@ function passageCard(u, opts) {
   const a = ARTS[u.a];
   const hl = highlight(u.text, opts.regs || [], opts.max, opts.mark);
   const href = a.full ? htmlEsc(fullHref(u)) : "";
-  const loc = href ? `<a href="${href}" target="_blank" title="Read the full text at this passage">${where(u)}</a>` : `<span>${where(u)}</span>`;
-  const go = href ? ` <a class="go" href="${href}" target="_blank">Read full text&nbsp;→</a>` : "";
+  const loc = href ? `<a href="${href}" target="_blank" title="Go to the article at this passage">${where(u)}</a>` : `<span>${where(u)}</span>`;
+  const go = href ? " " + goLink(href) : "";
   const cf = cfOf(u);
   const cfBtn = cf.length
     ? `<button type="button" class="cfbtn" aria-expanded="false" title="Similar passages in other articles" aria-label="${cf.length} similar passages in other articles">cf. ${cf.length}</button>` : "";
@@ -248,10 +248,10 @@ function cfList(u, base) {
     const onTrail = base.includes(uid);
     const why = terms.length ? `shared: ${terms.map(htmlEsc).join(", ")}` : "similar idea, different words";
     return `<li class="cf" data-uid="${htmlEsc(uid)}"><div class="cfhead"><b>${htmlEsc(a.id)}</b> ${htmlEsc(a.title)} · ${where(v)}</div>` +
-      `<div class="cftext">${highlight(v.text, termRegs(terms), CF_SNIPPET, "shared").html}</div>` +
+      `<div class="cftext">${moreText(highlight(v.text, termRegs(terms), CF_SNIPPET, "shared").html, highlight(v.text, termRegs(terms), 0, "shared").html)}</div>` +
       `<div class="cfmeta"><span>${why}</span>` +
       (onTrail ? `<span>on this trail</span>` : `<a class="follow" href="${htmlEsc(hrefFor([...base, uid]))}">follow trail →</a>`) +
-      (a.full ? `<a href="${htmlEsc(fullHref(v))}" target="_blank">Read full text</a>` : "") + `</div></li>`;
+      (a.full ? goLink(htmlEsc(fullHref(v)), "") : "") + `</div></li>`;
   });
   const marked = cfOf(u).some(c => c[2].length);
   return `<div class="cfwrap"><p class="cfkey">Similar passages in other articles.` +
@@ -261,8 +261,8 @@ function cfList(u, base) {
 
 // Delegated clicks inside #results: "[more]"/"[less]" and cf. toggles.
 $("results").addEventListener("click", e => {
-  const more = e.target.closest("button.more");
-  if (more) { // toggle between the snippet and the whole passage, keeping the "Read full text" link
+  const more = e.target.closest("button.more:not([data-swap])");
+  if (more) { // toggle between the snippet and the whole passage, keeping the "Go to article" link
     const card = more.closest(".u"), x = card.querySelector(".x"), go = x.querySelector("a.go");
     const full = more.getAttribute("aria-expanded") !== "true";
     x.innerHTML = highlight(card._unit.text, card._regs || [], full ? 0 : SNIPPET, card._mark).html +

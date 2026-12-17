@@ -97,18 +97,19 @@ function renderList() {
   if (kind === "network") return renderNetList();
   const q = fold($("entfilter").value.trim());
   const list = LISTED[kind].filter(x => !q || fold(x.label).includes(q) || (x.title && fold(x.title).includes(q)));
-  // chronological order: events and periods only (an option added and removed, since Safari ignores hidden options)
-  if (kind === "events" && !DATE_OPT.parentNode) $("entsort").append(DATE_OPT);
-  if (kind !== "events" && DATE_OPT.parentNode) DATE_OPT.remove();
+  // chronological order: people and events (an option added and removed, since Safari ignores hidden options)
+  const dated = kind === "events" || kind === "people";
+  if (dated && !DATE_OPT.parentNode) $("entsort").append(DATE_OPT);
+  if (!dated && DATE_OPT.parentNode) DATE_OPT.remove();
   const by = $("entsort").value = SORT[kind];
   if (by === "az") list.sort((a, b) => a.label.localeCompare(b.label));
-  // by start, then end; undated last, A–Z
+  // by start (people: birth, or death where only that is known), then end; undated last, A–Z
   if (by === "date") list.sort((a, b) => (start(a) ?? Infinity) - (start(b) ?? Infinity) || (end(a) ?? Infinity) - (end(b) ?? Infinity) ||
                                          a.label.localeCompare(b.label));
   $("entfilter").placeholder = `Filter ${KIND[kind].many}`;
   $("ents").innerHTML = list.map(x =>
     `<a class="ent${x === selected ? " sel" : ""}" href="${hrefFor(x)}" title="${htmlEsc(x.desc || x.title || x.label)}">` +
-    `<span class="t">${htmlEsc(x.label)}${by === "date" && start(x) != null ? ` <span class="d">${htmlEsc(year(start(x)))}</span>` : ""}</span>` +
+    `<span class="t">${htmlEsc(x.label)}${by === "date" && start(x) != null ? ` <span class="d">${x.kind === "people" && x.dates[0] == null ? "d. " : ""}${htmlEsc(year(start(x)))}</span>` : ""}</span>` +
     `<span class="c" title="${plural(x.arts.size, "article")}">${x.arts.size}</span></a>`).join("") ||
     `<p class="none">Nothing matches.</p>`;
 }

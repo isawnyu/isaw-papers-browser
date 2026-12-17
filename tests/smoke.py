@@ -387,6 +387,14 @@ def main():
             return [...document.querySelectorAll('#map circle.dot')].filter(c => { const r = c.getBoundingClientRect();
               return r.right < b.left - 1 || r.left > b.right + 1 || r.bottom < b.top - 1 || r.top > b.bottom + 1; }).length; }""")
         check(out == 0, "places: 'Whole map' shows every place, China and the Americas too")
+        ent.goto(ebase + "#k=people"); ent.wait_for_timeout(300)
+        ent.select_option("#entsort", "date"); ent.wait_for_timeout(200)
+        yrs = ent.eval_on_selector_all("#ents a.ent .d", "ds => ds.map(d => d.textContent)")
+        def num(t):
+            v = int(t.replace("d. ", "").split()[0]); return -v if "BCE" in t else v
+        check(len(yrs) > 150 and all(num(a) <= num(b) for a, b in zip(yrs, yrs[1:])),
+              f"people: Date sort lists the {len(yrs)} dated people in order, undated after")
+        ent.goto(ebase + "#k=places"); ent.wait_for_timeout(300)
         tiles = {}
         for k in ("hillshade", "satellite", "outline"):
             ent.click(f'#mapbase button[data-base="{k}"]'); ent.wait_for_timeout(100)

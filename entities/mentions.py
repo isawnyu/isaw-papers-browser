@@ -7,6 +7,7 @@ E=load('entities.js'); D=load('data.js')
 T={}
 for a in D['articles']:
     for i,u in enumerate(a['units']): T[f"{a['id']}.{i}"]=u[3]
+    T[f"{a['id']}.title"]=a['title']
 kind,eid=sys.argv[1],sys.argv[2]; arts=set(sys.argv[3].split(',')) if len(sys.argv)>3 else None
 i=[k for k,x in enumerate(E[kind]) if x['id']==eid][0]
 for uid,ms in E['mentions'][kind].items():

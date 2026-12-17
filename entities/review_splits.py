@@ -8,6 +8,7 @@ E=load('entities.js'); D=load('data.js')
 T={}
 for a in D['articles']:
     for i,u in enumerate(a['units']): T[f"{a['id']}.{i}"]=u[3]
+    T[f"{a['id']}.title"]=a['title']
 def norm(s):
     s=unicodedata.normalize('NFKD',s.lower()); s=''.join(c for c in s if not unicodedata.combining(c))
     s=re.sub(r"^the ","",s); s=re.sub(r"[^a-z0-9 ]","",s)

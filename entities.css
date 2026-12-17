@@ -42,6 +42,17 @@ body.ent:not([data-kind="places"]) .mapwrap{display:none}
 #maptip{position:absolute;z-index:5;max-width:300px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:6px 9px;font-size:12.5px;pointer-events:none}
 #maptip[hidden]{display:none}
 #maptip span{color:var(--muted)}
+#map[data-base="hillshade"] .tiles{mix-blend-mode:multiply}
+#map[data-base="satellite"] .land{stroke:none}
+#map[data-base="satellite"] .dot:not(.sel):not(.near){fill:#fff;fill-opacity:.75;stroke:#1d1d1b}
+#map[data-base="satellite"] .dot.faded{fill-opacity:.3}
+#mapbase{position:absolute;left:8px;top:8px;display:flex;font:12px sans-serif;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+#mapbase button{font:inherit;color:var(--accent);background:#fff;border:0;border-left:1px solid var(--line);padding:2px 8px;cursor:pointer}
+#mapbase button:first-child{border-left:0}
+#mapbase button[aria-pressed="true"]{background:var(--accent);color:#fff}
+#mapcredit{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 120px);font:11px/1.3 sans-serif;color:#333;background:rgba(255,255,255,.85);border-radius:3px;padding:2px 6px}
+#mapcredit[hidden]{display:none}
+#mapcredit a{color:inherit}
 #mapfit{position:absolute;right:8px;bottom:8px;font:12px sans-serif;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:4px;padding:2px 8px;cursor:pointer}
 .intro .hint{font:13px/1.5 sans-serif;color:var(--muted)}
 .phead{margin:14px 0 4px}

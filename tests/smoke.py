@@ -387,6 +387,16 @@ def main():
             return [...document.querySelectorAll('#map circle.dot')].filter(c => { const r = c.getBoundingClientRect();
               return r.right < b.left - 1 || r.left > b.right + 1 || r.bottom < b.top - 1 || r.top > b.bottom + 1; }).length; }""")
         check(out == 0, "places: 'Whole map' shows every place, China and the Americas too")
+        tiles = {}
+        for k in ("hillshade", "satellite", "outline"):
+            ent.click(f'#mapbase button[data-base="{k}"]'); ent.wait_for_timeout(100)
+            tiles[k] = (ent.evaluate("document.querySelectorAll('#map g.tiles image').length"),
+                        ent.evaluate("!document.querySelector('#mapcredit').hidden"),
+                        ent.get_attribute(f'#mapbase button[data-base="{k}"]', "aria-pressed"))
+        check(tiles["hillshade"][0] > 0 and tiles["satellite"][0] > 0 and tiles["outline"][0] == 0
+              and tiles["hillshade"][1] and tiles["satellite"][1] and not tiles["outline"][1]
+              and all(v[2] == "true" for v in tiles.values()),
+              f"places: map background switches between outline, hillshade and satellite, with the credit ({tiles})")
         page.goto("about:blank")
         page.goto(base + "#q=Actium")
         page.wait_for_timeout(500)

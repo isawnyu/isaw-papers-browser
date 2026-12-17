@@ -16,6 +16,16 @@ const KINDS = [                              // tab order; the first is the defa
 ];
 const MAP_EXTENT = [[-10, 22], [58, 48]];   // initial map view: the Mediterranean and the Near East (lon, lat)
 const PLACE_ZOOM = 5;                        // map zoom when a place is selected
+// Background layers under the dots: web-map tiles (Web Mercator, like the map's own projection), drawn to match it.
+const BASES = {
+  outline: {label: "Outline"},
+  hillshade: {label: "Hillshade", max: 13,
+    url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/${z}/${y}/${x}`,
+    credit: `Hillshade: <a href="https://www.arcgis.com/home/item.html?id=1b243539f4514b6ba35e7d995890db1d">Esri World Hillshade</a> (Esri, USGS, NGA, NASA, CGIAR and others)`},
+  satellite: {label: "Satellite", max: 14,
+    url: (z, x, y) => `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${y}/${x}.jpg`,
+    credit: `<a href="https://s2maps.eu">Sentinel-2 cloudless - https://s2maps.eu</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017), CC BY 4.0`},
+};
 const LESS_SURE = 70;                        // mentions below this confidence (%) are marked "less certain"
 const SNIP = 260;                            // characters of context shown around a mention
 const PER_ARTICLE = 12;                      // passages shown per article before "show all"
@@ -108,6 +118,7 @@ const svg = d3.select("#map"), gRoot = svg.append("g");
 const projection = d3.geoMercator();   // true shapes at every latitude, as in web maps
 const path = d3.geoPath(projection);
 const gLand = gRoot.append("path").attr("class", "land");
+const gTiles = gRoot.append("g").attr("class", "tiles");   // between land and dots (hillshade is multiplied onto land and sea)
 const gDots = gRoot.append("g");
 const MAPPED = LISTED.places.filter(p => p.lat != null);
 let zoomK = 1;
@@ -115,6 +126,7 @@ const radius = p => (2 + Math.sqrt(p.arts.size) * 1.6) * (p === selected ? 1.6 :
 const zoom = d3.zoom().scaleExtent([0.05, 60]).on("zoom", e => {
   zoomK = e.transform.k;
   gRoot.attr("transform", e.transform);
+  drawTiles(e.transform);
   gLand.attr("stroke-width", 0.6 / zoomK);
   gDots.selectAll("circle").attr("r", radius).attr("stroke-width", 1.2 / zoomK);
 });
@@ -126,8 +138,43 @@ function sizeMap() {
   projection.fitExtent([[8, 8], [w - 8, h - 8]], {type: "MultiPoint", coordinates: MAP_EXTENT});
   gLand.attr("d", path(window.ISAW_LAND || {type: "MultiPolygon", coordinates: []}));
   gDots.selectAll("circle").attr("cx", p => projection([p.lon, p.lat])[0]).attr("cy", p => projection([p.lon, p.lat])[1]);
+  mapW = w; mapH = h;
+  drawTiles(d3.zoomTransform(svg.node()));
   return [w, h];
 }
+
+// Tiles: the projection maps longitude λ (radians) to tx + s·λ, so at zoom k the whole world is 2π·s·k pixels wide;
+// pick the tile level nearest that size (up to the layer's last level, then enlarge), find the tiles on screen, and
+// place them in the zoomed group's own coordinates (screen position minus the zoom's offset, divided by its scale).
+let base = "outline", mapW = 0, mapH = 0;
+try { if (BASES[localStorage.getItem("ipb-map-base")]) base = localStorage.getItem("ipb-map-base"); } catch (e) {}
+function drawTiles(t) {
+  const b = BASES[base];
+  if (!b.url || !mapW) { gTiles.selectAll("image").remove(); return; }
+  const s = projection.scale(), [tx, ty] = projection.translate(), world = 2 * Math.PI * s * t.k;
+  const z = Math.max(0, Math.min(b.max, Math.round(Math.log2(world / 256)))), n = 2 ** z, ts = world / n;
+  const ox = t.x + t.k * (tx - Math.PI * s), oy = t.y + t.k * (ty - Math.PI * s);   // screen position of the world's top-left
+  const tiles = [];
+  for (let y = Math.max(0, Math.floor(-oy / ts)); y <= Math.min(n - 1, Math.floor((mapH - oy) / ts)); y++)
+    for (let x = Math.floor(-ox / ts); x <= Math.floor((mapW - ox) / ts); x++)
+      tiles.push({key: `${z}/${x}/${y}`, url: b.url(z, ((x % n) + n) % n, y), x: (ox + x * ts - t.x) / t.k, y: (oy + y * ts - t.y) / t.k});
+  gTiles.selectAll("image").data(tiles, d => d.key).join("image")
+    .attr("href", d => d.url).attr("x", d => d.x).attr("y", d => d.y)
+    .attr("width", (ts + 0.5) / t.k).attr("height", (ts + 0.5) / t.k);   // + 0.5 px: no hairline seams between tiles
+}
+function setBase(k) {
+  base = k;
+  try { localStorage.setItem("ipb-map-base", k); } catch (e) {}
+  svg.attr("data-base", k);
+  for (const el of document.querySelectorAll("#mapbase button")) el.setAttribute("aria-pressed", String(el.dataset.base === k));
+  $("mapcredit").innerHTML = BASES[k].credit || "";
+  $("mapcredit").hidden = !BASES[k].credit;
+  gTiles.selectAll("image").remove();
+  drawTiles(d3.zoomTransform(svg.node()));
+}
+$("mapbase").innerHTML = Object.entries(BASES).map(([k, b]) => `<button type="button" data-base="${k}">${b.label}</button>`).join("");
+$("mapbase").onclick = e => { const b = e.target.closest("button[data-base]"); if (b) setBase(b.dataset.base); };
+setBase(base);
 function drawDots() {
   gDots.selectAll("circle").data(MAPPED, p => p.id).join("circle")
     .attr("class", p => "dot" + (p.id.startsWith("wd:") ? " modern" : ""))
